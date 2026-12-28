@@ -2,7 +2,7 @@
 
 Локальный MCP-мост для Substance 3D Painter — ветка Painter семейства [mcp-socket](https://github.com/abyrvalg379/mcp-socket). Внутри Painter работает TCP-прослушиватель с тем же wire-протоколом, что и у моста для Blender (совместим с blender-mcp 1.6.x), поэтому любой MCP-клиент управляет Painter через типизированные инструменты.
 
-**Автор:** Maksim Kovalev · **Версия:** 0.1.0 · **Лицензия:** GPL-3.0
+**Автор:** Maksim Kovalev · **Версия:** 0.2.0 · **Лицензия:** GPL-3.0
 
 *Documentation in English: [README.md](README.md)* · Заметки по архитектуре и особенностям Painter 12.1: [PAINTER.md](PAINTER.md)
 
@@ -44,23 +44,39 @@ Python API и Qt в Painter доступны только из главного 
 
 ## Установка
 
-1. Взять `mcp_socket_substance_v*.zip` из [последнего релиза](https://github.com/abyrvalg379/mcp-socket-substance/releases/latest) и распаковать (или клонировать репозиторий).
-2. Запустить `python install_substance_mcp.py` **при закрытом Painter** — скрипт копирует `mcp_socket_substance/` в `<Documents>\Adobe\Adobe Substance 3D Painter\python\plugins\`, кладёт `substance_mcp.py` рядом и включает автозапуск плагина (тот же флаг, который ставит клик в меню **Python**). Если в вашей конфигурации флаг хранится иначе — отметьте `mcp_socket_substance` в этом меню один раз, Painter запомнит выбор.
-3. Запустить Painter — прослушиватель стартует автоматически на `127.0.0.1:9890` (занятый порт → +1…+10 для второго экземпляра).
+**Windows, один шаг:** распаковать релиз и запустить `install.cmd` двойным кликом — или перетащить zip релиза на него. Скрипт сам находит всё остальное: папку плагинов Painter'а, Python из поставки Painter'а (собственный Python не нужен), флаг автозапуска и установленные на машине харнесы, где регистрирует сервер (конфиг сначала копируется в бэкап; уже существующая такая же запись не переписывается). Для любого другого MCP-клиента он печатает готовую запись для вставки.
+
+Затем запустить Painter — прослушиватель стартует автоматически на `127.0.0.1:9890` (занятый порт → +1…+10 для второго экземпляра).
+
+| Параметр | Действие |
+|--------|--------|
+| `install.cmd --dry-run` | показать план, ничего не меняя |
+| `install.cmd --no-register` | установить только плагин и напечатать запись конфига |
+| `install.cmd --skip codex` / `--only zcode` | не трогать конфиг харнеса / зарегистрировать только в одном |
+
+Любая ОС или вручную: `python install_substance_mcp.py` (Python 3.8+, Painter закрыт). Если в вашей конфигурации флаг «launch at start» хранится иначе — отметьте `mcp_socket_substance` в меню **Python** один раз, Painter запомнит выбор.
 
 ### Подключение из любого MCP-клиента
 
-Не требует ничего, кроме стандартной библиотеки Python. Пример для клиента с JSON-конфигурацией:
+Сервер — обычный stdio MCP без зависимостей, поэтому все клиенты подключаются одинаково. Команда — собственный Python Painter'а плюс установленный `substance_mcp.py`; точные пути вашей машины печатает установщик. Клиенты с JSON-конфигурацией:
 
 ```json
 {
   "mcpServers": {
     "substance": {
-      "command": "python",
-      "args": ["path/to/substance_mcp.py"]
+      "command": "C:\\Program Files\\Adobe\\Adobe Substance 3D Painter\\resources\\pythonsdk\\python.exe",
+      "args": ["C:\\Users\\you\\Documents\\Adobe\\Adobe Substance 3D Painter\\python\\plugins\\mcp_socket_substance\\substance_mcp.py"]
     }
   }
 }
+```
+
+Клиенты с TOML-конфигурацией:
+
+```toml
+[mcp_servers.substance]
+command = 'C:\Program Files\Adobe\Adobe Substance 3D Painter\resources\pythonsdk\python.exe'
+args = ['C:\Users\you\Documents\Adobe\Adobe Substance 3D Painter\python\plugins\mcp_socket_substance\substance_mcp.py']
 ```
 
 `--port 9891` или переменная окружения `SUBSTANCE_MCP_SOCKET_PORT` выбирает второй экземпляр Painter.

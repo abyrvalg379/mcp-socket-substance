@@ -2,7 +2,7 @@
 
 Local MCP bridge for Substance 3D Painter — the Painter branch of the [mcp-socket](https://github.com/abyrvalg379/mcp-socket) family. A TCP listener runs inside Painter and speaks the same wire protocol as the Blender bridge (blender-mcp 1.6.x compatible), so any MCP client can drive Painter through typed tools.
 
-**Author:** Maksim Kovalev · **Version:** 0.1.0 · **License:** GPL-3.0
+**Author:** Maksim Kovalev · **Version:** 0.2.0 · **License:** GPL-3.0
 
 *Документация на русском: [README.ru.md](README.ru.md)* · Architecture notes and Painter 12.1 gotchas: [PAINTER.md](PAINTER.md)
 
@@ -44,23 +44,39 @@ The port auto-walks 9890→9900 for a second Painter; a `%TEMP%` instance regist
 
 ## Install
 
-1. Grab `mcp_socket_substance_v*.zip` from the [latest release](https://github.com/abyrvalg379/mcp-socket-substance/releases/latest) and unpack (or clone the repo).
-2. Run `python install_substance_mcp.py` **with Painter closed** — it copies `mcp_socket_substance/` into `<Documents>\Adobe\Adobe Substance 3D Painter\python\plugins\`, puts `substance_mcp.py` next to it and switches the plugin on for autostart (the same flag a click in the Painter **Python** menu sets). If your setup keeps that flag elsewhere, tick `mcp_socket_substance` in that menu once — Painter remembers it.
-3. Start Painter — the listener auto-starts on `127.0.0.1:9890` (busy port → walks +1…+10 for a second Painter).
+**Windows, one step:** unpack the release and double-click `install.cmd` — or drag the release zip onto it. The script finds everything else itself: Painter's plugin folder, the Python shipped with Painter (you need no Python of your own), the autostart flag, and the agent harnesses installed on the machine, where it registers the server (config backed up first; an identical entry is never rewritten). For any other MCP client it prints a ready-to-paste entry.
+
+Then start Painter — the listener auto-starts on `127.0.0.1:9890` (busy port → walks +1…+10 for a second Painter).
+
+| Option | Effect |
+|--------|--------|
+| `install.cmd --dry-run` | show the plan, change nothing |
+| `install.cmd --no-register` | install the plugin only, print the config entry |
+| `install.cmd --skip codex` / `--only zcode` | leave a harness config alone / register in one only |
+
+Any OS or by hand: `python install_substance_mcp.py` (Python 3.8+, Painter closed). If your setup keeps the "launch at start" flag elsewhere, tick `mcp_socket_substance` in the Painter **Python** menu once — Painter remembers it.
 
 ### Connect from any MCP client
 
-Zero dependencies beyond the Python standard library. Example for a JSON-configured client:
+The server is plain stdio MCP with zero dependencies, so every client works the same way. The command is Painter's own Python plus the installed `substance_mcp.py` — the installer prints the exact paths of your machine. JSON-configured clients:
 
 ```json
 {
   "mcpServers": {
     "substance": {
-      "command": "python",
-      "args": ["path/to/substance_mcp.py"]
+      "command": "C:\\Program Files\\Adobe\\Adobe Substance 3D Painter\\resources\\pythonsdk\\python.exe",
+      "args": ["C:\\Users\\you\\Documents\\Adobe\\Adobe Substance 3D Painter\\python\\plugins\\mcp_socket_substance\\substance_mcp.py"]
     }
   }
 }
+```
+
+TOML-configured clients:
+
+```toml
+[mcp_servers.substance]
+command = 'C:\Program Files\Adobe\Adobe Substance 3D Painter\resources\pythonsdk\python.exe'
+args = ['C:\Users\you\Documents\Adobe\Adobe Substance 3D Painter\python\plugins\mcp_socket_substance\substance_mcp.py']
 ```
 
 `--port 9891` or the `SUBSTANCE_MCP_SOCKET_PORT` env var selects a second Painter instance.

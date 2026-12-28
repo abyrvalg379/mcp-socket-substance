@@ -434,6 +434,84 @@ def _tests(port, server):
     ]
 
 
+def _installer_cases(sandbox):
+    import zipfile
+    import install_substance_mcp as inst
+    # source resolution: own folder, a zip with a top-level folder, a wrapper folder
+    assert inst.resolve_source(None, sandbox) == HERE
+    release = os.path.join(sandbox, "rel")
+    os.makedirs(os.path.join(release, "mcp_socket_substance"))
+    for rel in ("mcp_socket_substance/__init__.py", "substance_mcp.py"):
+        open(os.path.join(release, rel), "w").close()
+    zip_path = os.path.join(sandbox, "release test.zip")
+    with zipfile.ZipFile(zip_path, "w") as archive:
+        archive.write(os.path.join(release, "mcp_socket_substance", "__init__.py"),
+                      "mcp_socket_substance_v9/mcp_socket_substance/__init__.py")
+        archive.write(os.path.join(release, "substance_mcp.py"),
+                      "mcp_socket_substance_v9/substance_mcp.py")
+    unpack = tempfile.mkdtemp()
+    assert inst.resolve_source(zip_path, unpack) == os.path.join(unpack, "mcp_socket_substance_v9")
+    wrapper = os.path.join(sandbox, "wrapper")
+    os.makedirs(wrapper)
+    os.rename(release, os.path.join(wrapper, "rel"))
+    assert inst.resolve_source(wrapper, unpack) == os.path.join(wrapper, "rel")
+    try:
+        inst.resolve_source(os.path.join(sandbox, "missing.zip"), unpack)
+        raise AssertionError("junk source accepted")
+    except SystemExit as exc:
+        assert "ERROR" in str(exc)
+
+    # JSON harness config (ZCode shape): register, idempotent, replace, dry-run
+    cfg = os.path.join(sandbox, "zcode.json")
+    with open(cfg, "w", encoding="utf-8") as fh:
+        fh.write('{\n    "provider": {"x": 1},\n    "mcp": {"servers": '
+                 '{"nuke": {"type": "stdio", "command": "a"}}}\n}\n')
+    python = r"C:\P\python.exe"
+    script = r"C:\P\plugins\mcp_socket_substance\substance_mcp.py"
+    entry = {"type": "stdio", "command": python, "args": [script]}
+    assert inst.update_json_config(cfg, entry).startswith("registered")
+    data = json.load(open(cfg, encoding="utf-8"))
+    assert data["mcp"]["servers"]["substance"] == entry and data["mcp"]["servers"]["nuke"]
+    text = open(cfg, encoding="utf-8").read()
+    assert text.splitlines()[1] == '    "provider": {'      # indent width kept
+    assert os.path.isfile(cfg + inst.BACKUP_SUFFIX)
+    assert inst.update_json_config(cfg, entry) == "already registered"
+    other = dict(entry, args=[script, "--port", "9891"])
+    assert inst.update_json_config(cfg, other, dry_run=True).startswith("would")
+    assert json.load(open(cfg, encoding="utf-8"))["mcp"]["servers"]["substance"] == entry
+    assert inst.update_json_config(cfg, other).startswith("registered")
+    assert json.load(open(cfg, encoding="utf-8"))["mcp"]["servers"]["substance"] == other
+
+    # TOML harness config (Codex shape): append, idempotent, replace in place
+    toml = os.path.join(sandbox, "codex.toml")
+    with open(toml, "w", encoding="utf-8") as fh:
+        fh.write('model = "x"\n\n[features]\nmemories = true\n')
+    assert inst.update_toml_config(toml, python, script).startswith("registered")
+    text = open(toml, encoding="utf-8").read()
+    import tomllib
+    parsed = tomllib.loads(text)
+    assert parsed["mcp_servers"]["substance"] == {"command": python, "args": [script]}
+    assert parsed["features"] == {"memories": True} and text.startswith('model = "x"\n')
+    assert inst.update_toml_config(toml, python, script) == "already registered"
+    assert inst.update_toml_config(toml, python, r"D:\other.py").startswith("registered")
+    assert tomllib.loads(open(toml, encoding="utf-8").read())["mcp_servers"]["substance"]["args"] == [r"D:\other.py"]
+
+    # harness selection: only / skip
+    home = os.path.expanduser("~")
+    calls = []
+    real = inst.update_json_config
+    inst.update_json_config = lambda path, entry, dry_run=False: calls.append(path) or ("ZCode", path, "registered")
+    try:
+        inst.register_harnesses(python, script, only=("zcode",))
+        assert calls == ([os.path.join(home, ".zcode", "cli", "config.json")]
+                         if os.path.isfile(os.path.join(home, ".zcode", "cli", "config.json")) else [])
+        calls.clear()
+        inst.register_harnesses(python, script, skip=("zcode", "codex"))
+        assert calls == []
+    finally:
+        inst.update_json_config = real
+
+
 def _count_lines(path, needle):
     try:
         with open(path, "r", encoding="utf-8") as fh:
@@ -457,7 +535,7 @@ def _stdio(port, server):
     try:
         init = rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
         assert init["result"]["serverInfo"] == {"name": "mcp-socket-substance",
-                                                "version": "0.1.0"}
+                                                "version": "0.2.0"}
         tools = rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]
         assert [t["name"] for t in tools] == EXPECTED_TOOLS
         by_name = {t["name"]: t for t in tools}
@@ -521,6 +599,7 @@ def main() -> int:
 
     try:
         run("doc framer", _framer_cases)
+        run("auto-installer", lambda: _installer_cases(sandbox))
         for name, fn in _tests(port, server):
             run(name, fn)
         run("stdio server JSON-RPC", lambda: _stdio(port, server))

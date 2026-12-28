@@ -5,6 +5,13 @@
 
 ## Статус
 
+- **v0.2.0** (28.12.2026) — автоустановщик. `install.cmd` (двойной клик или перетащить
+  zip/папку релиза на него) сам находит папку плагинов Painter'а (Uninstall-ветка реестра,
+  затем стандартные папки; Steam-сборки попадают в ту же ветку), берёт Python из
+  поставки Painter'а — собственный Python пользователю не нужен — ставит флаг
+  автозапуска и регистрирует сервер в найденных харнесах (ZCode — JSON, Codex — TOML;
+  бэкап конфига, идентичная запись не переписывается); остальным печатает готовую запись.
+  `--dry-run`, `--no-register`, `--skip codex`, `--only zcode`.
 - **v0.1.0** (28.12.2026) — Painter 12.1.0 (Python 3.13.9, PySide6 6.8.6). 10 тулов.
 - Офлайн-тест без Painter (реальный модуль моста на заглушке API, настоящий TCP +
   stdio-сервер подпроцессом): **18/18 PASS** — фреймер, ping, scene/hierarchy (в т.ч.
@@ -86,12 +93,18 @@ ZCode ──stdio JSON-RPC──▶ substance_mcp.py (системный Python 
 
 ## Установка
 
-```bash
-python install_substance_mcp.py      # системный Python, Painter закрыт
+```
+install.cmd                                   двойной клик из распакованного релиза
+install.cmd  <release.zip | папка релиза>     перетащить zip или папку на него
 ```
 
-Удаляет старую копию пакета, копирует `mcp_socket_substance/` + `substance_mcp.py`,
-ставит флаг автозапуска, печатает сниппет для конфига клиента.
+Установщик (Python внутри, `install_substance_mcp.py`; cmd сам ищет интерпретатор —
+сначала `resources\pythonsdk\python.exe` из поставки Painter'а, потом `py -3`):
+находит `<Documents>\Adobe\Adobe Substance 3D Painter\python` (старые имена папок и
+`SUBSTANCE_PAINTER_PLUGINS_PATH` тоже), копирует `mcp_socket_substance/` +
+`substance_mcp.py`, ставит флаг автозапуска, регистрирует stdio-сервер в харнесах,
+конфиг которых есть на машине. Команда сервера — Python из поставки Painter'а.
+Проверено через настоящий cmd: без аргумента и с zip из пути с пробелом.
 
 ## Грабли
 
@@ -100,6 +113,10 @@ python install_substance_mcp.py      # системный Python, Painter зак
 - Встроенные плагины Adobe делают module-level импорты и живут — но пользовательские
   с ними падали; правило ленивых импортов остаётся.
 - Строки в `print()` моста — только ASCII (кодировка консоли Windows).
+- `tasklist` обрезает имя образа до 25 символов: проверка «Painter запущен» — по
+  префиксу `image[:25]`, полное имя в выводе не встречается.
+- ZCode перечитывает `mcp.servers` на лету: смена команды сервера рестартует его
+  без новой сессии (проверено 28.12 при переходе на Python из поставки Painter'а).
 - `ui.get_main_window().menuBar()` в Painter мёртв — `Internal C++ object
   (QMenuBar) already deleted`; своё меню искать через `findChildren(QtWidgets.QMenu)`
   или держать ссылку (`server._menu`), видимость — `menuAction().isVisible()`.

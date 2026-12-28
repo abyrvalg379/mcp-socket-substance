@@ -288,7 +288,7 @@ def _handle(msg: dict, port: int) -> None:
                 "resources": {"listChanged": False, "subscribe": False},
                 "prompts": {"listChanged": False},
             },
-            "serverInfo": {"name": "mcp-socket-substance", "version": "0.1.0"},
+            "serverInfo": {"name": "mcp-socket-substance", "version": "0.2.0"},
         })
     elif method == "notifications/initialized":
         pass

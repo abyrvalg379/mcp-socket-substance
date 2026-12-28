@@ -69,7 +69,7 @@ from collections import deque
 from typing import Any, Dict, Optional
 
 _TAG = "[MCP_Socket_Substance]"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 _DEFAULT_HOST = "127.0.0.1"
 _DEFAULT_PORT = 9890          # Blender 9876, Maya 7777, Houdini/Nuke 9897

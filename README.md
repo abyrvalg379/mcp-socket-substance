@@ -26,7 +26,7 @@ The port auto-walks 9890→9900 for a second Painter; a `%TEMP%` instance regist
 | Tool | Purpose |
 |------|---------|
 | `ping_substance` | Painter version, pid, port, project, texture-set count |
-| `execute_substance_code` | Python inside Painter — the `substance_painter` API preinjected, stdout/stderr captured, optional `result` variable returned JSON-safely; layer-stack edits of one call become one undo step |
+| `execute_substance_code` | Python inside Painter — the `substance_painter` API preinjected, stdout/stderr captured, optional `result` variable returned JSON-safely; a failed snippet returns its stderr and traceback; layer-stack edits of one call become one undo step |
 | `get_scene_info` | project file/name/saving state, busy flag, last imported mesh, active stack, texture sets (stacks, channels, resolution, meshes, UV tiles), export presets |
 | `get_hierarchy` | layer-stack tree per texture set: type, visibility, blending mode, opacity, mask state, content/mask effects, nested groups; capped at `max_nodes`, `texture_set` narrows the output |
 | `get_screenshot` | **physical** screen capture via `QScreen.grabWindow` (honest on scaled monitors, unlike `QWidget.grab`); `mode="window"` crops the Painter window, `"screen"` keeps everything; `focus=true` raises Painter first |

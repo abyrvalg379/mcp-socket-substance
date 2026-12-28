@@ -15,9 +15,11 @@ import enum
 import importlib
 import json
 import os
+import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import types
@@ -469,6 +471,13 @@ def _stdio(port, server):
         unknown = rpc({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
                        "params": {"name": "no_such_tool", "arguments": {}}})
         assert unknown["result"]["isError"] is True
+        failed = rpc({"jsonrpc": "2.0", "id": 6, "method": "tools/call",
+                      "params": {"name": "execute_substance_code",
+                                 "arguments": {"code": "import sys\nsys.stderr.write('boom\\n')\n1/0"}}})
+        assert failed["result"]["isError"] is True
+        text = failed["result"]["content"][0]["text"]
+        assert "division by zero" in text and "ZeroDivisionError" in text
+        assert "--- stderr ---\nboom" in text and "--- traceback ---" in text
         resources = rpc({"jsonrpc": "2.0", "id": 5, "method": "resources/list"})
         assert resources["result"]["resources"] == []
     finally:
@@ -477,6 +486,10 @@ def _stdio(port, server):
 
 
 def main() -> int:
+    # Private sandbox: test sessions, registry and screenshots must never land
+    # next to a live bridge's files in the real %TEMP% directories.
+    sandbox = tempfile.mkdtemp(prefix="mcp_socket_substance_test_")
+    tempfile.tempdir = sandbox
     _install_stub()
     server = importlib.import_module("mcp_socket_substance.server")
     server._MAIN_TIMER = _PumpSentinel()
@@ -515,6 +528,8 @@ def main() -> int:
         server.stop()
         stop_pump.set()
         pump_thread.join(timeout=3)
+        tempfile.tempdir = None
+        shutil.rmtree(sandbox, ignore_errors=True)
 
     failed = [r for r in results if not r[1]]
     for name, ok, detail in results:

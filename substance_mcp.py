@@ -248,8 +248,14 @@ def _call_tool(name: str, arguments: dict, port: int) -> tuple:
         text = result if isinstance(result, str) else json.dumps(
             result, indent=2, ensure_ascii=False)
         return {"content": [{"type": "text", "text": text or "(no output)"}]}, False
-    return {"content": [{"type": "text",
-                         "text": f"Bridge error: {reply.get('message', 'unknown')}"}],
+    # A failed snippet keeps what the bridge captured: the stderr it printed
+    # and the traceback tail travel with the message, so the caller sees why.
+    text = "Bridge error: %s" % reply.get("message", "unknown")
+    if reply.get("stderr"):
+        text += "\n--- stderr ---\n" + reply["stderr"]
+    if reply.get("traceback"):
+        text += "\n--- traceback ---\n" + reply["traceback"]
+    return {"content": [{"type": "text", "text": text}],
             "isError": True}, True
 
 

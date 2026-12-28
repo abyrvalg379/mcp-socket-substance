@@ -253,8 +253,7 @@ def _wait_for(predicate, timeout=5.0):
 
 
 def _framer_cases():
-    from mcp_socket_substance import server
-    import substance_mcp
+    from mcp_socket_substance import server, substance_mcp
     two = b'{"a":1}{"b":{"c":[1,2]}}'
     quoted = b'  {"x":"a}\\"b","y":[{}]}'
     for framer_cls in (server._DocFramer, substance_mcp._DocFramer):
@@ -441,14 +440,14 @@ def _installer_cases(sandbox):
     assert inst.resolve_source(None, sandbox) == HERE
     release = os.path.join(sandbox, "rel")
     os.makedirs(os.path.join(release, "mcp_socket_substance"))
-    for rel in ("mcp_socket_substance/__init__.py", "substance_mcp.py"):
+    for rel in ("mcp_socket_substance/__init__.py", "mcp_socket_substance/substance_mcp.py"):
         open(os.path.join(release, rel), "w").close()
     zip_path = os.path.join(sandbox, "release test.zip")
     with zipfile.ZipFile(zip_path, "w") as archive:
         archive.write(os.path.join(release, "mcp_socket_substance", "__init__.py"),
                       "mcp_socket_substance_v9/mcp_socket_substance/__init__.py")
-        archive.write(os.path.join(release, "substance_mcp.py"),
-                      "mcp_socket_substance_v9/substance_mcp.py")
+        archive.write(os.path.join(release, "mcp_socket_substance", "substance_mcp.py"),
+                      "mcp_socket_substance_v9/mcp_socket_substance/substance_mcp.py")
     unpack = tempfile.mkdtemp()
     assert inst.resolve_source(zip_path, unpack) == os.path.join(unpack, "mcp_socket_substance_v9")
     wrapper = os.path.join(sandbox, "wrapper")
@@ -522,7 +521,7 @@ def _count_lines(path, needle):
 
 def _stdio(port, server):
     proc = subprocess.Popen(
-        [sys.executable, os.path.join(HERE, "substance_mcp.py"),
+        [sys.executable, os.path.join(HERE, "mcp_socket_substance", "substance_mcp.py"),
          "--port", str(port)],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, text=True, encoding="utf-8")

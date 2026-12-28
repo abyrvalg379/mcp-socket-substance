@@ -83,12 +83,14 @@ args = ['C:\Users\you\Documents\Adobe\Adobe Substance 3D Painter\python\plugins\
 
 ## Smoke-тест
 
+Инструменты репозитория (в релизный zip не входят):
+
 ```
 python tests/socket_smoke.py substance   # живой мост, только чтение
 python test_offline.py                   # без Painter
 ```
 
-`tests/socket_smoke.py` обращается к живому мосту по сырому TCP и отправляет только команды чтения (`ping`, `get_scene_info`, `get_hierarchy`, `list_instances`, `get_session_log_path`) — безопасно запускать во время работы. `test_offline.py` исполняет реальный модуль моста на заглушке API по настоящему TCP и stdio-сервер как подпроцесс (18 проверок). Тот же скрипт без аргументов проверяет ветки семейства для Blender (`:9876`), Maya (`:7777`), Houdini (`:9877`) и Nuke (`:9897`).
+`tests/socket_smoke.py` обращается к живому мосту по сырому TCP и отправляет только команды чтения (`ping`, `get_scene_info`, `get_hierarchy`, `list_instances`, `get_session_log_path`) — безопасно запускать во время работы. `test_offline.py` исполняет реальный модуль моста и установщик на заглушке API по настоящему TCP и stdio-сервер как подпроцесс (19 проверок). Тот же скрипт без аргументов проверяет ветки семейства для Blender (`:9876`), Maya (`:7777`), Houdini (`:9877`) и Nuke (`:9897`). `python build_release.py` собирает релизный zip.
 
 ## Безопасность
 

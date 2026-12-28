@@ -20,8 +20,8 @@ What it does:
   2. finds Painter's user plugins folder
      (<Documents>\Adobe\Adobe Substance 3D Painter\python; older folder names
      and the SUBSTANCE_PAINTER_PLUGINS_PATH variable are honoured too)
-  3. copies the mcp_socket_substance/ package there and puts substance_mcp.py
-     (the stdio MCP server) inside it
+  3. copies the mcp_socket_substance/ package there - the bridge plugin and
+     substance_mcp.py, the stdio MCP server, travel together
   4. switches the plugin on for autostart - the same flag a click in the
      Painter "Python" menu sets
   5. registers the stdio server in every known agent harness found on this
@@ -161,8 +161,9 @@ def _painter_running():
 # ── source ────────────────────────────────────────────────────────────────
 
 def _has_release(folder):
-    return (os.path.isfile(os.path.join(folder, PLUGIN_NAME, "__init__.py"))
-            and os.path.isfile(os.path.join(folder, "substance_mcp.py")))
+    package = os.path.join(folder, PLUGIN_NAME)
+    return (os.path.isfile(os.path.join(package, "__init__.py"))
+            and os.path.isfile(os.path.join(package, "substance_mcp.py")))
 
 
 def resolve_source(arg, unpack_dir):
@@ -192,7 +193,7 @@ def resolve_source(arg, unpack_dir):
 
 
 def install_plugin(source, user_python, dry_run):
-    """Copy the plugin package + stdio server into <user python>/plugins/."""
+    """Copy the plugin package (bridge + stdio server) into <user python>/plugins/."""
     dst_plugins = os.path.join(user_python, "plugins")
     dst_pkg = os.path.join(dst_plugins, PLUGIN_NAME)
     src_pkg = os.path.join(source, PLUGIN_NAME)
@@ -206,8 +207,6 @@ def install_plugin(source, user_python, dry_run):
     if os.path.isdir(dst_pkg):
         shutil.rmtree(dst_pkg)
     shutil.copytree(src_pkg, dst_pkg, ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copy2(os.path.join(source, "substance_mcp.py"),
-                 os.path.join(dst_pkg, "substance_mcp.py"))
     return dst_pkg
 
 

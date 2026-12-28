@@ -106,6 +106,14 @@ install.cmd  <release.zip | папка релиза>     перетащить zi
 конфиг которых есть на машине. Команда сервера — Python из поставки Painter'а.
 Проверено через настоящий cmd: без аргумента и с zip из пути с пробелом.
 
+## Сборка релиза
+
+`py build_release.py` → `out\mcp_socket_substance_v<VERSION>.zip` (версия читается из
+`server.py`). В релизе только то, что нужно пользователю: `install.cmd`,
+`install_substance_mcp.py`, папка `mcp_socket_substance` (мост + `substance_mcp.py`
+внутри), README EN/RU, LICENSE, NOTICE — 10 файлов. Тесты, этот файл и скрипт
+сборки — только в репозитории.
+
 ## Грабли
 
 - Процесс называется `Adobe Substance 3D Painter.exe` (Adobe-дистрибуция), не

@@ -83,12 +83,14 @@ args = ['C:\Users\you\Documents\Adobe\Adobe Substance 3D Painter\python\plugins\
 
 ## Smoke test
 
+Repository tools (not part of the release zip):
+
 ```
 python tests/socket_smoke.py substance   # live bridge, read-only
 python test_offline.py                   # no Painter needed
 ```
 
-`tests/socket_smoke.py` talks raw TCP to the live bridge and only sends read-only commands (`ping`, `get_scene_info`, `get_hierarchy`, `list_instances`, `get_session_log_path`) — safe to run mid-session. `test_offline.py` runs the real bridge module against a stub API over real TCP and the stdio server as a subprocess (18 checks). The same smoke script with no arguments also probes the Blender (`:9876`), Maya (`:7777`), Houdini (`:9877`) and Nuke (`:9897`) branches of the family.
+`tests/socket_smoke.py` talks raw TCP to the live bridge and only sends read-only commands (`ping`, `get_scene_info`, `get_hierarchy`, `list_instances`, `get_session_log_path`) — safe to run mid-session. `test_offline.py` runs the real bridge module and the installer against a stub API over real TCP and the stdio server as a subprocess (19 checks). The same smoke script with no arguments also probes the Blender (`:9876`), Maya (`:7777`), Houdini (`:9877`) and Nuke (`:9897`) branches of the family. `python build_release.py` builds the release zip.
 
 ## Security
 

@@ -16,8 +16,10 @@
   **5/5**; `execute` идёт в MainThread (Python 3.13.9), print в кольце ровно один раз;
   пресеты экспорта и API читаются; значение выражения, трейсбек ошибки, 2-секундная
   команда; меню «MCP Socket» в меню-баре и окно статуса проверены глазами (скриншот).
-  **Не проверено живьём** (в живой сессии юзера мутаций не делал): `get_hierarchy` и
-  undo-группировка на реальном проекте — только на заглушке.
+  На реальном проекте (семпл JadeToad, 21 узел): `get_hierarchy` живьём; замена
+  материала через `insert_smart_material` (мутация по явному запросу юзера) — скоуп
+  ScopedModification подтверждён, см. «Факты API». Точное число шагов отмены API не
+  читает (действия Undo/Redo в Qt — «already deleted»).
 - Установлено в `<Documents>\Adobe\Adobe Substance 3D Painter\python\plugins\mcp_socket_substance\`
   (инсталлер); ZCode-конфиг — запись `substance` (порт :9890).
 
@@ -68,6 +70,13 @@ ZCode ──stdio JSON-RPC──▶ substance_mcp.py (системный Python 
   `mask_effects()` — эффекты; `Stack.all_channels()` → `Dict[ChannelType, Channel]`.
 - `project.name()` возвращает `None` для несохранённого проекта.
 - `textureset.all_texture_sets()` — имя функции именно такое (не `get_all_*`).
+- `layerstack.insert_smart_material(position, smart_material)` ждёт **ResourceID**
+  (`resource.identifier()`), не `Resource` (иначе `'Resource' object has no attribute
+  'url'`); возвращает **один** `GroupLayerNode` (смарт-материал разворачивается в группу),
+  не список. Позиция «наверх стека» — `InsertPosition.from_textureset_stack(stack)`.
+  Искать материал: `shelf.resources("<запрос>")`, тип — `SMART_MATERIAL`.
+- Исключение внутри скоупа Painter помечает сам: `(from within ScopedModification
+  "MCP Socket: execute_substance_code")` — живое подтверждение, что скоуп открыт.
 
 ## Чего в Painter нет
 

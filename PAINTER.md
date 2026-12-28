@@ -1,0 +1,86 @@
+# MCP Socket для Substance 3D Painter — архитектура и грабли
+
+> Пятая ветка семейства mcp-socket (Blender :9876, Maya :7777, Houdini :9897, Nuke :9897+офсет, **Substance 3D Painter :9890**).
+> Протокол — общий mcp-socket / blender-mcp 1.6.x: JSON без framing-байта, линейный сканер границ документа, лимит запроса 5 МБ.
+
+## Статус
+
+- **v0.1.0** (28.12.2026) — Painter 12.1.0 (Python 3.13.9, PySide6 6.8.6). 10 тулов.
+- Офлайн-тест без Painter (реальный модуль моста на заглушке API, настоящий TCP +
+  stdio-сервер подпроцессом): **18/18 PASS** — фреймер, ping, scene/hierarchy (в т.ч.
+  кап узлов), исполнение кода (главный поток, print один раз, трейсбек, undo-скоуп,
+  2-секундная команда), консоль, реестр, сессии + replay, stdio JSON-RPC.
+- Живой GUI-тест: ждёт запуска Painter пользователем (`tests/socket_smoke.py substance`).
+- Установлено в `<Documents>\Adobe\Adobe Substance 3D Painter\python\plugins\mcp_socket_substance\`
+  (инсталлер); ZCode-конфиг — запись `substance` (порт :9890).
+
+## Архитектура (как у всей семьи, два процесса)
+
+```
+ZCode ──stdio JSON-RPC──▶ substance_mcp.py (системный Python 3.14, stdlib only)
+              ──TCP 127.0.0.1:9890──▶ mcp_socket_substance/server.py (внутри Painter)
+```
+
+Порт 9890 (вне диапазона офсетов Nuke 9897–9907), занят → автоофсет +1..+10.
+Реестр экземпляров `%TEMP%\mcp_socket_substance_instances\` (heartbeat — daemon-поток,
+10 с). JSONL-сессии `%TEMP%\mcp_socket_substance\sessions\` (гэп 10 с, хранить 30).
+
+## Потоки (отличие от Nuke/Maya)
+
+В Painter нет `executeInMainThread`. Команды из сокет-потока кладутся в `queue.Queue`,
+а на главном потоке их разбирает `QTimer` (опрос 20 мс) — тот же приём, что в
+`antifreeze_probe` отработал 18+ часов. Ответы уходят через writer-поток соединения
+(медленный клиент не блокирует UI), сессия пишется только после реальной отправки.
+
+- Таймер подключён один раз и переживает `importlib.reload`: слот смотрит всё вверх
+  в globals модуля на момент вызова; глобали держатся через `_keep()`.
+- Heartbeat-поток API не трогает: имя проекта для реестра обновляет главный поток
+  (кэш, обновление на каждой команде и раз в ~5 с).
+- Таймаут ZCode-клиента код в Painter НЕ прерывает (как во всей семье).
+
+## Контракт плагина Painter (по исходникам загрузчика `substance_painter_plugins.py`)
+
+- Плагин = Python-модуль/пакет в `<user resources>\python\plugins\` c `start_plugin()` /
+  `close_plugin()`; при повторном включении меню вызывает `reload_plugin()` — он здесь
+  перезагружает `server.py`/`ui.py`.
+- **Никаких импортов `substance_painter` / PySide на уровне модуля** — интерпретатор
+  падает молча до `start_plugin` (грабля probe v0.1.0). Всё лениво внутри функций.
+- Автозапуск = QSettings `python_plugins/<имя>/launch_at_start = on` (на Windows —
+  `HKCU\Software\Adobe\Adobe Substance 3D Painter\python_plugins\...`). Меню Python
+  на старте само «нажимает» чекбокс, если флаг установлен; инсталлер ставит флаг
+  заранее, но только если hive уже существует (иначе — подсказка ткнуть один раз).
+
+## Факты API 12.1 (офлайн-доки `resources/python-doc`, сверены по исходникам)
+
+- `ui.get_main_window()`, `ui.add_menu(QMenu)`, `ui.delete_ui_element()` — меню и окно.
+- `layerstack.ScopedModification(name)` — группировка правок стека в один undo;
+  имя показывается в истории Painter.
+- `Node.get_blending_mode(channel)` / `get_opacity(channel)` — для слоя нужен
+  `ChannelType` (для узла маски — `None`); мост берёт BaseColor стека.
+- `GroupLayerNode.sub_layers()` — дети группы; `LayerNode.content_effects()` /
+  `mask_effects()` — эффекты; `Stack.all_channels()` → `Dict[ChannelType, Channel]`.
+- `project.name()` возвращает `None` для несохранённого проекта.
+- `textureset.all_texture_sets()` — имя функции именно такое (не `get_all_*`).
+
+## Чего в Painter нет
+
+- **API стека отмены нет** (по докам единственное упоминание undo — ScopedModification):
+  тула `undo_agent_session` здесь нет, replay не откатывается целиком.
+- `properties` — только чтение; FPS/VRAM из API не отдаются.
+
+## Установка
+
+```bash
+python install_substance_mcp.py      # системный Python, Painter закрыт
+```
+
+Удаляет старую копию пакета, копирует `mcp_socket_substance/` + `substance_mcp.py`,
+ставит флаг автозапуска, печатает сниппет для конфига клиента.
+
+## Грабли
+
+- Процесс называется `Adobe Substance 3D Painter.exe` (Adobe-дистрибуция), не
+  `painter.exe` — проверки «запущен ли» смотрят оба имени.
+- Встроенные плагины Adobe делают module-level импорты и живут — но пользовательские
+  с ними падали; правило ленивых импортов остаётся.
+- Строки в `print()` моста — только ASCII (кодировка консоли Windows).

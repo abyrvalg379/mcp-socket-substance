@@ -50,7 +50,9 @@ def reload_plugin() -> None:
     start, so a toggle in the Python menu re-reads server.py / ui.py."""
     import importlib
     for name in ("mcp_socket_substance.ui", "mcp_socket_substance.commands",
-                 "mcp_socket_substance.authoring", "mcp_socket_substance.server"):
+                 "mcp_socket_substance.authoring", "mcp_socket_substance.effects",
+                 "mcp_socket_substance.inspection", "mcp_socket_substance.viewport",
+                 "mcp_socket_substance.studio", "mcp_socket_substance.server"):
         try:
             importlib.reload(importlib.import_module(name))
         except Exception:  # noqa: BLE001

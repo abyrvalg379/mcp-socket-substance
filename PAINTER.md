@@ -5,6 +5,20 @@
 
 ## Статус
 
+- **v0.6.0** (29.12.2026) — 60 тулов, рабочие процессы. Инспекция: `bridge_capabilities`,
+  `query_layers`, `inspect_effect`, `audit_project`, `anchor_dependencies`,
+  `get_view_state`, `inspect_projection`, `get_geometry`. Рецепты: `list_recipes`,
+  `apply_recipe` — 12 сочетаний Smart Mask + Grunge в `recipes.json`, `seed`, по
+  умолчанию превью, создание через `execute=true`; ресурсы: `preview_resources`,
+  `resource_io`. Маски и эффекты: `edit_mask`, `add_effect`, `edit_effect`,
+  `move_effect`, `link_anchor_point`, `set_projection`, `set_geometry_mask`,
+  `set_channel_source`. Структура: `transfer_layer` между сетами, `batch_edit`
+  (план → `execute=true`, до 50 действий), `checkpoint`/`diff_checkpoint` (в памяти,
+  восстанавливают только параметры совпавших узлов), `edit_session` (именованная
+  группа «MCP Edits»). Вьюпорт: `set_camera`, `set_lighting`, `set_view_mode`,
+  `capture_views`, `compare_variants`. Модули `effects.py`, `inspection.py`,
+  `viewport.py`, `studio.py`; `SAFE` в `commands.py` — тулы, разрешённые в read-only.
+
 - **v0.5.0** (28.12.2026) — 30 тулов: +8 операций со слоями и смешиванием
   (`set_blending_mode`, `set_channel_opacity`, `set_active_channels`, `create_group`,
   `duplicate_layer`, `move_layer`, `add_filter`, `add_anchor_point`). Дублирование,

@@ -476,7 +476,7 @@ def main(argv=None):
         python = painter_python(install) or sys.executable
         if not all(os.path.isfile(os.path.join(source, PLUGIN_NAME, filename))
                    for filename in ("__init__.py", "server.py", "ui.py", "substance_mcp.py",
-                                    "authoring.py", "commands.py")):
+                                    "authoring.py", "commands.py", "effects.py", "inspection.py", "viewport.py", "studio.py", "recipes.json")):
             raise SystemExit("Incomplete release")
         pkg_dir = install_plugin(source, user_python, args.dry_run)
         if not args.dry_run:

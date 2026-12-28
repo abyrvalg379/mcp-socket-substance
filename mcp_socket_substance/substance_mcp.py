@@ -202,7 +202,9 @@ for _name, (_params, _description) in _EXTRA.items():
 
 
 import runpy
-_AUTHORING = runpy.run_path(os.path.join(os.path.dirname(__file__), "commands.py"))["TOOLS"]
+_schema = runpy.run_path(os.path.join(os.path.dirname(__file__), "commands.py"))
+_AUTHORING = _schema["TOOLS"]
+_SAFE = _schema["SAFE"]
 for _name, (_description, _props, _required) in _AUTHORING.items():
     TOOLS.append(dict(name=_name, bridge=_name, params=list(_props), description=_description))
 
@@ -251,7 +253,7 @@ def _tool_schema(tool: dict) -> dict:
 
 
 _READ_ONLY_TOOLS = {
-    *_EXTRA, "compare_before_after",
+    *_EXTRA, *_SAFE,
     "ping_substance", "get_scene_info", "get_hierarchy", "get_screenshot",
     "get_console_log", "list_instances", "get_session_log_path",
 }
@@ -260,7 +262,7 @@ _DESTRUCTIVE_TOOLS = {
 }
 
 
-_DESTRUCTIVE_TOOLS.update(set(_AUTHORING) - {"compare_before_after"})
+_DESTRUCTIVE_TOOLS.update(set(_AUTHORING) - _SAFE)
 
 
 def _tool_annotations(name: str) -> dict:
@@ -292,7 +294,7 @@ def _call_tool(name: str, arguments: dict, port: int) -> tuple:
                  "error": str(exc), "hint": "Start Painter and enable the Python plugin."}}
     if name == "diagnose_substance" and reply.get("status") == "success":
         reply["result"].update(stdio_python=sys.executable, encoding=sys.stdout.encoding,
-                               tools=len(TOOLS), client_version="0.5.0")
+                               tools=len(TOOLS), client_version="0.6.0")
     if reply.get("status") == "success":
         result = reply.get("result", "")
         text = result if isinstance(result, str) else json.dumps(
@@ -338,7 +340,7 @@ def _handle(msg: dict, port: int) -> None:
                 "resources": {"listChanged": False, "subscribe": False},
                 "prompts": {"listChanged": False},
             },
-            "serverInfo": {"name": "mcp-socket-substance", "version": "0.5.0"},
+            "serverInfo": {"name": "mcp-socket-substance", "version": "0.6.0"},
         })
     elif method == "notifications/initialized":
         pass

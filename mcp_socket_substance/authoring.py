@@ -86,6 +86,11 @@ def edit(action, p, walk):
             raise ValueError("Choose a nonempty unique layer name")
         pos = (ls.InsertPosition.above_node(roots[0]) if roots else
                ls.InsertPosition.from_textureset_stack(stack))
+        if "parent_uid" in p:
+            parent = _lookup(nodes, p["parent_uid"])
+            if not isinstance(parent, ls.GroupLayerNode):
+                raise ValueError("Parent must be a group")
+            pos = ls.InsertPosition.inside_node(parent, ls.NodeStack.Substack)
     else:
         matches = [n for n in nodes if str(n.uid()) == p["uid"]]
         if len(matches) != 1:
@@ -318,8 +323,9 @@ def _drag_rows(panel, source, target, side):
     from PySide6 import QtWidgets, QtCore
     if not panel.isActiveWindow() or panel.window().isMinimized():
         raise RuntimeError("Bring Painter to the foreground before moving layers")
-    if panel.devicePixelRatioF() != 1:
-        raise RuntimeError("Native drag currently requires 100% Windows scaling")
+    ratio=panel.window().devicePixelRatioF()
+    if not 1<=ratio<=4:
+        raise RuntimeError("Unsupported DPI scale")
     def row(name):
         found = [w for w in panel.findChildren(QtWidgets.QWidget)
                  if w.metaObject().className() == "Alg::LayerView" and w.isVisible()
@@ -333,7 +339,8 @@ def _drag_rows(panel, source, target, side):
         hit = QtWidgets.QApplication.widgetAt(pt)
         if not hit or not (widget == hit or widget.isAncestorOf(hit)):
             raise ValueError("Expose both layer rows in the Layers panel")
-        return pt.x(), pt.y()
+        local=panel.window().mapFromGlobal(pt)
+        return round(local.x()*ratio),round(local.y()*ratio)
     src, dst = row(source), row(target)
     x, y = point(src, 21)
     dx, dy = point(dst, 2 if side == "above" else 41)
@@ -344,6 +351,14 @@ def _drag_rows(panel, source, target, side):
     u.GetAncestor.argtypes = [wt.HWND, wt.UINT]
     u.GetAncestor.restype = wt.HWND
     hwnd = int(panel.window().winId())
+    def screen_point(x,y):
+        point=wt.POINT(x,y)
+        u.ClientToScreen.argtypes=[wt.HWND,ct.POINTER(wt.POINT)]
+        if not u.ClientToScreen(hwnd,ct.byref(point)):
+            raise RuntimeError("ClientToScreen failed")
+        return point.x,point.y
+    x,y=screen_point(x,y)
+    dx,dy=screen_point(dx,dy)
     old = wt.POINT()
     if not u.GetCursorPos(ct.byref(old)):
         raise RuntimeError("Cursor unavailable")

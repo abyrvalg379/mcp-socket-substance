@@ -67,12 +67,12 @@ class ReleaseTests(unittest.TestCase):
     def test_new_tools(self):
         from mcp_socket_substance import substance_mcp as rpc
         tools = {item["name"]: item for item in rpc._tool_definitions()}
-        self.assertEqual(len(tools), 30)
+        self.assertEqual(len(tools), 60)
         for key in server._AUTHORING:
             self.assertIn(key, tools)
             self.assertIn(key, server._REPLAY_READONLY)
             self.assertFalse(tools[key]["inputSchema"]["additionalProperties"])
-            self.assertEqual(tools[key]["annotations"]["readOnlyHint"], key == "compare_before_after")
+            self.assertEqual(tools[key]["annotations"]["readOnlyHint"], key in server.SAFE)
 
     def test_validation(self):
         from mcp_socket_substance import authoring as a

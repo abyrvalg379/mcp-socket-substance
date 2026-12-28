@@ -69,7 +69,7 @@ from collections import deque
 from typing import Any, Dict, Optional
 
 _TAG = "[MCP_Socket_Substance]"
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 _DEFAULT_HOST = "127.0.0.1"
 _DEFAULT_PORT = 9890          # Blender 9876, Maya 7777, Houdini/Nuke 9897
@@ -973,7 +973,7 @@ def _search(params):
             if len(rows) == limit:
                 return {"items": rows, "truncated": True}
             rows.append(dict(_resource_id(rid), type=item.type().name,
-                             usages=[u.name for u in item.usages()],
+                             usages=_call(lambda: [u.name for u in item.usages()], []),
                              shelf=shelf.name(), version=str(rid.version)))
     return {"items": rows, "truncated": False}
 
@@ -982,7 +982,7 @@ def _help(params):
     path = params.get("symbol", "").split(".")
     if path[0] == "substance_painter":
         path.pop(0)
-    if not path or path[0] not in _SP_MODULES + ("display", "source", "colormanagement"):
+    if not path or path[0] not in _SP_MODULES + ("display", "source", "colormanagement", "levels", "baking", "event"):
         raise ValueError("Use a public Painter symbol, e.g. layerstack.insert_fill")
     import importlib
     obj = importlib.import_module("substance_painter." + path[0])
@@ -1112,13 +1112,25 @@ def _readonly():
 
 
 from . import authoring
-from .commands import TOOLS as _AUTHORING
+from .commands import TOOLS as _AUTHORING, EXTENDED, SAFE
+from . import studio
 
 
 def _author(action, params):
     _, fields, required = _AUTHORING[action]
     if set(params) - fields.keys() or not set(required).issubset(params):
         raise ValueError("Check input fields for " + action)
+    if action=="set_layer_parameters" and "color_label" in params:
+        if set(params)-{"uid","color_label","stack","texture_set"}:
+            raise ValueError("Set color separately")
+        stack=authoring._stack(params)
+        studio._busy=True
+        try:
+            return studio.fx.color_label(studio.fx.find(stack,params), stack, params["color_label"])
+        finally:
+            studio._busy=False
+    if action in EXTENDED:
+        return studio.dispatch(action, params, sys.modules[__name__])
     if action == "compare_before_after":
         return authoring.compare(params, _h_get_screenshot, _qt)
     if action == "export_textures":
@@ -1133,6 +1145,8 @@ def _author(action, params):
 def _writing(command):
     action = command.get("type")
     params = command.get("params") or {}
+    if action in ("apply_recipe","batch_edit","transfer_layer","resource_io"):
+        return params.get("execute") is True
     if action == "bake_mesh_maps":
         return params.get("action") == "start"
     if action == "export_textures":
@@ -1144,7 +1158,7 @@ _lease = {"owner": None, "until": 0.0}
 _WRITES = {"execute_substance_code", "replay_last_session", "clear_console_log"}
 
 
-_WRITES.update(set(_AUTHORING) - {"compare_before_after"})
+_WRITES.update(set(_AUTHORING) - SAFE)
 
 
 def _guard(command):
@@ -1172,7 +1186,7 @@ _EXTRA = {"get_layer_info": _layer, "search_resources": _search,
 _REPLAY_READONLY.update(_EXTRA)
 # Replaying IDs against another stack or repeating disk I/O is unsafe.
 _REPLAY_READONLY.update(_AUTHORING)
-_RECORD_SKIP.add("compare_before_after")
+_RECORD_SKIP.update(SAFE)
 _RECORD_SKIP.update(_EXTRA)
 
 
@@ -1647,6 +1661,8 @@ def _stop_heartbeat() -> None:
 
 def _drain_main_queue() -> None:
     """Run queued command jobs (main thread only)."""
+    if studio._busy:
+        return
     for _ in range(_MAIN_JOBS_PER_TICK):
         try:
             job = _MAIN_QUEUE.get_nowait()

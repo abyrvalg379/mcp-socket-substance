@@ -18,6 +18,7 @@ bridge was reachable; 1 otherwise. Unreachable bridges are reported, not failed
 """
 
 import json
+from pathlib import Path
 import socket
 import sys
 
@@ -86,7 +87,15 @@ TIMEOUT = 15
 def call(port, ctype, params=None, timeout=TIMEOUT):
     s = socket.create_connection(("127.0.0.1", port), timeout=timeout)
     try:
-        s.sendall(json.dumps({"type": ctype, "params": params or {}}).encode("utf-8"))
+        request = {"type": ctype, "params": params or {}}
+        if port == 9890:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            import install_substance_mcp as inst
+            base = inst.painter_user_python_dir(inst._documents_dir())
+            token = Path(base, "plugins", inst.PLUGIN_NAME, ".bridge-token")
+            if token.is_file():
+                request["token"] = token.read_text(encoding="ascii").strip()
+        s.sendall(json.dumps(request).encode("utf-8"))
         buf = b""
         while True:
             chunk = s.recv(65536)

@@ -69,7 +69,7 @@ from collections import deque
 from typing import Any, Dict, Optional
 
 _TAG = "[MCP_Socket_Substance]"
-VERSION = "0.2.1"
+VERSION = "0.5.0"
 
 _DEFAULT_HOST = "127.0.0.1"
 _DEFAULT_PORT = 9890          # Blender 9876, Maya 7777, Houdini/Nuke 9897
@@ -503,6 +503,10 @@ def _h_get_scene_info(params: dict) -> dict:
                 "stack": _call(_method(active, "name"))}
     out["export_presets"] = [_enum_name(p) or str(p) for p in
                              _call(sp.export.list_predefined_export_presets, [])[:100]]
+    out["blending_modes"] = list(getattr(getattr(sp.layerstack, "BlendingMode", None), "__members__", {}))
+    if hasattr(sp.export, "list_resource_export_presets"):
+        out["resource_export_presets"] = [p.resource_id.name for p in
+                                          _call(sp.export.list_resource_export_presets, [])[:200]]
     return out
 
 
@@ -523,7 +527,8 @@ def _count_layers(node) -> int:
 def _effect_list(nodes) -> list:
     out = []
     for node in nodes or []:
-        out.append({"name": _call(_method(node, "get_name")),
+        out.append({"uid": str(_call(_method(node, "uid"), "")),
+                    "name": _call(_method(node, "get_name")),
                     "type": _enum_name(_call(_method(node, "get_type")))})
     return out
 
@@ -546,6 +551,7 @@ def _node_tree(node, channel, budget: dict) -> Optional[dict]:
         return None
     budget["left"] -= 1
     entry = {
+        "uid": str(_call(_method(node, "uid"), "")),
         "name": _call(_method(node, "get_name")),
         "type": _enum_name(_call(_method(node, "get_type"))),
         "visible": _call(_method(node, "is_visible")),
@@ -612,12 +618,14 @@ def _h_get_screenshot(params: dict) -> dict:
     _QtCore, QtGui, QtWidgets = _qt()
 
     mode = params.get("mode", "window")
-    if mode not in ("window", "screen"):
-        raise ValueError("mode must be 'window' or 'screen'")
+    if mode not in ("window", "screen", "viewport"):
+        raise ValueError("mode must be window, viewport or screen")
     filepath = params.get("filepath") or os.path.join(
         tempfile.gettempdir(), "mcp_socket_substance",
         "shot_%d.png" % int(time.time() * 1000))
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    if _readonly() and (params.get("filepath") or params.get("focus")):
+        raise PermissionError("Read-only capture requires default path and no focus")
+    os.makedirs(os.path.dirname(os.path.abspath(filepath)), exist_ok=True)
 
     main = _main_window(QtWidgets)
     if main is None:
@@ -646,7 +654,16 @@ def _h_get_screenshot(params: dict) -> dict:
         QtWidgets.QApplication.processEvents()
 
     screen = main.screen() or QtWidgets.QApplication.primaryScreen()
-    full = screen.grabWindow(0)          # physical pixels of that screen
+    if mode == "viewport":
+        viewer = next((v for v in QtWidgets.QApplication.allWidgets()
+                       if v.objectName() == "Viewer3D" and v.isVisible()), None)
+        if viewer is None or main.isMinimized():
+            raise RuntimeError("Show the 3D viewport in Painter first")
+        full = viewer.screen().grabWindow(int(viewer.winId()))
+        if full.isNull():
+            raise RuntimeError("Native viewport capture unavailable")
+    else:
+        full = screen.grabWindow(0)
     dpr = full.devicePixelRatio() or 1.0
 
     if mode == "window":
@@ -891,7 +908,7 @@ def _h_replay_last_session(params: dict) -> dict:
                "skipped_readonly": 0, "skipped_replayed": 0, "failed": []}
     for entry in steps:
         ctype = entry.get("type")
-        if ctype in _REPLAY_READONLY:
+        if ctype in _REPLAY_READONLY or entry.get("status") != "success":
             summary["skipped_readonly"] += 1
             continue
         if entry.get("replay"):
@@ -913,7 +930,256 @@ def _h_get_session_log_path(params: dict) -> dict:
     return {"dir": _sessions_dir(), "last_file": _last_session_file()}
 
 
+def _sets(params):
+    if not _project_is_open():
+        raise ValueError("Open a Painter project first")
+    items = _sp().textureset.all_texture_sets()
+    if params.get("texture_set"):
+        items = [ts for ts in items if ts.name() == params["texture_set"]]
+    if not items:
+        raise ValueError("Texture set not found")
+    return items
+
+
+def _resource_id(item):
+    rid = getattr(item, "resource_id", item)
+    if rid is None:
+        return None
+    if hasattr(rid, "name"):
+        return {"context": str(rid.context), "name": str(rid.name)}
+    return str(rid)[:180]
+
+
+def _maps(params):
+    usages = _sp().textureset.MeshMapUsage.__members__
+    return {ts.name(): {k: _resource_id(ts.get_mesh_map_resource(v))
+                        for k, v in usages.items()} for ts in _sets(params)}
+
+
+def _search(params):
+    query = params.get("query", "").strip().casefold()
+    if not query:
+        raise ValueError("Supply a resource name")
+    limit = min(100, max(1, int(params.get("limit", 20))))
+    kind = params.get("resource_type", "").upper()
+    rows = []
+    for shelf in _sp().resource.Shelves.all():
+        if params.get("shelf") and shelf.name() != params["shelf"]:
+            continue
+        for item in shelf.resources(""):
+            rid = item.identifier()
+            if query not in rid.name.casefold() or (kind and item.type().name != kind):
+                continue
+            if len(rows) == limit:
+                return {"items": rows, "truncated": True}
+            rows.append(dict(_resource_id(rid), type=item.type().name,
+                             usages=[u.name for u in item.usages()],
+                             shelf=shelf.name(), version=str(rid.version)))
+    return {"items": rows, "truncated": False}
+
+
+def _help(params):
+    path = params.get("symbol", "").split(".")
+    if path[0] == "substance_painter":
+        path.pop(0)
+    if not path or path[0] not in _SP_MODULES + ("display", "source", "colormanagement"):
+        raise ValueError("Use a public Painter symbol, e.g. layerstack.insert_fill")
+    import importlib
+    obj = importlib.import_module("substance_painter." + path[0])
+    for key in path[1:]:
+        if not key.isidentifier() or key.startswith("_"):
+            raise ValueError("Only public API names are allowed")
+        obj = inspect.getattr_static(obj, key)
+        if isinstance(obj, (classmethod, staticmethod)):
+            obj = obj.__func__
+    try:
+        signature = str(inspect.signature(obj))
+    except (TypeError, ValueError):
+        signature = None
+    out = {"symbol": ".".join(path), "signature": signature,
+           "doc": (inspect.getdoc(obj) or "")[:1600]}
+    if inspect.isclass(obj) or inspect.ismodule(obj):
+        out["members"] = sorted(k for k in vars(obj) if not k.startswith("_"))[:100]
+    return out
+
+
+def _walk(nodes):
+    for node in nodes:
+        yield node
+        yield from _walk(_sub_nodes(node))
+
+
+def _source_info(src, keys):
+    if src is None:
+        return None
+    out = {"type": type(src).__name__}
+    if hasattr(src, "resource_id"):
+        out["resource"] = _resource_id(src)
+    if hasattr(src, "get_parameters"):
+        values = src.get_parameters()
+        out["parameters"] = {k: _jsonify(v) for k, v in list(values.items())[:100]
+                             if not keys or k in keys}
+    if hasattr(src, "image_inputs"):
+        out["inputs"] = {k: _resource_id(_call(src.get_source, None, k))
+                         for k in list(src.image_inputs)[:32]}
+    if hasattr(src, "get_color"):
+        out["color"] = _call(lambda: list(src.get_color().value))
+    return out
+
+
+def _layer(params):
+    matches = []
+    for ts in _sets(params):
+        for stack in ts.all_stacks():
+            roots = _sp().layerstack.get_root_layer_nodes(stack)
+            for n in _walk(roots):
+                match = (str(n.uid()) == str(params["uid"]) if "uid" in params
+                         else n.get_name() == params.get("name"))
+                if match:
+                    matches.append((ts, stack, n))
+    if len(matches) != 1:
+        raise ValueError("Expected one layer. Use uid from get_hierarchy. Matches: %s"
+                         % [str(n.uid()) for _, _, n in matches[:10]])
+    ts, stack, node = matches[0]
+    keys = params.get("parameters", [])
+    out = _node_tree(node, _base_channel(stack), {"left": 1})
+    out.pop("children", None)
+    out.update(texture_set=ts.name(), stack=stack.name(), channels={})
+    for ch in _call(lambda: node.active_channels, stack.all_channels()) or []:
+        out["channels"][ch.name] = {
+            "opacity": _call(node.get_opacity, None, ch),
+            "blend": _enum_name(_call(node.get_blending_mode, None, ch)),
+            "source": _source_info(_call(_method(node, "get_source"), None, ch), keys)}
+    for dest, method in (("effects", "content_effects"), ("mask_effects", "mask_effects")):
+        out[dest] = []
+        for fx in (_call(_method(node, method)) or [])[:32]:
+            src = _call(_method(fx, "get_source"))
+            if src is None and dest == "mask_effects":
+                src = _call(_method(fx, "get_source"), None, None)
+            blending = {}
+            if _call(_method(fx, "has_blending"), False):
+                for ch in ([None] if dest == "mask_effects" else stack.all_channels()):
+                    blending[ch.name if ch is not None else "mask"] = {
+                        "mode": _enum_name(_call(fx.get_blending_mode, None, ch)),
+                        "opacity": _call(fx.get_opacity, None, ch)}
+            out[dest].append({"blending": blending, "name": fx.get_name(), "uid": str(fx.uid()), "visible": fx.is_visible(),
+                              "type": _enum_name(fx.get_type()), "source": _source_info(src, keys)})
+    return out
+
+
+def _diagnose(params):
+    import sys
+    return dict(_h_ping(params), python=sys.version.split()[0],
+                main_thread=threading.current_thread() is threading.main_thread(),
+                project_open=_project_is_open(), transport="UTF-8",
+                token_required=bool(_token()), read_only=_readonly(),
+                write_lock_seconds=max(0, round(_lease["until"] - time.monotonic())))
+
+
+_installed_token = None
+
+
+def require_token():
+    """Initialize authentication before the Painter plugin binds its port."""
+    global _installed_token
+    import secrets
+    from pathlib import Path
+    path = Path(__file__).with_name(".bridge-token")
+    if not path.exists():
+        with path.open("x", encoding="ascii") as fh:
+            fh.write(secrets.token_hex(32))
+    _installed_token = _token()
+    if not _installed_token:
+        raise RuntimeError("Missing .bridge-token")
+
+
+def _token():
+    if _installed_token:
+        return _installed_token
+    path = os.path.join(os.path.dirname(__file__), ".bridge-token")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="ascii") as fh:
+        value = fh.read().strip()
+    if not value:
+        raise RuntimeError("Empty .bridge-token")
+    return value
+
+
+def _readonly():
+    return os.environ.get("SUBSTANCE_MCP_READ_ONLY") == "1" or os.path.isfile(
+        os.path.join(os.path.dirname(__file__), ".read-only"))
+
+
+from . import authoring
+from .commands import TOOLS as _AUTHORING
+
+
+def _author(action, params):
+    _, fields, required = _AUTHORING[action]
+    if set(params) - fields.keys() or not set(required).issubset(params):
+        raise ValueError("Check input fields for " + action)
+    if action == "compare_before_after":
+        return authoring.compare(params, _h_get_screenshot, _qt)
+    if action == "export_textures":
+        return authoring.export_textures(params)
+    if action == "bake_mesh_maps":
+        return authoring.bake(params)
+    if action in ("create_fill_layer", "apply_smart_material", "add_generator", "set_layer_parameters"):
+        return authoring.edit(action, params, _walk)
+    return authoring.layer_edit(action, params, _walk)
+
+
+def _writing(command):
+    action = command.get("type")
+    params = command.get("params") or {}
+    if action == "bake_mesh_maps":
+        return params.get("action") == "start"
+    if action == "export_textures":
+        return params.get("execute") is True
+    return action in _WRITES
+
+
+_lease = {"owner": None, "until": 0.0}
+_WRITES = {"execute_substance_code", "replay_last_session", "clear_console_log"}
+
+
+_WRITES.update(set(_AUTHORING) - {"compare_before_after"})
+
+
+def _guard(command):
+    import secrets
+    token = _token()
+    if token and not secrets.compare_digest(token, str(command.get("token", ""))):
+        raise PermissionError("Bridge token mismatch. Check the installed stdio script and port.")
+    action = command.get("type")
+    if token and _writing(command) and not command.get("client_id"):
+        raise PermissionError("Writing requires an MCP client ID")
+    if not _writing(command):
+        return
+    if authoring._job.get("state") in ("running", "restoring"):
+        raise RuntimeError("Wait for the current bake to finish")
+    if _readonly():
+        raise PermissionError("Painter bridge is read-only")
+    owner = command.get("client_id") or "legacy"
+    if _lease["until"] > time.monotonic() and owner != _lease["owner"]:
+        raise PermissionError("Another MCP client holds the write lock. Retry after 60s of inactivity.")
+    _lease.update(owner=owner, until=time.monotonic() + 60)
+
+
+_EXTRA = {"get_layer_info": _layer, "search_resources": _search,
+          "get_mesh_maps": _maps, "get_api_help": _help, "diagnose_substance": _diagnose}
+_REPLAY_READONLY.update(_EXTRA)
+# Replaying IDs against another stack or repeating disk I/O is unsafe.
+_REPLAY_READONLY.update(_AUTHORING)
+_RECORD_SKIP.add("compare_before_after")
+_RECORD_SKIP.update(_EXTRA)
+
+
+from functools import partial
 COMMANDS = {
+    **{key: partial(_author, key) for key in _AUTHORING},
+    **_EXTRA,
     "ping": _h_ping,
     "get_scene_info": _h_get_scene_info,
     "get_hierarchy": _h_get_hierarchy,
@@ -1274,17 +1540,23 @@ class MCPSocketServer:
                             "message": "bridge stopped before the command ran"}
             else:
                 try:
-                    response = _execute_command(command, record=False)
+                    _guard(command)
+                    try:
+                        response = _execute_command(command, record=False)
+                    finally:
+                        if _writing(command):
+                            _lease["until"] = time.monotonic() + 60
                 except Exception as exc:  # noqa: BLE001 — main-thread marshalling
                     response = {"status": "error",
                                 "message": "main thread: %s" % exc}
-            conn.deliver(response, {"command": command, "response": response})
+            conn.deliver(response, {"command": command if response.get("status") == "success"
+                                    or "traceback" in response else None, "response": response})
 
         if _MAIN_TIMER is None:
             response = {"status": "error",
                         "message": "main-thread pump is not running (start "
                                    "the plugin on Painter's main thread)"}
-            conn.deliver(response, {"command": command, "response": response})
+            conn.deliver(response, {"command": None, "response": response})
             return
         _MAIN_QUEUE.put(runner)
 

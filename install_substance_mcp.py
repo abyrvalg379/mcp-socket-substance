@@ -205,8 +205,10 @@ def install_plugin(source, user_python, dry_run):
         return dst_pkg
     os.makedirs(dst_plugins, exist_ok=True)
     if os.path.isdir(dst_pkg):
-        shutil.rmtree(dst_pkg)
-    shutil.copytree(src_pkg, dst_pkg, ignore=shutil.ignore_patterns("__pycache__"))
+        backup = os.path.join(user_python, "backup-" + PLUGIN_NAME + "-" + os.urandom(6).hex())
+        os.rename(dst_pkg, backup)
+        print("Previous plugin:", backup)
+    shutil.copytree(src_pkg, dst_pkg, ignore=shutil.ignore_patterns("__pycache__", ".bridge-token", ".read-only"))
     return dst_pkg
 
 
@@ -238,7 +240,8 @@ def _enable_autostart(dry_run):
 # ── harness configs ───────────────────────────────────────────────────────
 
 def _read_text(path):
-    raw = open(path, "rb").read()
+    with open(path, "rb") as fh:
+        raw = fh.read()
     bom = raw.startswith(b"\xef\xbb\xbf")
     return raw.decode("utf-8-sig").replace("\r\n", "\n"), (b"\r\n" in raw), bom
 
@@ -246,10 +249,19 @@ def _read_text(path):
 def _write_text(path, text, crlf, bom, dry_run):
     if dry_run:
         return
-    shutil.copy2(path, path + BACKUP_SUFFIX)
+    backup = path + BACKUP_SUFFIX
+    if os.path.exists(backup):
+        os.rename(backup, backup + "-" + os.urandom(6).hex())
+    shutil.copy2(path, backup)
     data = text.replace("\n", "\r\n") if crlf else text
-    with open(path, "wb") as fh:
+    with tempfile.NamedTemporaryFile(dir=os.path.dirname(os.path.abspath(path)), delete=False) as fh:
         fh.write((b"\xef\xbb\xbf" if bom else b"") + data.encode("utf-8"))
+    try:
+        shutil.copymode(path, fh.name)
+        os.replace(fh.name, path)
+    finally:
+        if os.path.exists(fh.name):
+            os.unlink(fh.name)
 
 
 def _detect_indent(text):
@@ -263,6 +275,9 @@ def update_json_config(path, entry, dry_run=False):
     text, crlf, bom = _read_text(path)
     data = json.loads(text)
     servers = data.setdefault("mcp", {}).setdefault("servers", {})
+    current = servers.get(SERVER_KEY)
+    if isinstance(current, dict) and set(current) - {"type", "command", "args"}:
+        return "customized entry kept"
     if servers.get(SERVER_KEY) == entry:
         return "already registered"
     servers[SERVER_KEY] = entry
@@ -295,6 +310,9 @@ def update_toml_config(path, python, script, dry_run=False):
         end = start + 1
         while end < len(lines) and not lines[end].lstrip().startswith("["):
             end += 1
+        if any(line.strip() and not line.strip().startswith(("#", "command =", "args ="))
+               for line in lines[start+1:end]):
+            return "customized entry kept"
         if "\n".join(lines[start:end]).strip() == block:
             return "already registered"
         while end > start + 1 and not lines[end - 1].strip():
@@ -350,6 +368,74 @@ def _parse_list(value):
     return tuple(item.strip().lower() for item in value.split(",") if item.strip())
 
 
+def maintenance(args):
+    """Diagnose or retire a managed installation, preserving custom entries."""
+    from pathlib import Path
+    root = Path(painter_user_python_dir(_documents_dir())) / "plugins" / PLUGIN_NAME
+    script = str(root / "substance_mcp.py")
+    python = painter_python(find_painter_install()) or sys.executable
+    home = Path.home()
+    print("Python:", python, "exists:", os.path.isfile(python))
+    print("Plugin:", root, "installed:", os.path.isfile(script))
+    print("Token:", (root / ".bridge-token").is_file(), "read-only:", (root / ".read-only").exists())
+    if args.uninstall and not args.dry_run and _painter_running():
+        raise SystemExit("Close Painter before uninstalling.")
+    if args.uninstall and root.is_dir() and not _has_release(str(root.parent)):
+        raise SystemExit("Unrecognized plugin folder")
+    for name, cfg in (("codex", home / ".codex/config.toml"),
+                      ("zcode", home / ".zcode/cli/config.json")):
+        if not cfg.is_file():
+            print(name, "config absent")
+            continue
+        text, crlf, bom = _read_text(str(cfg))
+        changed = text
+        if name == "codex":
+            block = toml_block(python, script)
+            pattern = r"(?m)^" + re.escape(block) + r"(?=\n(?:[ \t]*\n)*(?:\[|\Z)|\Z)"
+            changed = re.sub(pattern, "", text, count=1)
+        else:
+            data = json.loads(text)
+            servers = data.get("mcp", {}).get("servers", {})
+            if servers.get(SERVER_KEY) == {"type": "stdio", "command": python, "args": [script]}:
+                del servers[SERVER_KEY]
+                changed = json.dumps(data, ensure_ascii=False, indent=_detect_indent(text)) + "\n"
+        print(name, "managed" if changed != text else "absent or customized (kept)", cfg)
+        if args.uninstall and changed != text:
+            _write_text(str(cfg), changed, crlf, bom, args.dry_run)
+    if args.uninstall:
+        if root.is_dir():
+            target = root.parent.parent / ("backup-" + PLUGIN_NAME + "-" + os.urandom(6).hex())
+            print("Move plugin to", target)
+            if not args.dry_run:
+                root.rename(target)
+        if os.name == "nt" and not args.dry_run:
+            import winreg
+            try:
+                with winreg.OpenKey(winreg.HKEY_CURRENT_USER, REG_PYTHON_PLUGINS + "\\" + PLUGIN_NAME,
+                                    0, winreg.KEY_SET_VALUE) as key:
+                    winreg.DeleteValue(key, "launch_at_start")
+            except FileNotFoundError:
+                pass
+        return 0
+    if not os.path.isfile(script):
+        return 1
+    messages = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+                {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+                {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                 "params": {"name": "diagnose_substance", "arguments": {}}}]
+    proc = subprocess.run([python, script], timeout=15, capture_output=True,
+                          input=b"".join((json.dumps(x) + "\n").encode() for x in messages))
+    proc.check_returncode()
+    init, tools, check = [json.loads(line) for line in proc.stdout.decode("utf8").splitlines()]
+    print("MCP UTF-8:", init["result"]["serverInfo"], "tools:", len(tools["result"]["tools"]))
+    report = check["result"]["content"][0]["text"]
+    print(report)
+    if check["result"].get("isError"):
+        return 1
+    return int(json.loads(report).get("bridge_version") != init["result"]["serverInfo"]["version"])
+
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Install MCP Socket for Substance 3D Painter.")
@@ -363,12 +449,24 @@ def main(argv=None):
                         help="harnesses to leave alone (comma-separated: zcode, codex)")
     parser.add_argument("--only", default="", metavar="LIST",
                         help="register only in these harnesses")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--diagnose", action="store_true", help="check the installed bridge and stdio client")
+    action.add_argument("--uninstall", action="store_true", help="back up plugin and remove managed entries")
+    parser.add_argument("--read-only", action="store_true", help="block Python execution, replay and log clearing")
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="backslashreplace")
     only, skip = _parse_list(args.only), _parse_list(args.skip)
 
+    if args.uninstall or args.diagnose:
+        if only or skip or args.source or args.no_register or args.read_only:
+            parser.error("Maintenance actions accept --dry-run only")
+        return maintenance(args)
+    if any(name not in ("codex", "zcode") for name in only + skip):
+        parser.error("Expected codex or zcode")
+    if not args.dry_run and _painter_running():
+        raise SystemExit("Close Painter before installation.")
     unpack_dir = tempfile.mkdtemp(prefix="mcp_socket_substance_setup_")
     try:
         source = resolve_source(args.source, unpack_dir)
@@ -376,7 +474,18 @@ def main(argv=None):
         user_python = painter_user_python_dir(documents)
         install = find_painter_install()
         python = painter_python(install) or sys.executable
+        if not all(os.path.isfile(os.path.join(source, PLUGIN_NAME, filename))
+                   for filename in ("__init__.py", "server.py", "ui.py", "substance_mcp.py",
+                                    "authoring.py", "commands.py")):
+            raise SystemExit("Incomplete release")
         pkg_dir = install_plugin(source, user_python, args.dry_run)
+        if not args.dry_run:
+            import secrets
+            from pathlib import Path
+            with open(os.path.join(pkg_dir, ".bridge-token"), "x", encoding="ascii") as fh:
+                fh.write(secrets.token_hex(32))
+            if args.read_only:
+                Path(pkg_dir, ".read-only").touch()
         script = os.path.join(pkg_dir, "substance_mcp.py")
 
         print("MCP Socket for Substance 3D Painter%s" % (" - DRY RUN" if args.dry_run else ""))

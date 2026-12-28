@@ -18,6 +18,9 @@ from __future__ import annotations
 import json
 import os
 import socket
+import uuid
+
+_CLIENT_ID = uuid.uuid4().hex
 import sys
 
 _DEFAULT_PORT = 9890
@@ -97,7 +100,12 @@ def _bridge_call(cmd_type: str, params: dict, port: int) -> dict:
     """
     with socket.create_connection(("127.0.0.1", port), timeout=_CALL_TIMEOUT) as sock:
         sock.settimeout(_CALL_TIMEOUT)
-        sock.sendall(json.dumps({"type": cmd_type, "params": params}).encode("utf-8"))
+        request = {"type": cmd_type, "params": params, "client_id": _CLIENT_ID}
+        path = os.path.join(os.path.dirname(__file__), ".bridge-token")
+        if os.path.isfile(path):
+            with open(path, encoding="ascii") as fh:
+                request["token"] = fh.read().strip()
+        sock.sendall(json.dumps(request).encode("utf-8"))
         buf = b""
         framer = _DocFramer()
         while True:
@@ -148,7 +156,7 @@ TOOLS = [
      "description": ("PHYSICAL screen capture (QScreen.grabWindow — the "
                      "CopyFromScreen class, correct on scaled monitors; do "
                      "not confuse with QWidget.grab which lies about DPI). "
-                     "mode 'window' = cropped Painter window, 'screen' = "
+                     "mode 'viewport' = native 3D view, 'window' = cropped Painter window, 'screen' = "
                      "full screen. focus=true raises Painter first (steals "
                      "focus — use only when acceptable). Returns the "
                      "filepath.")},
@@ -180,11 +188,40 @@ TOOLS = [
 ]
 
 
+_EXTRA = {
+    "get_layer_info": (["name", "uid", "texture_set", "parameters"],
+                       "Layer by exact name or hierarchy uid. Optional parameters lists generator keys to return."),
+    "get_mesh_maps": (["texture_set"], "Baked map resources per texture set. Null means missing."),
+    "search_resources": (["query", "resource_type", "shelf", "limit"],
+                         "Search shelf names by substring. Types include SMART_MATERIAL, SUBSTANCE and IMAGE. Limit 1-100."),
+    "get_api_help": (["symbol"], "Installed API signature and docs, e.g. layerstack.FillLayerNode.set_source."),
+    "diagnose_substance": ([], "Bridge, Python, port, authentication, write lock and project diagnostics.")
+}
+for _name, (_params, _description) in _EXTRA.items():
+    TOOLS.append(dict(name=_name, bridge=_name, params=_params, description=_description))
+
+
+import runpy
+_AUTHORING = runpy.run_path(os.path.join(os.path.dirname(__file__), "commands.py"))["TOOLS"]
+for _name, (_description, _props, _required) in _AUTHORING.items():
+    TOOLS.append(dict(name=_name, bridge=_name, params=list(_props), description=_description))
+
+
 def _tool_schema(tool: dict) -> dict:
+    if tool["name"] in _AUTHORING:
+        _, fields, required = _AUTHORING[tool["name"]]
+        return dict(type="object", properties=fields, required=required, additionalProperties=False)
     props: dict = {}
     required = []
     for param in tool["params"]:
-        if param == "code":
+        if param in ("query", "symbol"):
+            props[param] = {"type": "string", "minLength": 1}
+            required.append(param)
+        elif param == "parameters":
+            props[param] = {"type": "array", "items": {"type": "string"}}
+        elif param == "limit":
+            props[param] = {"type": "integer", "minimum": 1, "maximum": 100}
+        elif param == "code":
             props[param] = {"type": "string",
                             "description": "Python code to execute in "
                                            "Substance 3D Painter"}
@@ -195,7 +232,7 @@ def _tool_schema(tool: dict) -> dict:
                                            "call into one undo step "
                                            "(default true)"}
         elif param == "mode":
-            props[param] = {"type": "string", "enum": ["window", "screen"],
+            props[param] = {"type": "string", "enum": ["window", "screen", "viewport"],
                             "description": "capture target (default window)"}
         elif param == "stream":
             props[param] = {"type": "string",
@@ -214,12 +251,16 @@ def _tool_schema(tool: dict) -> dict:
 
 
 _READ_ONLY_TOOLS = {
+    *_EXTRA, "compare_before_after",
     "ping_substance", "get_scene_info", "get_hierarchy", "get_screenshot",
     "get_console_log", "list_instances", "get_session_log_path",
 }
 _DESTRUCTIVE_TOOLS = {
     "execute_substance_code", "replay_last_session",
 }
+
+
+_DESTRUCTIVE_TOOLS.update(set(_AUTHORING) - {"compare_before_after"})
 
 
 def _tool_annotations(name: str) -> dict:
@@ -242,7 +283,16 @@ def _call_tool(name: str, arguments: dict, port: int) -> tuple:
     if tool is None:
         raise ValueError(f"Unknown tool: {name}")
     params = {k: v for k, v in (arguments or {}).items() if v is not None}
-    reply = _bridge_call(tool["bridge"], params, port)
+    try:
+        reply = _bridge_call(tool["bridge"], params, port)
+    except OSError as exc:
+        if name != "diagnose_substance":
+            raise
+        reply = {"status": "success", "result": {"connected": False, "port": port,
+                 "error": str(exc), "hint": "Start Painter and enable the Python plugin."}}
+    if name == "diagnose_substance" and reply.get("status") == "success":
+        reply["result"].update(stdio_python=sys.executable, encoding=sys.stdout.encoding,
+                               tools=len(TOOLS), client_version="0.5.0")
     if reply.get("status") == "success":
         result = reply.get("result", "")
         text = result if isinstance(result, str) else json.dumps(
@@ -288,7 +338,7 @@ def _handle(msg: dict, port: int) -> None:
                 "resources": {"listChanged": False, "subscribe": False},
                 "prompts": {"listChanged": False},
             },
-            "serverInfo": {"name": "mcp-socket-substance", "version": "0.2.1"},
+            "serverInfo": {"name": "mcp-socket-substance", "version": "0.5.0"},
         })
     elif method == "notifications/initialized":
         pass

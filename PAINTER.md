@@ -5,6 +5,28 @@
 
 ## Статус
 
+- **v0.5.0** (28.12.2026) — 30 тулов: +8 операций со слоями и смешиванием
+  (`set_blending_mode`, `set_channel_opacity`, `set_active_channels`, `create_group`,
+  `duplicate_layer`, `move_layer`, `add_filter`, `add_anchor_point`). Дублирование,
+  объединение и перенос идут через штатные команды видимой панели Layers; `move_layer`
+  — физический драг мышью, только с `allow_mouse=true` (проверено на Windows, 100%).
+  Новый модуль `authoring.py` (правки слоёв, сравнение, экспорт, бэйк), схемы тулов —
+  `commands.py`.
+- **v0.4.0** (28.12.2026) — 22 тула: +7 текстурирования (`create_fill_layer`,
+  `add_generator`, `set_layer_parameters`, `apply_smart_material`,
+  `compare_before_after`, `export_textures`, `bake_mesh_maps`). Экспорт и бэйк —
+  отдельное согласие; SPP не сохраняется.
+- **v0.3.0** (28.12.2026) — 15 тулов (+`get_layer_info`, `get_mesh_maps`,
+  `search_resources`, `get_api_help`, `diagnose_substance`), режим
+  `get_screenshot(mode="viewport")`. Доступ: каждый запрос несёт локальный токен
+  (`.bridge-token` рядом с установленным скриптом, создаёт установщик); один процесс
+  stdio держит блокировку записи 60 с после последней пишущей команды; установка
+  `install.cmd --read-only` запрещает execute, повтор журнала и очистку кольца.
+  Обслуживание: `diagnose.cmd` (пути, конфиги, UTF-8, тулы, соединение) и
+  `uninstall.cmd` (папка плагина — в резервную копию, стандартные записи удаляются,
+  изменённые сохраняются). Установщик не работает при запущенном Painter'е и прежнюю
+  папку плагина переименовывает в `backup-…`, а не удаляет.
+
 - **v0.2.1** (28.12.2026) — stdio в UTF-8 независимо от кодовой страницы Windows
   (`reconfigure` stdin/stdout; у клиентов, стартующих Python с легаси-кодировкой,
   `tools/list` таймаутил), ответы на MCP `ping` и `resources/templates/list`;

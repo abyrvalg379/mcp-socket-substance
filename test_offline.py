@@ -31,6 +31,11 @@ EXPECTED_TOOLS = [
     "ping_substance", "execute_substance_code", "get_scene_info",
     "get_hierarchy", "get_screenshot", "get_console_log", "clear_console_log",
     "list_instances", "replay_last_session", "get_session_log_path",
+    "get_layer_info", "get_mesh_maps", "search_resources", "get_api_help", "diagnose_substance",
+    "create_fill_layer", "add_generator", "set_layer_parameters", "apply_smart_material",
+    "compare_before_after", "export_textures", "bake_mesh_maps",
+    "set_blending_mode", "set_channel_opacity", "set_active_channels", "move_layer",
+    "duplicate_layer", "create_group", "add_filter", "add_anchor_point",
 ]
 
 # ── stub of the substance_painter API (just what the bridge queries) ──────
@@ -78,6 +83,9 @@ class Node:
         self._children, self._effects = list(children), list(effects)
         self._visible, self._blending, self._opacity = visible, blending, opacity
         self._has_mask = has_mask
+
+    def uid(self):
+        return 101
 
     def get_name(self):
         return self._name
@@ -315,7 +323,7 @@ def _tests(port, server):
         assert child["blending_mode"] == "Multiply" and child["opacity"] == 0.5
         assert child["type"] == "PaintLayer" and child["visible"] is True
         paint = nodes[1]
-        assert paint["effects"] == [{"name": "Dirt Generator", "type": "Generator"}]
+        assert paint["effects"] == [{"uid": "101", "name": "Dirt Generator", "type": "Generator"}]
         assert paint["has_mask"] is True and paint["mask_enabled"] is True
         assert paint["blending_mode"] == "Normal" and paint["opacity"] == 1.0
 
@@ -610,6 +618,7 @@ def main() -> int:
         run("auto-installer", lambda: _installer_cases(sandbox))
         for name, fn in _tests(port, server):
             run(name, fn)
+        server._lease["until"] = 0
         run("stdio server JSON-RPC", lambda: _stdio(port, server))
     finally:
         server.stop()

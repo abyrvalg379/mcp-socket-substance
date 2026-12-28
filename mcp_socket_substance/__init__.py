@@ -29,6 +29,7 @@ def _report(text: str) -> None:
 def start_plugin() -> None:
     try:
         from mcp_socket_substance import server
+        server.require_token()
         server.start()
     except Exception:  # noqa: BLE001 — a broken bridge must not break Painter
         _report("[MCP_Socket_Substance] start_plugin failed:\n"
@@ -48,7 +49,8 @@ def reload_plugin() -> None:
     """substance_painter_plugins.reload_plugin() calls this between close and
     start, so a toggle in the Python menu re-reads server.py / ui.py."""
     import importlib
-    for name in ("mcp_socket_substance.ui", "mcp_socket_substance.server"):
+    for name in ("mcp_socket_substance.ui", "mcp_socket_substance.commands",
+                 "mcp_socket_substance.authoring", "mcp_socket_substance.server"):
         try:
             importlib.reload(importlib.import_module(name))
         except Exception:  # noqa: BLE001

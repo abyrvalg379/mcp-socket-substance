@@ -2,9 +2,9 @@
 
 Local MCP bridge for Substance 3D Painter — the Painter branch of the [mcp-socket](https://github.com/abyrvalg379/mcp-socket) family. A TCP listener runs inside Painter and speaks the same wire protocol as the Blender bridge (blender-mcp 1.6.x compatible), so any MCP client can drive Painter through typed tools.
 
-**Author:** Maksim Kovalev · **Version:** 0.2.1 · **License:** GPL-3.0
+**Author:** Maksim Kovalev · **Version:** 0.5.0 · **License:** GPL-3.0
 
-*Документация на русском: [README.ru.md](README.ru.md)* · Architecture notes and Painter 12.1 gotchas: [PAINTER.md](PAINTER.md)
+*Документация на русском: [README.ru.md](README.ru.md)*
 
 ## How it works
 
@@ -15,13 +15,13 @@ MCP client → substance_mcp.py (stdio) → TCP 127.0.0.1:9890 → mcp_socket_su
 Painter's Python API and Qt are main-thread-only, so every command is queued and run by a `QTimer` pump on the main thread; the reply is handed to the connection's own writer thread (180 s client cap). Wire protocol — one JSON document per request, no framing:
 
 ```
-→ {"type": "ping", "params": {}}
+→ {"type": "ping", "params": {}, "token": "<local token>"}
 ← {"status": "success", "result": {...}}
 ```
 
 The port auto-walks 9890→9900 for a second Painter; a `%TEMP%` instance registry with a 10 s heartbeat tracks live pids.
 
-## Tools (10)
+## Tools (30)
 
 | Tool | Purpose |
 |------|---------|
@@ -35,6 +35,54 @@ The port auto-walks 9890→9900 for a second Painter; a `%TEMP%` instance regist
 | `list_instances` | live Painter instances from a `%TEMP%` registry (pid, port, version, project) |
 | `replay_last_session` | **DESTRUCTIVE** re-run of the modifying commands of the last recorded session (read-only steps skipped, replayed steps marked) |
 | `get_session_log_path` | path of the newest JSONL session log |
+| `get_layer_info` | Channels, opacity, sources and effects by exact layer name or uid |
+| `get_mesh_maps` | Mesh maps by texture set. Null indicates no assigned resource |
+| `search_resources` | Resource ID substring with optional shelf, resource_type and limit (1–100) |
+| `get_api_help` | Signature and help from the installed Painter API |
+| `diagnose_substance` | Versions, Python, encoding, port, project and write lock |
+
+## Layers and blending in 0.5.0
+
+Use `get_scene_info` to discover `blending_modes` in the installed Painter version. Valid modes depend on node and channel. Use the string IDs in `get_hierarchy` and verify the resulting values with `get_layer_info`.
+
+| Tool | Usage |
+|---|---|
+| `set_blending_mode` | Set the blend for one channel or effect. Example `{"uid":"123","channel":"BaseColor","mode":"Multiply"}`. |
+| `set_channel_opacity` | Set one opacity from 0 to 1. For a mask effect supply the layer and effect IDs without a channel, e.g. `{"uid":"123","effect_uid":"127","opacity":0.65}`. |
+| `set_active_channels` | Replace the enabled channels of a fill layer. Include every desired name in `channels`. Inspect sources first. |
+| `create_group` | Create a top group with `name`, optionally inside `parent_uid`. To wrap contiguous siblings supply `layer_uids` instead of a parent. |
+| `duplicate_layer` | Duplicate a layer by `uid` via the Layers panel. Optional `name` sets a unique new name. |
+| `move_layer` | Reorder visible siblings by `uid`, `target_uid` and `side` (`above` or `below`). See restrictions below. |
+| `add_filter` | Insert a FILTER resource such as `blur/blur`. Set `context` to `content` or `mask`. Check `usages` before insertion. |
+| `add_anchor_point` | Insert a named anchor in content or in an existing mask. Returns `effect_uid`. |
+
+To combine generators, use `add_generator` with `append=true` on an existing mask. Set the mode with the layer `uid` and generator `effect_uid`. Omit `channel` for mask effects and specify it for content effects. If the bottom layer should interact with layers outside its group, check the group’s `Passthrough` mode on that channel.
+
+**UI operations.** On Painter 12.1, duplication and grouping use native actions on the visible Layers panel and change selection. Renaming may require a separate undo step. Moving requires explicit permission to control the physical mouse and `allow_mouse=true`. Tested on Windows at 100% scaling. Bring Painter to the foreground with both uniquely named rows fully visible in the active stack. Release buttons and modifiers. Keep the window active during the drag. After any error inspect the actual order with `get_hierarchy` before retrying. Read-only mode blocks all eight operations. Session replay skips them.
+
+## Texturing
+
+The default target is the active stack. Specify `texture_set` and optionally `stack` for another target. Use string `uid` values from `get_hierarchy` in the current project. Edit layers in painting mode.
+
+| Tool | Purpose |
+|---|---|
+| `create_fill_layer` | Create a uniquely named top fill with `channels`, e.g. `{"BaseColor":[0.25,0.12,0.05],"SpecularRoughness":0.8}`. Values range from 0 to 1. RGB uses sRGB. |
+| `add_generator` | Add a black mask and generator to an unmasked layer. Supply `uid` and `resource`, e.g. `mg_dirt/mg_dirt`. |
+| `set_layer_parameters` | Set visibility, name, opacity across active channels or replace fill sources. Use `parameters` for a mask generator, specifying `generator_uid` when several exist. |
+| `apply_smart_material` | Insert a top group using exact `resource` and `shelf` from `search_resources` with type `SMART_MATERIAL`. The default shelf is `starter_assets`. |
+| `compare_before_after` | Call `action="before"`, edit and wait for redraw, then call `action="after"`. Keep the camera and window fixed. One baseline per instance. Returns temporary PNG paths. |
+| `export_textures` | Use `preset` from `get_scene_info`, `directory` (new absolute path) and `size` (128–8192, power of two). Preview by default. `execute=true` writes 8-bit PNGs for one stack. Review `files` and `not_written`. |
+| `bake_mesh_maps` | Use `action="preview"` with `texture_set` for enabled maps and log₂ resolution. `action="start"` with matching `confirm_maps` replaces those maps using current settings. Poll `action="status"` until `finished` and inspect `status`. |
+
+Layer edits use Painter history groups. Obtain permission before export or baking. Session replay skips these seven commands. Read-only mode permits comparison, previews and status checks. Bakes started from painting mode return to it automatically. These commands do not save SPP files.
+
+## Using v0.5.0
+
+- `get_screenshot(mode="viewport")` captures the visible Viewer3D without side panels. Tested with an overlapping window on Windows and Painter 12.1. View overlays remain. Keep Painter unminimized.
+- `get_layer_info(name="AO Dirt - Umber", parameters=["dirt_level"])` filters generator parameters. Use the string `uid` from `get_hierarchy` for duplicate names. Map and layer queries accept `texture_set`.
+- `search_resources(query="mg_dirt", resource_type="SUBSTANCE")` searches resource IDs. `get_api_help(symbol="layerstack.FillLayerNode.set_source")` reads API documentation without executing user code.
+- Run `diagnose.cmd` with Painter open to check paths, configurations, UTF-8, tool discovery and connectivity. Close Painter and clients before `uninstall.cmd --dry-run` and `uninstall.cmd`. Standard entries are removed. Check customized entries separately. The plugin is moved to a backup beside plugins. Remove other clients’ entries separately.
+
 
 ## Agent ergonomics
 
@@ -58,7 +106,7 @@ Any OS or by hand: `python install_substance_mcp.py` (Python 3.8+, Painter close
 
 ### Connect from any MCP client
 
-Version 0.2.1 uses UTF-8 for stdio regardless of the Windows code page. The installer also adds `-X utf8` for Codex. Other stdio clients can use Painter’s Python and the script path alone. Adapt the following JSON to your client’s configuration format.
+Version 0.5.0 uses UTF-8 for stdio regardless of the Windows code page. The installer also adds `-X utf8` for Codex. Other stdio clients can use Painter’s Python and the script path alone. Adapt the following JSON to your client’s configuration format.
 
 ```json
 {
@@ -94,7 +142,9 @@ python test_offline.py                   # no Painter needed
 
 ## Security
 
-localhost-only, no authentication, and `execute_substance_code` runs arbitrary Python in your Painter — this is a single-workstation tool for artist+agent workflows, not a service. Do not expose the port.
+The localhost bridge uses `.bridge-token` next to the installed script. Processes with access to the user's files can read it. Never distribute the installed directory or expose the port. Update both components together and restart clients.
+
+`execute_substance_code` runs arbitrary Python. Install with `install.cmd --read-only` to block Python, replay and log clearing. Project inspection and screenshots remain available. A normal reinstall enables writes. Each stdio process holds a 60-second lease after its last write, including any Python execution. Clients sharing one process share its lease.
 
 ## Related tools
 

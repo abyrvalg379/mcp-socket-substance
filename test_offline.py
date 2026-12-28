@@ -489,11 +489,11 @@ def _installer_cases(sandbox):
     text = open(toml, encoding="utf-8").read()
     import tomllib
     parsed = tomllib.loads(text)
-    assert parsed["mcp_servers"]["substance"] == {"command": python, "args": [script]}
+    assert parsed["mcp_servers"]["substance"] == {"command": python, "args": ["-X", "utf8", script]}
     assert parsed["features"] == {"memories": True} and text.startswith('model = "x"\n')
     assert inst.update_toml_config(toml, python, script) == "already registered"
     assert inst.update_toml_config(toml, python, r"D:\other.py").startswith("registered")
-    assert tomllib.loads(open(toml, encoding="utf-8").read())["mcp_servers"]["substance"]["args"] == [r"D:\other.py"]
+    assert tomllib.loads(open(toml, encoding="utf-8").read())["mcp_servers"]["substance"]["args"] == ["-X", "utf8", r"D:\other.py"]
 
     # harness selection: only / skip
     home = os.path.expanduser("~")
@@ -523,18 +523,19 @@ def _stdio(port, server):
     proc = subprocess.Popen(
         [sys.executable, os.path.join(HERE, "mcp_socket_substance", "substance_mcp.py"),
          "--port", str(port)],
+        env=dict(os.environ, PYTHONIOENCODING="cp1251", PYTHONUTF8="0"),
         stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, text=True, encoding="utf-8")
 
     def rpc(message):
-        proc.stdin.write(json.dumps(message) + "\n")
+        proc.stdin.write(json.dumps(message, ensure_ascii=False) + "\n")
         proc.stdin.flush()
         return json.loads(proc.stdout.readline())
 
     try:
         init = rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
         assert init["result"]["serverInfo"] == {"name": "mcp-socket-substance",
-                                                "version": "0.2.0"}
+                                                "version": server.VERSION}
         tools = rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]
         assert [t["name"] for t in tools] == EXPECTED_TOOLS
         by_name = {t["name"]: t for t in tools}
@@ -555,6 +556,14 @@ def _stdio(port, server):
         text = failed["result"]["content"][0]["text"]
         assert "division by zero" in text and "ZeroDivisionError" in text
         assert "--- stderr ---\nboom" in text and "--- traceback ---" in text
+        for method, expected in (("ping", {}), ("resources/templates/list", {"resourceTemplates": []})):
+            assert rpc({"jsonrpc": "2.0", "id": method, "method": method})["result"] == expected
+        label = "Грязь по AO — 翡翠"
+        echo = rpc({"jsonrpc": "2.0", "id": "тест", "method": "tools/call",
+                    "params": {"name": "execute_substance_code",
+                               "arguments": {"code": "result = " + repr(label)}}})
+        assert echo["id"] == "тест"
+        assert json.loads(echo["result"]["content"][0]["text"])["returned"] == label
         resources = rpc({"jsonrpc": "2.0", "id": 5, "method": "resources/list"})
         assert resources["result"]["resources"] == []
     finally:

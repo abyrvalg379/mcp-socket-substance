@@ -2,7 +2,7 @@
 
 Local MCP bridge for Substance 3D Painter — the Painter branch of the [mcp-socket](https://github.com/abyrvalg379/mcp-socket) family. A TCP listener runs inside Painter and speaks the same wire protocol as the Blender bridge (blender-mcp 1.6.x compatible), so any MCP client can drive Painter through typed tools.
 
-**Author:** Maksim Kovalev · **Version:** 0.2.0 · **License:** GPL-3.0
+**Author:** Maksim Kovalev · **Version:** 0.2.1 · **License:** GPL-3.0
 
 *Документация на русском: [README.ru.md](README.ru.md)* · Architecture notes and Painter 12.1 gotchas: [PAINTER.md](PAINTER.md)
 
@@ -44,7 +44,7 @@ The port auto-walks 9890→9900 for a second Painter; a `%TEMP%` instance regist
 
 ## Install
 
-**Windows, one step:** unpack the release and double-click `install.cmd` — or drag the release zip onto it. The script finds everything else itself: Painter's plugin folder, the Python shipped with Painter (you need no Python of your own), the autostart flag, and the agent harnesses installed on the machine, where it registers the server (config backed up first; an identical entry is never rewritten). For any other MCP client it prints a ready-to-paste entry.
+**Windows, one step:** close Painter and your MCP clients, extract the release and double-click `install.cmd` — or drag the release zip onto it. The installer finds everything else itself: Painter's plugin folder, the Python shipped with Painter (you need no Python of your own), the autostart flag and the Codex / ZCode configurations present on the machine, where it registers the server (each config is backed up first; an identical entry is never rewritten). For any other MCP client it prints ready-to-paste JSON and TOML examples. Restart your MCP client.
 
 Then start Painter — the listener auto-starts on `127.0.0.1:9890` (busy port → walks +1…+10 for a second Painter).
 
@@ -58,7 +58,7 @@ Any OS or by hand: `python install_substance_mcp.py` (Python 3.8+, Painter close
 
 ### Connect from any MCP client
 
-The server is plain stdio MCP with zero dependencies, so every client works the same way. The command is Painter's own Python plus the installed `substance_mcp.py` — the installer prints the exact paths of your machine. JSON-configured clients:
+Version 0.2.1 uses UTF-8 for stdio regardless of the Windows code page. The installer also adds `-X utf8` for Codex. Other stdio clients can use Painter’s Python and the script path alone. Adapt the following JSON to your client’s configuration format.
 
 ```json
 {
@@ -76,7 +76,7 @@ TOML-configured clients:
 ```toml
 [mcp_servers.substance]
 command = 'C:\Program Files\Adobe\Adobe Substance 3D Painter\resources\pythonsdk\python.exe'
-args = ['C:\Users\you\Documents\Adobe\Adobe Substance 3D Painter\python\plugins\mcp_socket_substance\substance_mcp.py']
+args = ["-X", "utf8", 'C:\Users\you\Documents\Adobe\Adobe Substance 3D Painter\python\plugins\mcp_socket_substance\substance_mcp.py']
 ```
 
 `--port 9891` or the `SUBSTANCE_MCP_SOCKET_PORT` env var selects a second Painter instance.

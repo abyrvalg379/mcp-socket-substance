@@ -279,7 +279,7 @@ def update_json_config(path, entry, dry_run=False):
 
 def toml_block(python, script):
     """[mcp_servers.substance] table in the shape Codex writes its own entries."""
-    return "[mcp_servers.%s]\ncommand = %s\nargs = [%s]" % (
+    return "[mcp_servers.%s]\ncommand = %s\nargs = [\"-X\", \"utf8\", %s]" % (
         SERVER_KEY, json.dumps(python), json.dumps(script))
 
 
@@ -364,6 +364,9 @@ def main(argv=None):
     parser.add_argument("--only", default="", metavar="LIST",
                         help="register only in these harnesses")
     args = parser.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     only, skip = _parse_list(args.only), _parse_list(args.skip)
 
     unpack_dir = tempfile.mkdtemp(prefix="mcp_socket_substance_setup_")
@@ -392,8 +395,7 @@ def main(argv=None):
             results = register_harnesses(python, script, only, skip, args.dry_run)
         for name, path, state in results:
             print("%-9s: %s  (%s)" % (name, state, path))
-        if not results or args.no_register:
-            print_generic_config(python, script)
+        print_generic_config(python, script)
 
         print("\nDone. Start Substance 3D Painter - the bridge listens on "
               "127.0.0.1:9890 (auto-offsets +1..+10 when busy); the \"MCP Socket\" "

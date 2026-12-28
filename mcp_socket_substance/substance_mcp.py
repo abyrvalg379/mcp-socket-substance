@@ -288,10 +288,14 @@ def _handle(msg: dict, port: int) -> None:
                 "resources": {"listChanged": False, "subscribe": False},
                 "prompts": {"listChanged": False},
             },
-            "serverInfo": {"name": "mcp-socket-substance", "version": "0.2.0"},
+            "serverInfo": {"name": "mcp-socket-substance", "version": "0.2.1"},
         })
     elif method == "notifications/initialized":
         pass
+    elif method == "ping":
+        _result(req_id, {})
+    elif method == "resources/templates/list":
+        _result(req_id, {"resourceTemplates": []})
     elif method == "tools/list":
         _result(req_id, {"tools": _tool_definitions()})
     elif method == "resources/list":
@@ -322,6 +326,10 @@ def _handle(msg: dict, port: int) -> None:
 
 
 def main() -> None:
+    # MCP pipes carry UTF-8 even when Windows or the parent selects a legacy codec.
+    sys.stdin.reconfigure(encoding="utf-8", errors="strict")
+    sys.stdout.reconfigure(encoding="utf-8", errors="strict", newline="\n")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     port = _bridge_port()
     print(f"[MCP_Socket_Substance_server] started, bridge port {port}",
           file=sys.stderr, flush=True)

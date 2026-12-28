@@ -35,7 +35,7 @@ def main():
     top = "%s_v%s" % (NAME, version())
     os.makedirs(OUT, exist_ok=True)
     target = os.path.join(OUT, top + ".zip")
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+    with zipfile.ZipFile(target, "x", zipfile.ZIP_DEFLATED) as archive:
         for rel in release_files():
             archive.write(os.path.join(HERE, rel), top + "/" + rel)
     print("%s  %d bytes, %d files" % (target, os.path.getsize(target),

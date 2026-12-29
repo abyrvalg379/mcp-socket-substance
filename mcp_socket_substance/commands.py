@@ -90,7 +90,8 @@ def choices(values):
 
 
 def tool(name, doc, fields, required="", safe=False):
-    EXTENDED[name] = (doc, fields, required.split())
+    req = list(required) if isinstance(required, (list, tuple)) else required.split()
+    EXTENDED[name] = (doc, fields, req)
     if safe:
         SAFE.add(name)
 
@@ -135,7 +136,7 @@ tool("resource_io","Import into project/session by usage or export a group/mask 
 tool("transfer_layer","Create a linked instance or copy a group via smart material in another texture set. Preview unless execute=true.",
      dict(ITEM,destination=TEXT,destination_stack=TEXT,action=choices("instance copy_group"),execute=BOOL),"uid destination action")
 tool("batch_edit","Preview or execute up to 50 actions, stopping on failure. Steps are {tool,arguments}. Optional uids expand a template. See bridge_capabilities.",
-     dict(TARGET,steps={"type":"array","items":OBJ},uids=STRINGS,execute=BOOL),"steps")
+     dict(TARGET,steps={"type":"array","items":OBJ},uids=STRINGS,checkpoint=TEXT,continue_on_error=BOOL,execute=BOOL),"steps")
 tool("checkpoint","Create, list, export or restore named checkpoints of supported layer settings. Restore previews unless execute=true.",
      dict(TARGET,action=choices("create list export restore"),name=TEXT,uids=STRINGS,execute=BOOL),"action")
 tool("edit_session","Start a named MCP Edits group, inspect, hide or show by name in this stack. Use returned parent_uid for new layers.",
@@ -153,4 +154,69 @@ tool("capture_views","Capture 1-8 camera poses, view modes or lighting variants.
      dict(views={"type":"array","items":OBJ},wait_ms=INT),"views")
 tool("compare_variants","Capture mutually exclusive layer or group variants and restore visibility. Use siblings.",
      dict(TARGET,uids=STRINGS,wait_ms=INT),"uids")
+# v0.7.0 advanced tools (30). Added to EXTENDED/TOOLS through tool().
+DETAIL = choices("summary normal full")
+MASK_TARGET = dict(TARGET, uid=TEXT)
+MASK_STEPS = {"type": "array", "items": OBJ}
+tool("build_procedural_mask", "Plan or build a procedural mask from a named preset (AO dirt, curvature edge wear, position gradient, world-space normal directions, thickness, top/bottom accumulation, horizontal dust, directional streaks, exposed edges, cavity dirt, fresh/old damage) or an explicit effect chain. Parameters: intensity, contrast, balance, scale, seed, invert, blur, direction, height_range, edge_width, edge_softness, grunge_amount, noise_scale, opacity. Preview by default; execute=true requires target layer uid.",
+     dict(MASK_TARGET, preset=TEXT, parameters=OBJ, steps=MASK_STEPS, execute=BOOL), [], False)
+tool("inspect_mask_stack", "Inspect mask effects of a layer with source resources, parameters and UIDs. detail=summary|normal|full.",
+     dict(MASK_TARGET, detail=DETAIL, limit=LIMIT, offset=INT), "uid", True)
+tool("copy_mask_stack", "Reconstruct supported mask effect chain from source_uid onto target_uid. Not a pixel-exact copy. Preview by default; Choose an unmasked target. Existing masks are protected.",
+     dict(MASK_TARGET, source_uid=TEXT, replace=BOOL, execute=BOOL), "uid source_uid")
+tool("combine_masks", "Append supported mask effects from source_uid onto target uid using a Painter blend mode (Multiply, Add, Subtract, Max, Min, Overlay, Screen, Normal). Preview by default; reconstructed, not exact copy.",
+     dict(MASK_TARGET, source_uid=TEXT, mode=choices("Multiply Add Subtract Max Min Overlay Screen Normal"), execute=BOOL), "uid source_uid")
+tool("build_effect_chain", "Build a JSON effect chain on a layer mask or content. Steps support generator, fill, levels, compare, blur, histogram_scan, slope_blur, filter, anchor_point, smart_mask. Preview by default.",
+     dict(ITEM, context=CONTEXT, steps=MASK_STEPS, execute=BOOL), "uid steps")
+tool("validate_dependencies", "Detect cycles, gaps and duplicates in an effect-chain JSON (steps) or in live anchor-point dependencies. Read-only.",
+     dict(TARGET, steps=MASK_STEPS, external_ids=STRINGS), [], True)
+tool("list_materials", "List built-in declarative PBR material templates (10) with filter, pagination and detail=summary|normal|full.",
+     dict(query=TEXT, category=TEXT, detail=DETAIL, limit=LIMIT, offset=INT), [], True)
+tool("inspect_material_template", "Inspect one material template: global parameters, ranges, defaults, components, layers, required channels and mesh maps. detail=summary|normal|full.",
+     dict(template=TEXT, detail=DETAIL), "template", True)
+tool("build_material", "Plan or build an editable multi-layer material group from a template and global parameters (age, wear, dirt, dust, rust, humidity, oil, roughness, metalness, paint_color, primer_color, metal_color, scale, seed, intensity, quality). Supports components, disable_components, parent_uid. Preview by default; returns UIDs and partial report.",
+     dict(TARGET, template=TEXT, name=TEXT, parameters=OBJ, components=STRINGS, disable_components=STRINGS, parent_uid=TEXT, execute=BOOL), "template")
+tool("update_material", "Update an existing material group by uid or name. User-edited layers are protected and skipped unless overwrite_user_edits=true. Preview by default.",
+     dict(TARGET, uid=TEXT, name=TEXT, template=TEXT, parameters=OBJ, components=STRINGS, disable_components=STRINGS, visible=BOOL, overwrite_user_edits=BOOL, execute=BOOL), [])
+tool("create_material_variants", "Create independent A/B/C material variants or a parameter range series. Preview by default; execute=true builds separate groups. Supports named presets.",
+     dict(TARGET, template=TEXT, name=TEXT, parameters=OBJ, variants=OBJ, parameter=TEXT, start=FLOAT, end=FLOAT, count=INT, preset=TEXT, components=STRINGS, disable_components=STRINGS, parent_uid=TEXT, continue_on_error=BOOL, execute=BOOL), "template")
+tool("switch_material_variant", "Make one material variant group visible and hide the listed/prefix sibling variants. Returns changed visibility.",
+     dict(TARGET, target=TEXT, names=STRINGS, prefix=TEXT, hide_others=BOOL), "target")
+tool("export_material_json", "Export portable material JSON (template plan or supported live group structure) without UID dependence. Optional path; existing file is protected unless overwrite=true.",
+     dict(TARGET, uid=TEXT, group=TEXT, template=TEXT, name=TEXT, parameters=OBJ, preset=TEXT, components=STRINGS, disable_components=STRINGS, path=TEXT, overwrite=BOOL, detail=DETAIL), [])
+tool("import_material_json", "Validate and reconstruct a portable material JSON into the target stack/group. Does not transfer painted pixels; skipped/unsupported elements are reported. Preview by default.",
+     dict(TARGET, document=OBJ, json=TEXT, path=TEXT, name=TEXT, parent_uid=TEXT, execute=BOOL), [])
+tool("validate_material_json", "Validate material JSON schema, format version, parameters and unsafe fields without executing anything. Read-only.",
+     dict(document=OBJ, json=TEXT, path=TEXT, material_id=TEXT), [], True)
+tool("capture_turntable", "Capture a real Painter viewport turntable (1-36 angles, default 8) around a pivot, including optional top view, labels and contact sheet. Restores camera, display mode and selection via try/finally with per-property errors.",
+     dict(TARGET, count=INT, start_deg=FLOAT, step_deg=FLOAT, elevation_deg=FLOAT, pivot=VECTOR, zoom=FLOAT, include_top=BOOL, labels_prefix=TEXT, wait_ms=INT, max_size=INT, sheet_width=INT), [])
+tool("capture_channels", "Capture viewport display modes for Base Color, Roughness, Metallic, Normal, Height, AO, Opacity, Emissive or Mask where available. Contact sheet with labels; restores view/selection. Screenshots are display-referred, not linear PBR data.",
+     dict(TARGET, channels=STRINGS, uid=TEXT, wait_ms=INT, max_size=INT, sheet_width=INT), [])
+tool("capture_detail", "Macro viewport capture toward a pivot/zoom or FOV, optional normalized or pixel crop to a new PNG. Restores camera, display mode and selection.",
+     dict(TARGET, pivot=VECTOR, zoom=FLOAT, fov=FLOAT, crop=OBJ, wait_ms=INT, max_size=INT), [])
+tool("analyze_image", "Local image analysis with stdlib PNG decoder and optional lazy QImage: histogram, luminance, contrast, clipping, mean RGB, saturation, detail score, region crop, downsample and optional background exclusion. Viewport screenshots are not linear PBR channel data.",
+     dict(path=TEXT, region=OBJ, max_dim=INT, exclude_background=BOOL, values=BOOL, full_histogram=BOOL, report_path=TEXT, overwrite=BOOL, detail=DETAIL), "path", True)
+tool("compare_images", "Compare two local images: changed pixel percentage, mean/max difference, optional PNG difference map. No Painter state touched.",
+     dict(a=TEXT, b=TEXT, threshold=INT, diff_path=TEXT, overwrite=BOOL, detail=DETAIL), "a b", True)
+tool("generate_visual_report", "Build a labelled contact sheet and compact analysis report for several real images. Optional report_path; existing report protected unless overwrite=true.",
+     dict(images={"type": "array", "items": OBJ}, sheet_width=INT, report_path=TEXT, overwrite=BOOL), "images", True)
+tool("validate_pbr", "Validate PBR project or supplied snapshot. Findings carry code, severity (ERROR/WARNING/INFO), message, uid, layer_path, channel, evidence, recommendation and certainty. No automatic fixes.",
+     dict(texture_set=TEXT, snapshot=OBJ, detail=DETAIL, limit=LIMIT, offset=INT), [], True)
+tool("analyze_project_cost", "Heuristic project structure/cost analysis: layers, effects, masks, depth, procedural sources, repeated resources, expensive filters, anchors, dependency graph, unused channels, recommendations and Texture Set report. Not a GPU/VRAM measurement.",
+     dict(TARGET, snapshot=OBJ, detail=DETAIL, limit=LIMIT, offset=INT), [], True)
+tool("inspect_resource_usage", "List resources observed in layer sources and procedural parameters, usage counts, repeats and unverified resources. Read-only.",
+     dict(TARGET, snapshot=OBJ, detail=DETAIL, limit=LIMIT, offset=INT), [], True)
+tool("list_export_profiles", "List built-in texture export profiles: Blender Principled BSDF, Maya Arnold Standard Surface, Unreal Engine, Unity URP, Unity HDRP, Generic Metallic Roughness, Generic Specular Glossiness.",
+     dict(detail=DETAIL, limit=LIMIT, offset=INT), [], True)
+tool("plan_texture_export", "Preview an export plan/manifest for a profile: formats, bit depths, normal convention, ORM/RMA packing, UDIM, custom template, output paths and conflicts. Never writes files.",
+     dict(texture_set=TEXT, texture_sets=STRINGS, profile=TEXT, directory=TEXT, resolution=INT, format=choices("PNG TGA TIFF EXR"), bit_depth=INT, normal_convention=choices("OpenGL DirectX"), packing=TEXT, channels=STRINGS, template=TEXT, udim=BOOL, overwrite=BOOL), "profile directory", True)
+tool("export_texture_profile", "Custom names, packing, UDIM and channel selection are plan-only. Export textures through a matching native Painter export preset for a profile, with execution only when execute=true, overwrite protection and JSON manifest. If no native preset matches, fails honestly without writing.",
+     dict(TARGET, profile=TEXT, directory=TEXT, resolution=INT, format=choices("PNG TGA TIFF EXR"), bit_depth=INT, normal_convention=choices("OpenGL DirectX"), packing=TEXT, channels=STRINGS, template=TEXT, udim=BOOL, overwrite=BOOL, manifest_path=TEXT, execute=BOOL), "profile directory")
+tool("export_layer_mask", "Export a layer mask as a native Smart Mask (.spmsk) package or as a labelled viewport display-mode screenshot. Preview by default; existing files require overwrite=true.",
+     dict(TARGET, uid=TEXT, directory=TEXT, name=TEXT, mode=choices("spmsk viewport_capture"), overwrite=BOOL, execute=BOOL), "uid directory")
+tool("validate_export", "Validate export manifest completeness, file existence, sizes and extra files. Read-only.",
+     dict(manifest=OBJ, manifest_path=TEXT, directory=TEXT, detail=DETAIL), [], True)
+tool("operation_preflight", "Pre-validate one tool call or a list of steps: schema fields, required arguments, read-only policy, output paths and (when Painter is open) UIDs and resources. Never executes operations.",
+     dict(tool=TEXT, arguments=OBJ, steps={"type": "array", "items": OBJ}), [], True)
+
 TOOLS.update(EXTENDED)

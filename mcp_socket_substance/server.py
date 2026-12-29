@@ -69,7 +69,7 @@ from collections import deque
 from typing import Any, Dict, Optional
 
 _TAG = "[MCP_Socket_Substance]"
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 _DEFAULT_HOST = "127.0.0.1"
 _DEFAULT_PORT = 9890          # Blender 9876, Maya 7777, Houdini/Nuke 9897
@@ -1142,9 +1142,23 @@ def _author(action, params):
     return authoring.layer_edit(action, params, _walk)
 
 
+_PREVIEW_EXECUTE = {
+    "build_procedural_mask", "copy_mask_stack", "combine_masks", "build_effect_chain",
+    "build_material", "update_material", "create_material_variants", "import_material_json",
+    "export_texture_profile", "export_layer_mask",
+}
+_READONLY_ALLOWED = set()
+
+
 def _writing(command):
     action = command.get("type")
     params = command.get("params") or {}
+    if action in ("analyze_image","compare_images","generate_visual_report") and (params.get("report_path") or params.get("diff_path")):
+        return True
+    if action in _PREVIEW_EXECUTE:
+        return params.get("execute") is True
+    if action in _READONLY_ALLOWED:
+        return False
     if action in ("apply_recipe","batch_edit","transfer_layer","resource_io"):
         return params.get("execute") is True
     if action == "bake_mesh_maps":
@@ -1189,6 +1203,10 @@ _REPLAY_READONLY.update(_AUTHORING)
 _RECORD_SKIP.update(SAFE)
 _RECORD_SKIP.update(_EXTRA)
 
+
+from .advanced import NEW_ACTIONS as _ADVANCED_ACTIONS
+_REPLAY_READONLY.update(_ADVANCED_ACTIONS)
+_RECORD_SKIP.update(set(_ADVANCED_ACTIONS) & SAFE)
 
 from functools import partial
 COMMANDS = {

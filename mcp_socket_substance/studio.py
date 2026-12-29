@@ -5,34 +5,41 @@ import random
 import tempfile
 from pathlib import Path
 from . import effects as fx, inspection as audit, viewport as view, authoring as a
+from . import advanced, capabilities as caps, transactions as tx
 from .commands import EXTENDED, SAFE, TOOLS
 
 BATCH = ("set_layer_parameters","set_blending_mode","set_channel_opacity","set_active_channels",
          "edit_mask","edit_effect","set_projection","set_geometry_mask","add_effect",
-         "add_filter","add_generator","add_anchor_point","set_channel_source","link_anchor_point")
+         "add_filter","add_generator","add_anchor_point","set_channel_source","link_anchor_point",
+         "build_procedural_mask","build_effect_chain","switch_material_variant")
 _busy=False
 
 
 def capabilities(server):
-    import substance_painter.layerstack as l
-    return dict(version=server.VERSION, painter=server._app_version(),
+    l = server._sp().layerstack
+    base = dict(version=server.VERSION, painter=server._app_version(),
                 tools=sorted(server.COMMANDS),readonly=server._readonly(),
                 safe_extended=sorted(SAFE),batch_tools=BATCH,
                 actions={k:spec[1]["action"]["enum"] for k,spec in EXTENDED.items() if "action" in spec[1]},
-                projection_modes=list(l.ProjectionMode.__members__),wrapping=list(l.UVWrapMode.__members__),
+                projection_modes=list(l.ProjectionMode.__members__) if l is not None and hasattr(l, "ProjectionMode") else [],
+                wrapping=list(l.UVWrapMode.__members__) if l is not None and hasattr(l, "UVWrapMode") else [],
                 viewport=view.state() if server._project_is_open() else None,
                 limits=["English Painter UI for display and effect order",
                         "Checkpoints restore matching settings only, no pixel or structure rollback",
                         "Previews use the Assets list. Labels require native palette and a visible row."])
+    return caps.build(server, base)
 
 
 def library(p):
     data=json.loads(Path(__file__).with_name("recipes.json").read_text(encoding="utf-8-sig"))
     if not isinstance(data,dict):
         raise ValueError("Invalid recipe collection")
+    collection=data.get("recipes") if isinstance(data.get("recipes"),dict) else data
     if "recipe" in p:
+        if p["recipe"] in collection:
+            return collection[p["recipe"]]
         return data[p["recipe"]]
-    return {"recipes":sorted(data)}
+    return {"recipes":sorted(collection)}
 
 
 def recipe(stack,p):
@@ -62,8 +69,11 @@ def recipe(stack,p):
         pos=l.InsertPosition.inside_node(parent,l.NodeStack.Substack)
     else:
         pos=l.InsertPosition.from_textureset_stack(stack)
+    extras=dict(generators=[],filters=[],warnings=[])
     plan=dict(name=name,channels=values,mask=config["mask"],grunge=config["grunge"],
-              intensity=opacity,scale=scale,seed=seed,mode=mode.name)
+              intensity=opacity,scale=scale,seed=seed,mode=mode.name,
+              generators=list(config.get("generators") or []),
+              filters=list(config.get("filters") or []),secondary=config.get("secondary"))
     if p.get("execute") is not True:
         return dict(plan,status="preview")
     if any(n.get_name()==name for n in nodes):
@@ -74,6 +84,21 @@ def recipe(stack,p):
         group.set_visible(False)
         try:
             group.set_blending_mode(l.BlendingMode.Passthrough,base)
+            secondary=config.get("secondary")
+            if isinstance(secondary,dict):
+                try:
+                    under=l.insert_fill(l.InsertPosition.inside_node(group,l.NodeStack.Substack))
+                    under.set_name(str(secondary.get("name") or "Undercoat"))
+                    under_ch={"BaseColor":secondary.get("color",[0.5,0.5,0.5]),
+                              "SpecularRoughness":secondary.get("roughness",0.6),
+                              "BaseMetalness":secondary.get("metalness",0.0)}
+                    sec_colors=a._values(stack,{k:v for k,v in under_ch.items() if k in channels})
+                    under.active_channels=set(sec_colors)
+                    for ch,color in sec_colors.items():
+                        under.set_source(ch,color)
+                    extras["secondary_uid"]=str(under.uid())
+                except Exception as exc:
+                    extras["warnings"].append({"secondary":str(exc)})
             fill=l.insert_fill(l.InsertPosition.inside_node(group,l.NodeStack.Substack))
             fill.set_name(name+" finish")
             fill.active_channels=set(colors)
@@ -85,6 +110,26 @@ def recipe(stack,p):
             def slot():
                 return l.InsertPosition.inside_node(fill,l.NodeStack.Mask)
             l.insert_smart_mask(slot(),mask)
+            for gen_res in (config.get("generators") or []):
+                try:
+                    gen=l.insert_generator_effect(slot(),fx.resource({"resource":gen_res},"SUBSTANCE"))
+                    extras["generators"].append({"resource":gen_res,"uid":str(gen.uid())})
+                except Exception as exc:
+                    extras["warnings"].append({"generator":gen_res,"reason":str(exc)})
+            for filt in (config.get("filters") or []):
+                try:
+                    res_name=filt.get("resource") if isinstance(filt,dict) else str(filt)
+                    eff=l.insert_filter_effect(slot(),fx.resource({"resource":res_name},"SUBSTANCE"))
+                    wanted=(filt.get("parameters") or {}) if isinstance(filt,dict) else {}
+                    if wanted:
+                        src=eff.get_source()
+                        current=src.get_parameters() if hasattr(src,"get_parameters") else {}
+                        allowed={k:v for k,v in wanted.items() if k in current}
+                        if allowed:
+                            src.set_parameters(allowed)
+                    extras["filters"].append({"resource":res_name,"uid":str(eff.uid())})
+                except Exception as exc:
+                    extras["warnings"].append({"filter":filt,"reason":str(exc)})
             detail=l.insert_fill(slot())
             detail.set_name("Surface variation")
             src=detail.set_source(None,grunge)
@@ -104,7 +149,7 @@ def recipe(stack,p):
         except Exception as exc:
             raise RuntimeError("Recipe incomplete in group %s. Inspect or Undo: %s" % (group.uid(),exc)) from exc
     return dict(plan,status="created",uid=str(group.uid()),layer_uid=str(fill.uid()),
-                detail_uid=str(detail.uid()),seed_method=method,visible=group.is_visible())
+                detail_uid=str(detail.uid()),seed_method=method,visible=group.is_visible(),**extras)
 
 
 def resource_io(p):
@@ -194,23 +239,19 @@ def plan_batch(p):
 
 
 def batch(p,server):
-    steps=plan_batch(p)
-    if p.get("execute") is not True:
-        return dict(status="preview",steps=steps)
-    done=[]
-    for i,step in enumerate(steps):
-        try:
-            done.append(server._author(step["tool"],step["arguments"]))
-        except Exception as exc:
-            return dict(status="partial" if done else "failed",completed=done,
-                        failed_index=i,error=str(exc),unattempted=len(steps)-i-1)
-    return dict(status="success",completed=done)
+    return tx.run_batch(p, server, server._author)
 
 
 def dispatch(action,p,server):
     global _busy
     if action=="bridge_capabilities":
         return capabilities(server)
+    if action in advanced.NEW_ACTIONS:
+        _busy=True
+        try:
+            return advanced.dispatch(action, p, server)
+        finally:
+            _busy=False
     if action=="list_recipes":
         return library(p)
     if action=="get_view_state":
@@ -250,4 +291,3 @@ def dispatch(action,p,server):
     if action=="edit_session":
         return audit.session(stack,p)
     return fx.handle(action,p)
-

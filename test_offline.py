@@ -66,6 +66,14 @@ EXPECTED_TOOLS = [
     "set_view_mode",
     "capture_views",
     "compare_variants",
+    "build_procedural_mask", "inspect_mask_stack", "copy_mask_stack", "combine_masks",
+    "build_effect_chain", "validate_dependencies", "list_materials", "inspect_material_template",
+    "build_material", "update_material", "create_material_variants", "switch_material_variant",
+    "export_material_json", "import_material_json", "validate_material_json", "capture_turntable",
+    "capture_channels", "capture_detail", "analyze_image", "compare_images", "generate_visual_report",
+    "validate_pbr", "analyze_project_cost", "inspect_resource_usage", "list_export_profiles",
+    "plan_texture_export", "export_texture_profile", "export_layer_mask", "validate_export",
+    "operation_preflight",
 ]
 
 # ── stub of the substance_painter API (just what the bridge queries) ──────

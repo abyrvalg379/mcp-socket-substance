@@ -270,4 +270,3 @@ def session(stack,p):
         else:
             raise ValueError("Unknown session action")
     return dict(parent_uid=str(node.uid()),visible=node.is_visible(),name=node.get_name())
-

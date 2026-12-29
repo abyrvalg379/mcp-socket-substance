@@ -18,7 +18,14 @@ OUT = os.path.normpath(os.path.join(HERE, os.pardir, "out"))
 NAME = "mcp_socket_substance"
 TOP_FILES = ("install.cmd", "diagnose.cmd", "uninstall.cmd", "install_substance_mcp.py", "README.md",
              "README.ru.md", "LICENSE", "NOTICE.md")
-PACKAGE_FILES = ("__init__.py", "server.py", "ui.py", "substance_mcp.py", "commands.py", "effects.py", "inspection.py", "viewport.py", "studio.py", "recipes.json", "authoring.py")
+PACKAGE_FILES = (
+    "__init__.py", "server.py", "ui.py", "substance_mcp.py", "commands.py", "effects.py",
+    "inspection.py", "viewport.py", "studio.py", "recipes.json", "authoring.py",
+    "common.py", "masks.py", "materials.py", "material_library.json", "variants.py",
+    "presets.py", "visual_review.py", "image_analysis.py", "pbr_validation.py",
+    "optimization.py", "export_pipeline.py", "export_profiles.json", "transactions.py",
+    "capabilities.py", "advanced.py",
+)
 
 
 def version():

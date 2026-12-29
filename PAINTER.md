@@ -5,6 +5,21 @@
 
 ## Статус
 
+- **v0.7.0** (29.12.2026) — 90 тулов (все 60 прежних — с теми же именами и аргументами).
+  Процедурные маски: пресеты и JSON-цепочки эффектов, проверка циклов и зависимостей,
+  инспекция, реконструкция копии, смешивание. Material Builder: 10 многослойных
+  PBR-материалов, глобальные параметры, детерминированные планы, варианты,
+  переносимый JSON. 51 рецепт (METALS, PAINT, WEAR, CORROSION, DIRT, ENVIRONMENT,
+  MANUFACTURING). 7 профилей экспорта (Blender Principled, Maya Arnold, Unreal,
+  Unity URP/HDRP, Generic MR/SG). Визуальный контроль (турнтейбл, съёмка каналов,
+  макро, контактные листы), анализ PNG/QImage, карты различий, PBR-валидация,
+  оценка стоимости, preflight, отчёты транзакций. Модули `common`, `masks`,
+  `materials`, `variants`, `presets`, `visual_review`, `image_analysis`,
+  `pbr_validation`, `optimization`, `export_pipeline`, `transactions`,
+  `capabilities`, `advanced`; данные — `material_library.json`,
+  `export_profiles.json`, `recipes.json`. Проверено в Painter 12.1 на модели с одним
+  текстурным сетом; ограничения — `QA_v0.7.0.md`.
+
 - **v0.6.0** (29.12.2026) — 60 тулов, рабочие процессы. Инспекция: `bridge_capabilities`,
   `query_layers`, `inspect_effect`, `audit_project`, `anchor_dependencies`,
   `get_view_state`, `inspect_projection`, `get_geometry`. Рецепты: `list_recipes`,

@@ -52,6 +52,19 @@ def reload_plugin() -> None:
     for name in ("mcp_socket_substance.ui", "mcp_socket_substance.commands",
                  "mcp_socket_substance.authoring", "mcp_socket_substance.effects",
                  "mcp_socket_substance.inspection", "mcp_socket_substance.viewport",
+                 "mcp_socket_substance.common",
+                 "mcp_socket_substance.presets",
+                 "mcp_socket_substance.masks",
+                 "mcp_socket_substance.materials",
+                 "mcp_socket_substance.variants",
+                 "mcp_socket_substance.image_analysis",
+                 "mcp_socket_substance.visual_review",
+                 "mcp_socket_substance.pbr_validation",
+                 "mcp_socket_substance.optimization",
+                 "mcp_socket_substance.export_pipeline",
+                 "mcp_socket_substance.transactions",
+                 "mcp_socket_substance.capabilities",
+                 "mcp_socket_substance.advanced",
                  "mcp_socket_substance.studio", "mcp_socket_substance.server"):
         try:
             importlib.reload(importlib.import_module(name))

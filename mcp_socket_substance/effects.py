@@ -7,6 +7,13 @@ from pathlib import Path
 from . import authoring as a
 
 
+def attempt(f, default=None):
+    try:
+        return f()
+    except Exception:
+        return default
+
+
 def props(x):
     if dataclasses.is_dataclass(x):
         return {f.name: props(getattr(x, f.name)) for f in dataclasses.fields(x)}
@@ -393,4 +400,3 @@ def color_label(n, stack, value):
     if not ok:
         raise RuntimeError("Color palette not available on this Painter build")
     return dict(uid=str(n.uid()),label=value)
-

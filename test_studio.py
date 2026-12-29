@@ -48,7 +48,11 @@ class TestStudio(unittest.TestCase):
 
     def test_recipes(self):
         names = studio.library({})["recipes"]
-        self.assertEqual(len(names), 12)
+        self.assertGreaterEqual(len(names), 40)
+        legacy = {"edge_wear", "cavity_dirt", "surface_dust", "rust", "paint_chipping", "oil_leaks",
+                  "rain_streaks", "metal_polish", "micro_scratches", "weld_discoloration", "rubber_aging",
+                  "mud_splatter"}
+        self.assertTrue(legacy.issubset(set(names)))
         for name in names:
             config = studio.library({"recipe": name})
             self.assertTrue(config["mask"] and config["grunge"])

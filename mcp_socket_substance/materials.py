@@ -9,7 +9,33 @@ from typing import Any, Dict, List, Optional
 from . import common as c
 
 _LIB = None
-_BUILT: Dict[str, dict] = {}
+_BUILT = {}
+
+
+def material_key(stack, group):
+    from .inspection import identity
+    return identity(stack),str(group.uid())
+
+
+def link_damage(ls, layer, node, sources, report):
+    component=layer["component"]
+    parent=layer.get("mask_parent")
+    if parent:
+        if parent not in sources:
+            node.set_visible(False)
+            report["warnings"].append({"layer":layer["name"],"reason":"Required mask disabled; dependent layer hidden"})
+            return
+        origin=sources[parent]
+        anchor=ls.insert_anchor_point_effect(ls.InsertPosition.inside_node(origin,ls.NodeStack.Mask),
+                                            "MCP "+parent+" "+str(origin.uid()))
+        ref=ls.insert_fill(ls.InsertPosition.inside_node(node,ls.NodeStack.Mask))
+        ref.set_name("Limit to "+parent)
+        ref.set_source(None,anchor)
+        ref.set_blending_mode(ls.BlendingMode.Multiply,None)
+        report["created"].extend([dict(kind="mask_anchor",uid=str(anchor.uid())),dict(kind="mask_reference",uid=str(ref.uid()))])
+    if node.has_mask():
+        sources[component]=node
+
 
 
 def _library() -> dict:
@@ -92,8 +118,8 @@ def _layer_color(layer: dict, comp: str, p: dict) -> List[float]:
         base = c.mix(base, c.scale_color(p["paint_color"], 1.15), min(0.65, tone * 0.5))
     elif comp in ("chips", "oxidized_chips", "rust", "oxidation"):
         base = c.mix(base, c.scale_color(p["metal_color"], 0.95), 0.25 * wear)
-        if comp == "rust":
-            base = c.mix(base, [0.50, 0.23, 0.10], 0.35 * rust)
+        if comp in ("rust", "oxidized_chips", "oxidation"):
+            base = c.mix(base, list(p.get("rust_color") or [0.50, 0.23, 0.10]), 0.35 * rust)
     elif comp in ("dirt", "soot"):
         base = c.scale_color(base, 1.0 - 0.15 * dirt)
     elif comp == "dust":
@@ -156,7 +182,7 @@ def material_plan(template_id: str, name: Optional[str], params: Optional[dict] 
         key = layer.get("intensity_key")
         factor = 1.0
         if key:
-            factor = float(p[key])
+            factor = float(p[key]) if key in p else 1.0
         opacity = c.clamp(float(layer.get("opacity", 1.0)) * (1.0 if comp=="substrate" else intensity) * factor, 0.0, 1.0)
         if key and factor <= 0.0:
             skipped.append({"layer": layer["name"], "reason": "parameter %s is 0" % key})
@@ -177,14 +203,18 @@ def material_plan(template_id: str, name: Optional[str], params: Optional[dict] 
             "color": _layer_color(layer, comp, p),
             "roughness": _layer_roughness(layer, comp, p),
             "metalness": _layer_metalness(layer, comp, p),
-            "height": round(c.clamp(float(layer.get("height", 0.0)) * (0.5 + 0.5 * p["age"]), -1.0, 1.0), 4),
+            "height": round(c.clamp(float(layer.get("height", 0.0)) * (0.5 + 0.5 * p["age"]) * float(p.get("height_strength", 1.0)) * (0.5 + 0.5 * float(p.get("normal_strength", 1.0))), -1.0, 1.0), 4),
             "blend": layer.get("blend", "Normal"), "opacity": round(opacity, 4),
             "mask": mask, "grunge": grunge,
             "detail_opacity": round(c.clamp(float(layer.get("detail_opacity", 0.55)) * intensity, 0.0, 1.0), 4),
-            "projection": {"mode": "UV", "scale": [round(p["scale"] * layer.get("scale_factor", 1.0), 4)] * 2,
+            "projection": {"mode": "UV", "scale": [round(p["scale"] * layer.get("scale_factor", 1.0) * float(p.get("detail_scale", 1.0)), 4)] * 2,
                            "offset": offset},
             "height_scale": layer.get("height_scale", 1.0),
         }
+        if layer.get("mask_parent"):
+            row["mask_parent"]=layer["mask_parent"]
+        if comp=="rust" and "rust_color" in p:
+            row["color"]=c.mix(row["color"],p["rust_color"],p.get("rust_age",0.5))
         layers_out.append(row)
     return {
         "status": "preview", "template_id": template["id"], "name": name or template["name"],
@@ -351,6 +381,11 @@ def _layer_signature(node, stack) -> dict:
         channels[ch.name] = {"value": val, "opacity": fx.attempt(lambda: node.get_opacity(ch), None),
                              "blend": fx.attempt(lambda: node.get_blending_mode(ch).name, None)}
     sig["channels"] = channels
+    if node.has_mask():
+        sig["detail"] = [dict(uid=str(it.uid()),visible=it.is_visible(),
+                            projection=fx.attempt(lambda:fx.projection(it,{},False)),
+                            settings=fx.attempt(lambda:fx.settings(it,stack,{})))
+                         for it in node.mask_effects() if it.get_name()==node.get_name()+" detail"]
     return sig
 
 
@@ -432,14 +467,16 @@ def build_material(server, p: dict) -> dict:
                 except Exception:
                     pass
             expected = {}
+            sources = {}
             for layer in plan["layers"]:
                 try:
                     node = _create_layer(ls, group, stack, layer, report)
+                    link_damage(ls,layer,node,sources,report)
                     expected[layer["name"]] = _layer_signature(node, stack)
                 except Exception as exc:
                     report["errors"].append({"layer": layer["name"], "error": str(exc)})
                     break
-            _BUILT[str(group.uid())] = {"template_id": plan["template_id"], "params": plan["parameters"],
+            _BUILT[material_key(stack,group)] = {"template_id": plan["template_id"], "params": plan["parameters"],
                                         "expected": expected, "stack": stack.name(), "layers": plan["layers"]}
             report["group_uid"] = str(group.uid())
             report["layer_uids"] = {x["layer"]: x["uid"] for x in report["created"] if x.get("kind") == "fill_layer"}
@@ -469,7 +506,7 @@ def update_material(server, p: dict) -> dict:
         raise ValueError("Supply uid or name of material group")
     if not isinstance(group, ls.GroupLayerNode):
         raise ValueError("Target is not a group")
-    built = _BUILT.get(str(group.uid()), {})
+    built = _BUILT.get(material_key(stack,group), {})
     template_id = p.get("template") or built.get("template_id")
     if not template_id:
         raise ValueError("template is required when the group was not built in this session")
@@ -524,7 +561,7 @@ def update_material(server, p: dict) -> dict:
                 report["modified"].append({"layer": layer["name"], "uid": str(node.uid())})
             except Exception as exc:
                 report["errors"].append({"layer": layer["name"], "error": str(exc)})
-        _BUILT[str(group.uid())] = {"template_id": plan["template_id"], "params": plan["parameters"],
+        _BUILT[material_key(stack,group)] = {"template_id": plan["template_id"], "params": plan["parameters"],
                                     "expected": old_expected,
                                     "stack": stack.name(), "layers": plan["layers"]}
     report["status"] = "partial" if report["errors"] else "success"

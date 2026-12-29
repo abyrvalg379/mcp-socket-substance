@@ -1,0 +1,606 @@
+{
+  "schema": "mcp-socket-substance/generator-presets/1.0",
+  "version": "1.0",
+  "generators": {
+    "value_noise": {
+      "name": "value_noise",
+      "description": "Tiling bilinear value noise",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "gradient_noise": {
+      "name": "gradient_noise",
+      "description": "Tiling Perlin-style gradient noise",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "fbm": {
+      "name": "fbm",
+      "description": "Fractal Brownian motion",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "worley": {
+      "name": "worley",
+      "description": "Cellular/Worley distance field",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "ridged": {
+      "name": "ridged",
+      "description": "Ridged fractal noise",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "domain_warp": {
+      "name": "domain_warp",
+      "description": "Domain-warped fbm",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "directional_scratches": {
+      "name": "directional_scratches",
+      "description": "Directional scratch lines",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "paint_chips": {
+      "name": "paint_chips",
+      "description": "Thresholded paint-chip field",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "rust_pitting": {
+      "name": "rust_pitting",
+      "description": "Pitting corrosion field",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "rain_streaks": {
+      "name": "rain_streaks",
+      "description": "Vertical rain streak mask",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "oil_streaks": {
+      "name": "oil_streaks",
+      "description": "Directional oil streaks",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "dust_speckles": {
+      "name": "dust_speckles",
+      "description": "Sparse dust speckles",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "brushed_metal": {
+      "name": "brushed_metal",
+      "description": "Anisotropic brushed metal grain",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "machining_lines": {
+      "name": "machining_lines",
+      "description": "Machining line pattern",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "casting_noise": {
+      "name": "casting_noise",
+      "description": "Cast surface skin",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "rolled_steel": {
+      "name": "rolled_steel",
+      "description": "Rolled steel anisotropic grain",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "concrete_pores": {
+      "name": "concrete_pores",
+      "description": "Concrete pore field",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "cracked_paint": {
+      "name": "cracked_paint",
+      "description": "Cracked paint network",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "mud_deposits": {
+      "name": "mud_deposits",
+      "description": "Mud deposit field",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    },
+    "surface_grain": {
+      "name": "surface_grain",
+      "description": "High-frequency surface grain",
+      "defaults": {
+        "frequency": 4.0,
+        "octaves": 4,
+        "lacunarity": 2.0,
+        "gain": 0.5,
+        "contrast": 0.5,
+        "balance": 0.5,
+        "direction": 0.0,
+        "distortion": 0.5,
+        "density": 0.5,
+        "threshold": 0.5,
+        "seed": 0,
+        "invert": false
+      },
+      "supported_resolutions": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "algorithm": "stdlib",
+      "deterministic": true,
+      "tileable": true,
+      "requires_live_test": false
+    }
+  }
+}

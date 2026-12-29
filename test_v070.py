@@ -39,7 +39,7 @@ OLD_60 = ["ping_substance", "execute_substance_code", "get_scene_info", "get_hie
 class RegistrationTests(unittest.TestCase):
     def test_tools_and_schemas(self):
         tools = {t["name"]: t for t in substance_mcp._tool_definitions()}
-        self.assertEqual(len(tools), 90)
+        self.assertEqual(len(tools), 125)
         for name in OLD_60 + NEW_30:
             self.assertIn(name, tools)
         for name, t in tools.items():
@@ -108,11 +108,11 @@ class LibraryTests(unittest.TestCase):
 
     def test_materials(self):
         lib = materials.library()
-        self.assertEqual(len(lib), 10)
+        self.assertGreaterEqual(len(lib), 25)
         names = {"WWII Painted Armor Steel", "Painted Industrial Steel", "Bare Weathered Steel", "Cast Iron",
                  "Brushed Aluminum", "Oxidized Brass", "Blackened Gunmetal", "Worn Rubber", "Weathered Wood",
                  "Industrial Painted Plastic"}
-        self.assertEqual({m["name"] for m in lib.values()}, names)
+        self.assertTrue(names.issubset({m["name"] for m in lib.values()}))
         for tid in lib:
             plan = materials.material_plan(tid, "Test")
             self.assertGreaterEqual(len(plan["layers"]), 5, tid)
@@ -288,7 +288,7 @@ class ValidationOptimizationTests(unittest.TestCase):
 class ExportTests(unittest.TestCase):
     def test_profiles_plan_validate(self):
         rows = export_pipeline.list_profiles({"detail": "normal"})
-        self.assertEqual(rows["total"], 7)
+        self.assertEqual(rows["total"], 14)
         with tempfile.TemporaryDirectory(prefix="экспорт ") as td:
             p = {"profile": "blender_principled", "directory": td, "resolution": 512, "format": "PNG",
                  "bit_depth": 8, "texture_sets": ["body"]}
@@ -361,7 +361,7 @@ class ReleaseCompletenessTests(unittest.TestCase):
                     "optimization.py", "export_pipeline.py", "export_profiles.json", "transactions.py",
                     "capabilities.py", "advanced.py"):
             self.assertIn("mcp_socket_substance/" + mod, files)
-        self.assertEqual(build_release.version(), "0.7.0")
+        self.assertEqual(build_release.version(), "0.8.0")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "$schema": "mcp-socket-substance/recipes/1.0",
-  "version": "1.0",
+  "version": "1.1",
   "recipes": {
     "raw_steel": {
       "mask": "Edges Scratched",
@@ -6995,6 +6995,2468 @@
           "scale": 8
         },
         "height": 0.0
+      }
+    },
+    "tank_track_polish": {
+      "mask": "Edges Blur",
+      "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+      "color": [
+        0.72,
+        0.72,
+        0.7
+      ],
+      "roughness": 0.18,
+      "metalness": 0.96,
+      "intensity": 0.7,
+      "scale": 4,
+      "blend": "Normal",
+      "generators": [
+        "mg_metal_edge_wear/mg_metal_edge_wear"
+      ],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "tank_track_polish",
+      "name": "Tank Track Polish",
+      "description": "Polished worn steel on track contact surfaces.",
+      "category": "HISTORICAL VEHICLES",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask+generator",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.7
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 4
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask+generator",
+        "generators": [
+          "mg_metal_edge_wear/mg_metal_edge_wear"
+        ],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "track_pin_grease": {
+      "mask": "Dirt Heavy",
+      "grunge": "grunge_leaks/grunge_leaks",
+      "color": [
+        0.12,
+        0.11,
+        0.09
+      ],
+      "roughness": 0.12,
+      "metalness": 0.0,
+      "intensity": 0.65,
+      "scale": 2,
+      "blend": "Multiply",
+      "generators": [
+        "mg_ambient_occlusion/mg_ambient_occlusion"
+      ],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "track_pin_grease",
+      "name": "Track Pin Grease",
+      "description": "Dark glossy grease packed around track pins.",
+      "category": "HISTORICAL VEHICLES",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask+generator",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.65
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 2
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask+generator",
+        "generators": [
+          "mg_ambient_occlusion/mg_ambient_occlusion"
+        ],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "rubber_wheel_wear": {
+      "mask": "Surface Worn",
+      "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+      "color": [
+        0.19,
+        0.19,
+        0.19
+      ],
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "intensity": 0.6,
+      "scale": 4,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "rubber_wheel_wear",
+      "name": "Rubber Wheel Wear",
+      "description": "Scuffed rubber tire wear with dust in tread.",
+      "category": "HISTORICAL VEHICLES",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.6
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 4
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "engine_oil": {
+      "mask": "Dirt Leak Dry",
+      "grunge": "grunge_leaks/grunge_leaks",
+      "color": [
+        0.15,
+        0.12,
+        0.09
+      ],
+      "roughness": 0.13,
+      "metalness": 0.0,
+      "intensity": 0.7,
+      "scale": 3,
+      "blend": "Multiply",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "engine_oil",
+      "name": "Engine Oil",
+      "description": "Thin dark oil leaking from engine seams.",
+      "category": "MECHANICAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.7
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "gearbox_leak": {
+      "mask": "Dirt Heavy",
+      "grunge": "grunge_leaks/grunge_leaks",
+      "color": [
+        0.1,
+        0.09,
+        0.08
+      ],
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "intensity": 0.75,
+      "scale": 3,
+      "blend": "Multiply",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_slope/blur_slope",
+          "parameters": {
+            "intensity": 0.4
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "gearbox_leak",
+      "name": "Gearbox Leak",
+      "description": "Heavy gearbox oil and dirt accumulation.",
+      "category": "MECHANICAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.75
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_slope/blur_slope",
+            "parameters": {
+              "intensity": 0.4
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "hydraulic_fluid": {
+      "mask": "Dirt Leak Dry",
+      "grunge": "grunge_leaks/grunge_leaks",
+      "color": [
+        0.32,
+        0.2,
+        0.11
+      ],
+      "roughness": 0.06,
+      "metalness": 0.0,
+      "intensity": 0.55,
+      "scale": 3,
+      "blend": "Multiply",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": 0.2
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "hydraulic_fluid",
+      "name": "Hydraulic Fluid",
+      "description": "Glossy hydraulic fluid stains with low roughness.",
+      "category": "MECHANICAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur/blur",
+            "parameters": {
+              "intensity": 0.2
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "exhaust_heat": {
+      "mask": "Surface Worn",
+      "grunge": "grunge_dirt_large/grunge_dirt_large",
+      "color": [
+        0.28,
+        0.27,
+        0.43
+      ],
+      "roughness": 0.55,
+      "metalness": 0.75,
+      "intensity": 0.6,
+      "scale": 3,
+      "blend": "Overlay",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "exhaust_heat",
+      "name": "Exhaust Heat",
+      "description": "Heat-tinted oxide band on exhaust metal.",
+      "category": "MECHANICAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.6
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "fuel_stains": {
+      "mask": "Dirt Spots",
+      "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+      "color": [
+        0.36,
+        0.31,
+        0.18
+      ],
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "intensity": 0.5,
+      "scale": 3,
+      "blend": "Multiply",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "fuel_stains",
+      "name": "Fuel Stains",
+      "description": "Evaporated fuel residue staining paint.",
+      "category": "MECHANICAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "armor_casting": {
+      "mask": "Dirt Cavities",
+      "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+      "color": [
+        0.31,
+        0.32,
+        0.33
+      ],
+      "roughness": 0.78,
+      "metalness": 0.72,
+      "intensity": 0.65,
+      "scale": 2,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_slope/blur_slope",
+          "parameters": {
+            "intensity": 0.5
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.35,
+      "id": "armor_casting",
+      "name": "Armor Casting",
+      "description": "Coarse cast armour skin with pitted recesses.",
+      "category": "MANUFACTURING",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.65
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 2
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_slope/blur_slope",
+            "parameters": {
+              "intensity": 0.5
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "armor_rolling": {
+      "mask": "Subtle Scratches",
+      "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+      "color": [
+        0.46,
+        0.47,
+        0.49
+      ],
+      "roughness": 0.42,
+      "metalness": 1.0,
+      "intensity": 0.5,
+      "scale": 6,
+      "blend": "Overlay",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.65,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "armor_rolling",
+      "name": "Armor Rolling",
+      "description": "Directional rolling grain on armour plate.",
+      "category": "MANUFACTURING",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 6
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_directional/blur_directional",
+            "parameters": {
+              "intensity": 0.65,
+              "direction": 0.5
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "armor_welds": {
+      "mask": "Edges Blur",
+      "grunge": "grunge_dirt_large/grunge_dirt_large",
+      "color": [
+        0.4,
+        0.35,
+        0.45
+      ],
+      "roughness": 0.5,
+      "metalness": 0.8,
+      "intensity": 0.55,
+      "scale": 3,
+      "blend": "Overlay",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.5,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "armor_welds",
+      "name": "Armor Welds",
+      "description": "Procedural weld bead tint and ground zone (does not locate real welds).",
+      "category": "MANUFACTURING",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_directional/blur_directional",
+            "parameters": {
+              "intensity": 0.5,
+              "direction": 0.5
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "weld_heat_tint": {
+      "mask": "Surface Worn",
+      "grunge": "grunge_dirt_large/grunge_dirt_large",
+      "color": [
+        0.34,
+        0.31,
+        0.48
+      ],
+      "roughness": 0.45,
+      "metalness": 0.8,
+      "intensity": 0.55,
+      "scale": 3,
+      "blend": "Overlay",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "weld_heat_tint",
+      "name": "Weld Heat Tint",
+      "description": "Rainbow/straw oxide tint near weld zone.",
+      "category": "MANUFACTURING",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "weld_grinding": {
+      "mask": "Edges Scratched",
+      "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+      "color": [
+        0.68,
+        0.68,
+        0.66
+      ],
+      "roughness": 0.32,
+      "metalness": 0.9,
+      "intensity": 0.6,
+      "scale": 5,
+      "blend": "Overlay",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.75,
+            "direction": 0.3
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "weld_grinding",
+      "name": "Weld Grinding",
+      "description": "Abrasive grinding streaks over weld zone.",
+      "category": "MANUFACTURING",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.6
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 5
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_directional/blur_directional",
+            "parameters": {
+              "intensity": 0.75,
+              "direction": 0.3
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "rivet_wear": {
+      "mask": "Edges Blur",
+      "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+      "color": [
+        0.66,
+        0.67,
+        0.68
+      ],
+      "roughness": 0.26,
+      "metalness": 0.95,
+      "intensity": 0.62,
+      "scale": 5,
+      "blend": "Normal",
+      "generators": [
+        "mg_metal_edge_wear/mg_metal_edge_wear"
+      ],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "rivet_wear",
+      "name": "Rivet Wear",
+      "description": "Polished and chipped wear around rivet heads.",
+      "category": "FINE DETAIL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask+generator",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.62
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 5
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask+generator",
+        "generators": [
+          "mg_metal_edge_wear/mg_metal_edge_wear"
+        ],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "fastener_rust": {
+      "mask": "Cavity Rust",
+      "grunge": "grunge_rust_fine/grunge_rust_fine",
+      "color": [
+        0.48,
+        0.22,
+        0.1
+      ],
+      "roughness": 0.9,
+      "metalness": 0.05,
+      "intensity": 0.68,
+      "scale": 4,
+      "blend": "Normal",
+      "generators": [
+        "mg_ambient_occlusion/mg_ambient_occlusion"
+      ],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "fastener_rust",
+      "name": "Fastener Rust",
+      "description": "Rust halos around fasteners and cavities.",
+      "category": "CORROSION",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask+generator",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.68
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 4
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask+generator",
+        "generators": [
+          "mg_ambient_occlusion/mg_ambient_occlusion"
+        ],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "aircraft_panel_wear": {
+      "mask": "Edges Blur",
+      "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "roughness": 0.4,
+      "metalness": 0.85,
+      "intensity": 0.55,
+      "scale": 4,
+      "blend": "Normal",
+      "generators": [
+        "mg_curvature/mg_curvature"
+      ],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "aircraft_panel_wear",
+      "name": "Aircraft Panel Wear",
+      "description": "Worn panel edges and scuffed rivet lines.",
+      "category": "AIRCRAFT",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask+generator",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 4
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask+generator",
+        "generators": [
+          "mg_curvature/mg_curvature"
+        ],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "aircraft_rivet_streaks": {
+      "mask": "Water Drips",
+      "grunge": "grunge_leak_small/grunge_leak_small",
+      "color": [
+        0.38,
+        0.36,
+        0.32
+      ],
+      "roughness": 0.44,
+      "metalness": 0.0,
+      "intensity": 0.5,
+      "scale": 2,
+      "blend": "Multiply",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.85,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "aircraft_rivet_streaks",
+      "name": "Aircraft Rivet Streaks",
+      "description": "Vertical stains and streaks running from rivets.",
+      "category": "AIRCRAFT",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 2
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_directional/blur_directional",
+            "parameters": {
+              "intensity": 0.85,
+              "direction": 0.5
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "aircraft_paint_fading": {
+      "mask": "Dust Dirty",
+      "grunge": "grunge_dirt_large/grunge_dirt_large",
+      "color": [
+        0.56,
+        0.57,
+        0.48
+      ],
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "intensity": 0.55,
+      "scale": 3,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "histogram_scan/histogram_scan",
+          "parameters": {
+            "contrast": 0.35
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "aircraft_paint_fading",
+      "name": "Aircraft Paint Fading",
+      "description": "Sun-bleached chalky aircraft paint.",
+      "category": "AIRCRAFT",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "histogram_scan/histogram_scan",
+            "parameters": {
+              "contrast": 0.35
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "exposed_duralumin": {
+      "mask": "Paint Damaged",
+      "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+      "color": [
+        0.72,
+        0.73,
+        0.75
+      ],
+      "roughness": 0.26,
+      "metalness": 1.0,
+      "intensity": 0.75,
+      "scale": 3,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [],
+      "secondary": {
+        "name": "Primer",
+        "color": [
+          0.58,
+          0.56,
+          0.4
+        ],
+        "roughness": 0.6,
+        "metalness": 0.0
+      },
+      "height": 0.0,
+      "id": "exposed_duralumin",
+      "name": "Exposed Duralumin",
+      "description": "Bare duralumin revealed by paint wear.",
+      "category": "AIRCRAFT",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.75
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": {
+          "name": "Primer",
+          "color": [
+            0.58,
+            0.56,
+            0.4
+          ],
+          "roughness": 0.6,
+          "metalness": 0.0
+        }
+      }
+    },
+    "naval_salt_streaks": {
+      "mask": "Water Drips",
+      "grunge": "grunge_leak_small/grunge_leak_small",
+      "color": [
+        0.8,
+        0.81,
+        0.79
+      ],
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "intensity": 0.5,
+      "scale": 3,
+      "blend": "Screen",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.8,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "naval_salt_streaks",
+      "name": "Naval Salt Streaks",
+      "description": "White salt deposits running down vertical surfaces.",
+      "category": "NAVAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_directional/blur_directional",
+            "parameters": {
+              "intensity": 0.8,
+              "direction": 0.5
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "marine_oxidation": {
+      "mask": "Surface Rust",
+      "grunge": "grunge_rust_fine/grunge_rust_fine",
+      "color": [
+        0.5,
+        0.25,
+        0.11
+      ],
+      "roughness": 0.9,
+      "metalness": 0.04,
+      "intensity": 0.72,
+      "scale": 3,
+      "blend": "Normal",
+      "generators": [
+        "mg_dirt/mg_dirt"
+      ],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "marine_oxidation",
+      "name": "Marine Oxidation",
+      "description": "Marine rust blooms and corrosion in salt environment.",
+      "category": "NAVAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask+generator",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.72
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask+generator",
+        "generators": [
+          "mg_dirt/mg_dirt"
+        ],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "red_oxide_primer": {
+      "mask": "Edges Blur",
+      "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+      "color": [
+        0.46,
+        0.23,
+        0.15
+      ],
+      "roughness": 0.66,
+      "metalness": 0.0,
+      "intensity": 0.55,
+      "scale": 4,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "red_oxide_primer",
+      "name": "Red Oxide Primer",
+      "description": "Red-oxide primer visible through worn paint.",
+      "category": "PAINT",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 4
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "galvanized_oxidation": {
+      "mask": "Dirt Cavities",
+      "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+      "color": [
+        0.82,
+        0.83,
+        0.8
+      ],
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "intensity": 0.55,
+      "scale": 4,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": 0.2
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "galvanized_oxidation",
+      "name": "Galvanized Oxidation",
+      "description": "White zinc oxide on galvanized steel.",
+      "category": "CORROSION",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 4
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur/blur",
+            "parameters": {
+              "intensity": 0.2
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "machining_circular": {
+      "mask": "Subtle Scratches",
+      "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+      "color": [
+        0.7,
+        0.71,
+        0.72
+      ],
+      "roughness": 0.2,
+      "metalness": 1.0,
+      "intensity": 0.45,
+      "scale": 8,
+      "blend": "Screen",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.5,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "machining_circular",
+      "name": "Machining Circular",
+      "description": "Circular lathe/tool marks.",
+      "category": "MANUFACTURING",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.45
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 8
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_directional/blur_directional",
+            "parameters": {
+              "intensity": 0.5,
+              "direction": 0.5
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "machining_linear": {
+      "mask": "Subtle Scratches",
+      "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+      "color": [
+        0.69,
+        0.7,
+        0.71
+      ],
+      "roughness": 0.24,
+      "metalness": 1.0,
+      "intensity": 0.45,
+      "scale": 7,
+      "blend": "Screen",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.7,
+            "direction": 0.1
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "machining_linear",
+      "name": "Machining Linear",
+      "description": "Linear milled tool marks.",
+      "category": "MANUFACTURING",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.45
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 7
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_directional/blur_directional",
+            "parameters": {
+              "intensity": 0.7,
+              "direction": 0.1
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "sand_blasting": {
+      "mask": "Surface Worn",
+      "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+      "color": [
+        0.52,
+        0.53,
+        0.54
+      ],
+      "roughness": 0.78,
+      "metalness": 0.35,
+      "intensity": 0.6,
+      "scale": 5,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "sand_blasting",
+      "name": "Sand Blasting",
+      "description": "Uniform matte abrasive blast tooth.",
+      "category": "SURFACE DAMAGE",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.6
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 5
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "leather_creases": {
+      "mask": "Dirt Cavities",
+      "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+      "color": [
+        0.24,
+        0.16,
+        0.1
+      ],
+      "roughness": 0.72,
+      "metalness": 0.0,
+      "intensity": 0.65,
+      "scale": 2,
+      "blend": "Normal",
+      "generators": [
+        "mg_curvature/mg_curvature"
+      ],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "leather_creases",
+      "name": "Leather Creases",
+      "description": "Worn leather creases with darkened recesses.",
+      "category": "ORGANIC MATERIALS",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask+generator",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.65
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 2
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask+generator",
+        "generators": [
+          "mg_curvature/mg_curvature"
+        ],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "canvas_fading": {
+      "mask": "Dust Soft",
+      "grunge": "grunge_dirt_large/grunge_dirt_large",
+      "color": [
+        0.52,
+        0.47,
+        0.36
+      ],
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "intensity": 0.5,
+      "scale": 1,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "canvas_fading",
+      "name": "Canvas Fading",
+      "description": "Faded canvas weave with dusty highlights.",
+      "category": "ORGANIC MATERIALS",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 1
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "wood_fibers": {
+      "mask": "Surface Worn",
+      "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+      "color": [
+        0.55,
+        0.43,
+        0.28
+      ],
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "intensity": 0.55,
+      "scale": 3,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.7,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "wood_fibers",
+      "name": "Wood Fibers",
+      "description": "Exposed wood fibres along grain.",
+      "category": "ORGANIC MATERIALS",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "blur_directional/blur_directional",
+            "parameters": {
+              "intensity": 0.7,
+              "direction": 0.5
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "concrete_dust": {
+      "mask": "Dust Surface",
+      "grunge": "grunge_dirt_large/grunge_dirt_large",
+      "color": [
+        0.68,
+        0.67,
+        0.63
+      ],
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "intensity": 0.55,
+      "scale": 3,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "concrete_dust",
+      "name": "Concrete Dust",
+      "description": "Pale concrete dust settled in crevices.",
+      "category": "ENVIRONMENTAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "layered_dried_mud": {
+      "mask": "Dirt Ground",
+      "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+      "color": [
+        0.44,
+        0.35,
+        0.24
+      ],
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "intensity": 0.75,
+      "scale": 2,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "histogram_scan/histogram_scan",
+          "parameters": {
+            "contrast": 0.6
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.25,
+      "id": "layered_dried_mud",
+      "name": "Layered Dried Mud",
+      "description": "Layered cracked mud deposits.",
+      "category": "ENVIRONMENTAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.75
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 2
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "histogram_scan/histogram_scan",
+            "parameters": {
+              "contrast": 0.6
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "wet_mud": {
+      "mask": "Dirt Splashes",
+      "grunge": "grunge_dirt_splats/grunge_dirt_splats",
+      "color": [
+        0.2,
+        0.15,
+        0.1
+      ],
+      "roughness": 0.22,
+      "metalness": 0.0,
+      "intensity": 0.7,
+      "scale": 2,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.2,
+      "id": "wet_mud",
+      "name": "Wet Mud",
+      "description": "Glossy dark wet mud near ground contact.",
+      "category": "ENVIRONMENTAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.7
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 2
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "dirty_waterline": {
+      "mask": "Dirt Ground",
+      "grunge": "grunge_dirt/grunge_dirt",
+      "color": [
+        0.14,
+        0.18,
+        0.13
+      ],
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "intensity": 0.6,
+      "scale": 2,
+      "blend": "Multiply",
+      "generators": [
+        "mg_position/mg_position"
+      ],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "dirty_waterline",
+      "name": "Dirty Waterline",
+      "description": "Dark waterline algae and dirt band.",
+      "category": "NAVAL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask+generator",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.6
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 2
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask+generator",
+        "generators": [
+          "mg_position/mg_position"
+        ],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "paint_overspray": {
+      "mask": "Dirt Spots",
+      "grunge": "grunge_dirt_large/grunge_dirt_large",
+      "color": [
+        0.48,
+        0.48,
+        0.44
+      ],
+      "roughness": 0.7,
+      "metalness": 0.0,
+      "intensity": 0.35,
+      "scale": 6,
+      "blend": "Screen",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "paint_overspray",
+      "name": "Paint Overspray",
+      "description": "Fine atomized paint overspray speckles.",
+      "category": "FINE DETAIL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 6
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "stencil_wear": {
+      "mask": "Paint Damaged",
+      "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+      "color": [
+        0.6,
+        0.6,
+        0.56
+      ],
+      "roughness": 0.62,
+      "metalness": 0.0,
+      "intensity": 0.55,
+      "scale": 4,
+      "blend": "Normal",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "histogram_scan/histogram_scan",
+          "parameters": {
+            "contrast": 0.4
+          }
+        }
+      ],
+      "secondary": null,
+      "height": 0.0,
+      "id": "stencil_wear",
+      "name": "Stencil Wear",
+      "description": "Chipped and faded stencil marking wear.",
+      "category": "DECALS",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 4
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [
+          {
+            "resource": "histogram_scan/histogram_scan",
+            "parameters": {
+              "contrast": 0.4
+            }
+          }
+        ],
+        "secondary": null
+      }
+    },
+    "decal_fading": {
+      "mask": "Dust Dirty",
+      "grunge": "grunge_dirt_large/grunge_dirt_large",
+      "color": [
+        0.52,
+        0.5,
+        0.44
+      ],
+      "roughness": 0.66,
+      "metalness": 0.0,
+      "intensity": 0.4,
+      "scale": 3,
+      "blend": "Screen",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "decal_fading",
+      "name": "Decal Fading",
+      "description": "Sun-faded decal pigment loss.",
+      "category": "DECALS",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.4
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
+      }
+    },
+    "contact_finger_polish": {
+      "mask": "Soft Damage",
+      "grunge": "grunge_leaks/grunge_leaks",
+      "color": [
+        0.62,
+        0.6,
+        0.56
+      ],
+      "roughness": 0.16,
+      "metalness": 0.3,
+      "intensity": 0.4,
+      "scale": 5,
+      "blend": "Multiply",
+      "generators": [],
+      "filters": [],
+      "secondary": null,
+      "height": 0.0,
+      "id": "contact_finger_polish",
+      "name": "Contact Finger Polish",
+      "description": "Glossy finger-polished contact areas.",
+      "category": "FINE DETAIL",
+      "schema_version": "1.1",
+      "mask_mode": "smart_mask",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.4
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 5
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "default": 0
+        }
+      },
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness"
+      ],
+      "resources": [],
+      "constraints": [
+        "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+      ],
+      "structure": {
+        "mask_mode": "smart_mask",
+        "generators": [],
+        "filters": [],
+        "secondary": null
       }
     }
   },
@@ -13991,6 +16453,2468 @@
         "scale": 8
       },
       "height": 0.0
+    }
+  },
+  "tank_track_polish": {
+    "mask": "Edges Blur",
+    "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+    "color": [
+      0.72,
+      0.72,
+      0.7
+    ],
+    "roughness": 0.18,
+    "metalness": 0.96,
+    "intensity": 0.7,
+    "scale": 4,
+    "blend": "Normal",
+    "generators": [
+      "mg_metal_edge_wear/mg_metal_edge_wear"
+    ],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "tank_track_polish",
+    "name": "Tank Track Polish",
+    "description": "Polished worn steel on track contact surfaces.",
+    "category": "HISTORICAL VEHICLES",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask+generator",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.7
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 4
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask+generator",
+      "generators": [
+        "mg_metal_edge_wear/mg_metal_edge_wear"
+      ],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "track_pin_grease": {
+    "mask": "Dirt Heavy",
+    "grunge": "grunge_leaks/grunge_leaks",
+    "color": [
+      0.12,
+      0.11,
+      0.09
+    ],
+    "roughness": 0.12,
+    "metalness": 0.0,
+    "intensity": 0.65,
+    "scale": 2,
+    "blend": "Multiply",
+    "generators": [
+      "mg_ambient_occlusion/mg_ambient_occlusion"
+    ],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "track_pin_grease",
+    "name": "Track Pin Grease",
+    "description": "Dark glossy grease packed around track pins.",
+    "category": "HISTORICAL VEHICLES",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask+generator",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.65
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 2
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask+generator",
+      "generators": [
+        "mg_ambient_occlusion/mg_ambient_occlusion"
+      ],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "rubber_wheel_wear": {
+    "mask": "Surface Worn",
+    "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+    "color": [
+      0.19,
+      0.19,
+      0.19
+    ],
+    "roughness": 0.9,
+    "metalness": 0.0,
+    "intensity": 0.6,
+    "scale": 4,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "rubber_wheel_wear",
+    "name": "Rubber Wheel Wear",
+    "description": "Scuffed rubber tire wear with dust in tread.",
+    "category": "HISTORICAL VEHICLES",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.6
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 4
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "engine_oil": {
+    "mask": "Dirt Leak Dry",
+    "grunge": "grunge_leaks/grunge_leaks",
+    "color": [
+      0.15,
+      0.12,
+      0.09
+    ],
+    "roughness": 0.13,
+    "metalness": 0.0,
+    "intensity": 0.7,
+    "scale": 3,
+    "blend": "Multiply",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "engine_oil",
+    "name": "Engine Oil",
+    "description": "Thin dark oil leaking from engine seams.",
+    "category": "MECHANICAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.7
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "gearbox_leak": {
+    "mask": "Dirt Heavy",
+    "grunge": "grunge_leaks/grunge_leaks",
+    "color": [
+      0.1,
+      0.09,
+      0.08
+    ],
+    "roughness": 0.1,
+    "metalness": 0.0,
+    "intensity": 0.75,
+    "scale": 3,
+    "blend": "Multiply",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_slope/blur_slope",
+        "parameters": {
+          "intensity": 0.4
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "gearbox_leak",
+    "name": "Gearbox Leak",
+    "description": "Heavy gearbox oil and dirt accumulation.",
+    "category": "MECHANICAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.75
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_slope/blur_slope",
+          "parameters": {
+            "intensity": 0.4
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "hydraulic_fluid": {
+    "mask": "Dirt Leak Dry",
+    "grunge": "grunge_leaks/grunge_leaks",
+    "color": [
+      0.32,
+      0.2,
+      0.11
+    ],
+    "roughness": 0.06,
+    "metalness": 0.0,
+    "intensity": 0.55,
+    "scale": 3,
+    "blend": "Multiply",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur/blur",
+        "parameters": {
+          "intensity": 0.2
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "hydraulic_fluid",
+    "name": "Hydraulic Fluid",
+    "description": "Glossy hydraulic fluid stains with low roughness.",
+    "category": "MECHANICAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": 0.2
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "exhaust_heat": {
+    "mask": "Surface Worn",
+    "grunge": "grunge_dirt_large/grunge_dirt_large",
+    "color": [
+      0.28,
+      0.27,
+      0.43
+    ],
+    "roughness": 0.55,
+    "metalness": 0.75,
+    "intensity": 0.6,
+    "scale": 3,
+    "blend": "Overlay",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "exhaust_heat",
+    "name": "Exhaust Heat",
+    "description": "Heat-tinted oxide band on exhaust metal.",
+    "category": "MECHANICAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.6
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "fuel_stains": {
+    "mask": "Dirt Spots",
+    "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+    "color": [
+      0.36,
+      0.31,
+      0.18
+    ],
+    "roughness": 0.6,
+    "metalness": 0.0,
+    "intensity": 0.5,
+    "scale": 3,
+    "blend": "Multiply",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "fuel_stains",
+    "name": "Fuel Stains",
+    "description": "Evaporated fuel residue staining paint.",
+    "category": "MECHANICAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "armor_casting": {
+    "mask": "Dirt Cavities",
+    "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+    "color": [
+      0.31,
+      0.32,
+      0.33
+    ],
+    "roughness": 0.78,
+    "metalness": 0.72,
+    "intensity": 0.65,
+    "scale": 2,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_slope/blur_slope",
+        "parameters": {
+          "intensity": 0.5
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.35,
+    "id": "armor_casting",
+    "name": "Armor Casting",
+    "description": "Coarse cast armour skin with pitted recesses.",
+    "category": "MANUFACTURING",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.65
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 2
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness",
+      "Height"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_slope/blur_slope",
+          "parameters": {
+            "intensity": 0.5
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "armor_rolling": {
+    "mask": "Subtle Scratches",
+    "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+    "color": [
+      0.46,
+      0.47,
+      0.49
+    ],
+    "roughness": 0.42,
+    "metalness": 1.0,
+    "intensity": 0.5,
+    "scale": 6,
+    "blend": "Overlay",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_directional/blur_directional",
+        "parameters": {
+          "intensity": 0.65,
+          "direction": 0.5
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "armor_rolling",
+    "name": "Armor Rolling",
+    "description": "Directional rolling grain on armour plate.",
+    "category": "MANUFACTURING",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 6
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.65,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "armor_welds": {
+    "mask": "Edges Blur",
+    "grunge": "grunge_dirt_large/grunge_dirt_large",
+    "color": [
+      0.4,
+      0.35,
+      0.45
+    ],
+    "roughness": 0.5,
+    "metalness": 0.8,
+    "intensity": 0.55,
+    "scale": 3,
+    "blend": "Overlay",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_directional/blur_directional",
+        "parameters": {
+          "intensity": 0.5,
+          "direction": 0.5
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "armor_welds",
+    "name": "Armor Welds",
+    "description": "Procedural weld bead tint and ground zone (does not locate real welds).",
+    "category": "MANUFACTURING",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.5,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "weld_heat_tint": {
+    "mask": "Surface Worn",
+    "grunge": "grunge_dirt_large/grunge_dirt_large",
+    "color": [
+      0.34,
+      0.31,
+      0.48
+    ],
+    "roughness": 0.45,
+    "metalness": 0.8,
+    "intensity": 0.55,
+    "scale": 3,
+    "blend": "Overlay",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "weld_heat_tint",
+    "name": "Weld Heat Tint",
+    "description": "Rainbow/straw oxide tint near weld zone.",
+    "category": "MANUFACTURING",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "weld_grinding": {
+    "mask": "Edges Scratched",
+    "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+    "color": [
+      0.68,
+      0.68,
+      0.66
+    ],
+    "roughness": 0.32,
+    "metalness": 0.9,
+    "intensity": 0.6,
+    "scale": 5,
+    "blend": "Overlay",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_directional/blur_directional",
+        "parameters": {
+          "intensity": 0.75,
+          "direction": 0.3
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "weld_grinding",
+    "name": "Weld Grinding",
+    "description": "Abrasive grinding streaks over weld zone.",
+    "category": "MANUFACTURING",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.6
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 5
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.75,
+            "direction": 0.3
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "rivet_wear": {
+    "mask": "Edges Blur",
+    "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+    "color": [
+      0.66,
+      0.67,
+      0.68
+    ],
+    "roughness": 0.26,
+    "metalness": 0.95,
+    "intensity": 0.62,
+    "scale": 5,
+    "blend": "Normal",
+    "generators": [
+      "mg_metal_edge_wear/mg_metal_edge_wear"
+    ],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "rivet_wear",
+    "name": "Rivet Wear",
+    "description": "Polished and chipped wear around rivet heads.",
+    "category": "FINE DETAIL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask+generator",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.62
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 5
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask+generator",
+      "generators": [
+        "mg_metal_edge_wear/mg_metal_edge_wear"
+      ],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "fastener_rust": {
+    "mask": "Cavity Rust",
+    "grunge": "grunge_rust_fine/grunge_rust_fine",
+    "color": [
+      0.48,
+      0.22,
+      0.1
+    ],
+    "roughness": 0.9,
+    "metalness": 0.05,
+    "intensity": 0.68,
+    "scale": 4,
+    "blend": "Normal",
+    "generators": [
+      "mg_ambient_occlusion/mg_ambient_occlusion"
+    ],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "fastener_rust",
+    "name": "Fastener Rust",
+    "description": "Rust halos around fasteners and cavities.",
+    "category": "CORROSION",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask+generator",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.68
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 4
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask+generator",
+      "generators": [
+        "mg_ambient_occlusion/mg_ambient_occlusion"
+      ],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "aircraft_panel_wear": {
+    "mask": "Edges Blur",
+    "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+    "color": [
+      0.62,
+      0.63,
+      0.65
+    ],
+    "roughness": 0.4,
+    "metalness": 0.85,
+    "intensity": 0.55,
+    "scale": 4,
+    "blend": "Normal",
+    "generators": [
+      "mg_curvature/mg_curvature"
+    ],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "aircraft_panel_wear",
+    "name": "Aircraft Panel Wear",
+    "description": "Worn panel edges and scuffed rivet lines.",
+    "category": "AIRCRAFT",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask+generator",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 4
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask+generator",
+      "generators": [
+        "mg_curvature/mg_curvature"
+      ],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "aircraft_rivet_streaks": {
+    "mask": "Water Drips",
+    "grunge": "grunge_leak_small/grunge_leak_small",
+    "color": [
+      0.38,
+      0.36,
+      0.32
+    ],
+    "roughness": 0.44,
+    "metalness": 0.0,
+    "intensity": 0.5,
+    "scale": 2,
+    "blend": "Multiply",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_directional/blur_directional",
+        "parameters": {
+          "intensity": 0.85,
+          "direction": 0.5
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "aircraft_rivet_streaks",
+    "name": "Aircraft Rivet Streaks",
+    "description": "Vertical stains and streaks running from rivets.",
+    "category": "AIRCRAFT",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 2
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.85,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "aircraft_paint_fading": {
+    "mask": "Dust Dirty",
+    "grunge": "grunge_dirt_large/grunge_dirt_large",
+    "color": [
+      0.56,
+      0.57,
+      0.48
+    ],
+    "roughness": 0.82,
+    "metalness": 0.0,
+    "intensity": 0.55,
+    "scale": 3,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "histogram_scan/histogram_scan",
+        "parameters": {
+          "contrast": 0.35
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "aircraft_paint_fading",
+    "name": "Aircraft Paint Fading",
+    "description": "Sun-bleached chalky aircraft paint.",
+    "category": "AIRCRAFT",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "histogram_scan/histogram_scan",
+          "parameters": {
+            "contrast": 0.35
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "exposed_duralumin": {
+    "mask": "Paint Damaged",
+    "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+    "color": [
+      0.72,
+      0.73,
+      0.75
+    ],
+    "roughness": 0.26,
+    "metalness": 1.0,
+    "intensity": 0.75,
+    "scale": 3,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [],
+    "secondary": {
+      "name": "Primer",
+      "color": [
+        0.58,
+        0.56,
+        0.4
+      ],
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    "height": 0.0,
+    "id": "exposed_duralumin",
+    "name": "Exposed Duralumin",
+    "description": "Bare duralumin revealed by paint wear.",
+    "category": "AIRCRAFT",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.75
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": {
+        "name": "Primer",
+        "color": [
+          0.58,
+          0.56,
+          0.4
+        ],
+        "roughness": 0.6,
+        "metalness": 0.0
+      }
+    }
+  },
+  "naval_salt_streaks": {
+    "mask": "Water Drips",
+    "grunge": "grunge_leak_small/grunge_leak_small",
+    "color": [
+      0.8,
+      0.81,
+      0.79
+    ],
+    "roughness": 0.82,
+    "metalness": 0.0,
+    "intensity": 0.5,
+    "scale": 3,
+    "blend": "Screen",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_directional/blur_directional",
+        "parameters": {
+          "intensity": 0.8,
+          "direction": 0.5
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "naval_salt_streaks",
+    "name": "Naval Salt Streaks",
+    "description": "White salt deposits running down vertical surfaces.",
+    "category": "NAVAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.8,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "marine_oxidation": {
+    "mask": "Surface Rust",
+    "grunge": "grunge_rust_fine/grunge_rust_fine",
+    "color": [
+      0.5,
+      0.25,
+      0.11
+    ],
+    "roughness": 0.9,
+    "metalness": 0.04,
+    "intensity": 0.72,
+    "scale": 3,
+    "blend": "Normal",
+    "generators": [
+      "mg_dirt/mg_dirt"
+    ],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "marine_oxidation",
+    "name": "Marine Oxidation",
+    "description": "Marine rust blooms and corrosion in salt environment.",
+    "category": "NAVAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask+generator",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask+generator",
+      "generators": [
+        "mg_dirt/mg_dirt"
+      ],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "red_oxide_primer": {
+    "mask": "Edges Blur",
+    "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+    "color": [
+      0.46,
+      0.23,
+      0.15
+    ],
+    "roughness": 0.66,
+    "metalness": 0.0,
+    "intensity": 0.55,
+    "scale": 4,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "red_oxide_primer",
+    "name": "Red Oxide Primer",
+    "description": "Red-oxide primer visible through worn paint.",
+    "category": "PAINT",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 4
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "galvanized_oxidation": {
+    "mask": "Dirt Cavities",
+    "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+    "color": [
+      0.82,
+      0.83,
+      0.8
+    ],
+    "roughness": 0.9,
+    "metalness": 0.0,
+    "intensity": 0.55,
+    "scale": 4,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur/blur",
+        "parameters": {
+          "intensity": 0.2
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "galvanized_oxidation",
+    "name": "Galvanized Oxidation",
+    "description": "White zinc oxide on galvanized steel.",
+    "category": "CORROSION",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 4
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": 0.2
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "machining_circular": {
+    "mask": "Subtle Scratches",
+    "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+    "color": [
+      0.7,
+      0.71,
+      0.72
+    ],
+    "roughness": 0.2,
+    "metalness": 1.0,
+    "intensity": 0.45,
+    "scale": 8,
+    "blend": "Screen",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_directional/blur_directional",
+        "parameters": {
+          "intensity": 0.5,
+          "direction": 0.5
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "machining_circular",
+    "name": "Machining Circular",
+    "description": "Circular lathe/tool marks.",
+    "category": "MANUFACTURING",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.45
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 8
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.5,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "machining_linear": {
+    "mask": "Subtle Scratches",
+    "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+    "color": [
+      0.69,
+      0.7,
+      0.71
+    ],
+    "roughness": 0.24,
+    "metalness": 1.0,
+    "intensity": 0.45,
+    "scale": 7,
+    "blend": "Screen",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_directional/blur_directional",
+        "parameters": {
+          "intensity": 0.7,
+          "direction": 0.1
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "machining_linear",
+    "name": "Machining Linear",
+    "description": "Linear milled tool marks.",
+    "category": "MANUFACTURING",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.45
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 7
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.7,
+            "direction": 0.1
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "sand_blasting": {
+    "mask": "Surface Worn",
+    "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+    "color": [
+      0.52,
+      0.53,
+      0.54
+    ],
+    "roughness": 0.78,
+    "metalness": 0.35,
+    "intensity": 0.6,
+    "scale": 5,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "sand_blasting",
+    "name": "Sand Blasting",
+    "description": "Uniform matte abrasive blast tooth.",
+    "category": "SURFACE DAMAGE",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.6
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 5
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "leather_creases": {
+    "mask": "Dirt Cavities",
+    "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+    "color": [
+      0.24,
+      0.16,
+      0.1
+    ],
+    "roughness": 0.72,
+    "metalness": 0.0,
+    "intensity": 0.65,
+    "scale": 2,
+    "blend": "Normal",
+    "generators": [
+      "mg_curvature/mg_curvature"
+    ],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "leather_creases",
+    "name": "Leather Creases",
+    "description": "Worn leather creases with darkened recesses.",
+    "category": "ORGANIC MATERIALS",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask+generator",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.65
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 2
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask+generator",
+      "generators": [
+        "mg_curvature/mg_curvature"
+      ],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "canvas_fading": {
+    "mask": "Dust Soft",
+    "grunge": "grunge_dirt_large/grunge_dirt_large",
+    "color": [
+      0.52,
+      0.47,
+      0.36
+    ],
+    "roughness": 0.9,
+    "metalness": 0.0,
+    "intensity": 0.5,
+    "scale": 1,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "canvas_fading",
+    "name": "Canvas Fading",
+    "description": "Faded canvas weave with dusty highlights.",
+    "category": "ORGANIC MATERIALS",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 1
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "wood_fibers": {
+    "mask": "Surface Worn",
+    "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+    "color": [
+      0.55,
+      0.43,
+      0.28
+    ],
+    "roughness": 0.82,
+    "metalness": 0.0,
+    "intensity": 0.55,
+    "scale": 3,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "blur_directional/blur_directional",
+        "parameters": {
+          "intensity": 0.7,
+          "direction": 0.5
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "wood_fibers",
+    "name": "Wood Fibers",
+    "description": "Exposed wood fibres along grain.",
+    "category": "ORGANIC MATERIALS",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": 0.7,
+            "direction": 0.5
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "concrete_dust": {
+    "mask": "Dust Surface",
+    "grunge": "grunge_dirt_large/grunge_dirt_large",
+    "color": [
+      0.68,
+      0.67,
+      0.63
+    ],
+    "roughness": 0.95,
+    "metalness": 0.0,
+    "intensity": 0.55,
+    "scale": 3,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "concrete_dust",
+    "name": "Concrete Dust",
+    "description": "Pale concrete dust settled in crevices.",
+    "category": "ENVIRONMENTAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "layered_dried_mud": {
+    "mask": "Dirt Ground",
+    "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+    "color": [
+      0.44,
+      0.35,
+      0.24
+    ],
+    "roughness": 0.95,
+    "metalness": 0.0,
+    "intensity": 0.75,
+    "scale": 2,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "histogram_scan/histogram_scan",
+        "parameters": {
+          "contrast": 0.6
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.25,
+    "id": "layered_dried_mud",
+    "name": "Layered Dried Mud",
+    "description": "Layered cracked mud deposits.",
+    "category": "ENVIRONMENTAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.75
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 2
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness",
+      "Height"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "histogram_scan/histogram_scan",
+          "parameters": {
+            "contrast": 0.6
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "wet_mud": {
+    "mask": "Dirt Splashes",
+    "grunge": "grunge_dirt_splats/grunge_dirt_splats",
+    "color": [
+      0.2,
+      0.15,
+      0.1
+    ],
+    "roughness": 0.22,
+    "metalness": 0.0,
+    "intensity": 0.7,
+    "scale": 2,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.2,
+    "id": "wet_mud",
+    "name": "Wet Mud",
+    "description": "Glossy dark wet mud near ground contact.",
+    "category": "ENVIRONMENTAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.7
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 2
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness",
+      "Height"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "dirty_waterline": {
+    "mask": "Dirt Ground",
+    "grunge": "grunge_dirt/grunge_dirt",
+    "color": [
+      0.14,
+      0.18,
+      0.13
+    ],
+    "roughness": 0.82,
+    "metalness": 0.0,
+    "intensity": 0.6,
+    "scale": 2,
+    "blend": "Multiply",
+    "generators": [
+      "mg_position/mg_position"
+    ],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "dirty_waterline",
+    "name": "Dirty Waterline",
+    "description": "Dark waterline algae and dirt band.",
+    "category": "NAVAL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask+generator",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.6
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 2
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask+generator",
+      "generators": [
+        "mg_position/mg_position"
+      ],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "paint_overspray": {
+    "mask": "Dirt Spots",
+    "grunge": "grunge_dirt_large/grunge_dirt_large",
+    "color": [
+      0.48,
+      0.48,
+      0.44
+    ],
+    "roughness": 0.7,
+    "metalness": 0.0,
+    "intensity": 0.35,
+    "scale": 6,
+    "blend": "Screen",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "paint_overspray",
+    "name": "Paint Overspray",
+    "description": "Fine atomized paint overspray speckles.",
+    "category": "FINE DETAIL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.35
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 6
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "stencil_wear": {
+    "mask": "Paint Damaged",
+    "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+    "color": [
+      0.6,
+      0.6,
+      0.56
+    ],
+    "roughness": 0.62,
+    "metalness": 0.0,
+    "intensity": 0.55,
+    "scale": 4,
+    "blend": "Normal",
+    "generators": [],
+    "filters": [
+      {
+        "resource": "histogram_scan/histogram_scan",
+        "parameters": {
+          "contrast": 0.4
+        }
+      }
+    ],
+    "secondary": null,
+    "height": 0.0,
+    "id": "stencil_wear",
+    "name": "Stencil Wear",
+    "description": "Chipped and faded stencil marking wear.",
+    "category": "DECALS",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.55
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 4
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [
+        {
+          "resource": "histogram_scan/histogram_scan",
+          "parameters": {
+            "contrast": 0.4
+          }
+        }
+      ],
+      "secondary": null
+    }
+  },
+  "decal_fading": {
+    "mask": "Dust Dirty",
+    "grunge": "grunge_dirt_large/grunge_dirt_large",
+    "color": [
+      0.52,
+      0.5,
+      0.44
+    ],
+    "roughness": 0.66,
+    "metalness": 0.0,
+    "intensity": 0.4,
+    "scale": 3,
+    "blend": "Screen",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "decal_fading",
+    "name": "Decal Fading",
+    "description": "Sun-faded decal pigment loss.",
+    "category": "DECALS",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.4
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
+    }
+  },
+  "contact_finger_polish": {
+    "mask": "Soft Damage",
+    "grunge": "grunge_leaks/grunge_leaks",
+    "color": [
+      0.62,
+      0.6,
+      0.56
+    ],
+    "roughness": 0.16,
+    "metalness": 0.3,
+    "intensity": 0.4,
+    "scale": 5,
+    "blend": "Multiply",
+    "generators": [],
+    "filters": [],
+    "secondary": null,
+    "height": 0.0,
+    "id": "contact_finger_polish",
+    "name": "Contact Finger Polish",
+    "description": "Glossy finger-polished contact areas.",
+    "category": "FINE DETAIL",
+    "schema_version": "1.1",
+    "mask_mode": "smart_mask",
+    "parameters": {
+      "intensity": {
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "default": 0.4
+      },
+      "scale": {
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "default": 5
+      },
+      "seed": {
+        "type": "integer",
+        "min": 0,
+        "max": 2147483647,
+        "default": 0
+      }
+    },
+    "channels": [
+      "BaseColor",
+      "Roughness",
+      "BaseMetalness"
+    ],
+    "resources": [],
+    "constraints": [
+      "Live resource availability is checked by apply_recipe; missing optional filters are skipped with warnings."
+    ],
+    "structure": {
+      "mask_mode": "smart_mask",
+      "generators": [],
+      "filters": [],
+      "secondary": null
     }
   }
 }

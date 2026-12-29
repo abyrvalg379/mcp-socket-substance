@@ -99,7 +99,7 @@ def _decode_png_stdlib(path: Path) -> ImageData:
     rgb = bytearray(width * height * 3)
     alpha = bytearray(width * height) if color_type in (4, 6, 3) else None
     o = 0
-    for row in rows:
+    for y, row in enumerate(rows):
         for x in range(width):
             base = x * bpp
             if color_type == 0:

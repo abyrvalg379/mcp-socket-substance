@@ -25,6 +25,11 @@ PACKAGE_FILES = (
     "presets.py", "visual_review.py", "image_analysis.py", "pbr_validation.py",
     "optimization.py", "export_pipeline.py", "export_profiles.json", "transactions.py",
     "capabilities.py", "advanced.py",
+    "cache.py", "regions.py", "region_presets.json", "material_graph.py", "decals.py",
+    "stencil.py", "noise.py", "procedural.py", "generator_presets.json", "texture_processing.py",
+    "normal_processing.py", "image_metrics.py", "channel_packing.py", "damage.py", "sbsar.py",
+    "resource_catalog.py", "review.py", "export_batch.py", "operations.py", "operation_queue.py",
+    "diagnostics.py", "ui_models.py", "ui_panels.py", "png_utils.py", "mask_presets.json", "v080.py",
 )
 
 

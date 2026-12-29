@@ -210,7 +210,7 @@ tool("list_export_profiles", "List built-in texture export profiles: Blender Pri
      dict(detail=DETAIL, limit=LIMIT, offset=INT), [], True)
 tool("plan_texture_export", "Preview an export plan/manifest for a profile: formats, bit depths, normal convention, ORM/RMA packing, UDIM, custom template, output paths and conflicts. Never writes files.",
      dict(texture_set=TEXT, texture_sets=STRINGS, profile=TEXT, directory=TEXT, resolution=INT, format=choices("PNG TGA TIFF EXR"), bit_depth=INT, normal_convention=choices("OpenGL DirectX"), packing=TEXT, channels=STRINGS, template=TEXT, udim=BOOL, overwrite=BOOL), "profile directory", True)
-tool("export_texture_profile", "Custom names, packing, UDIM and channel selection are plan-only. Export textures through a matching native Painter export preset for a profile, with execution only when execute=true, overwrite protection and JSON manifest. If no native preset matches, fails honestly without writing.",
+tool("export_texture_profile", "The seven new 0.8 profiles support inline channel selection, templates and UDIM names. Legacy presets use native settings. Export textures through a matching native Painter export preset for a profile, with execution only when execute=true, overwrite protection and JSON manifest. If no native preset matches, fails honestly without writing.",
      dict(TARGET, profile=TEXT, directory=TEXT, resolution=INT, format=choices("PNG TGA TIFF EXR"), bit_depth=INT, normal_convention=choices("OpenGL DirectX"), packing=TEXT, channels=STRINGS, template=TEXT, udim=BOOL, overwrite=BOOL, manifest_path=TEXT, execute=BOOL), "profile directory")
 tool("export_layer_mask", "Export a layer mask as a native Smart Mask (.spmsk) package or as a labelled viewport display-mode screenshot. Preview by default; existing files require overwrite=true.",
      dict(TARGET, uid=TEXT, directory=TEXT, name=TEXT, mode=choices("spmsk viewport_capture"), overwrite=BOOL, execute=BOOL), "uid directory")
@@ -218,5 +218,77 @@ tool("validate_export", "Validate export manifest completeness, file existence, 
      dict(manifest=OBJ, manifest_path=TEXT, directory=TEXT, detail=DETAIL), [], True)
 tool("operation_preflight", "Pre-validate one tool call or a list of steps: schema fields, required arguments, read-only policy, output paths and (when Painter is open) UIDs and resources. Never executes operations.",
      dict(tool=TEXT, arguments=OBJ, steps={"type": "array", "items": OBJ}), [], True)
+
+# ── v0.8.0 tools (35) ────────────────────────────────────────────────────
+REGION = {"oneOf": [TEXT, OBJ]}
+VECT3 = {"type": "array", "items": FLOAT, "minItems": 3, "maxItems": 3}
+OBJLIST = {"type": "array", "items": OBJ}
+tool("inspect_geometry_regions", "Inspect mesh names, UDIM tiles, saved regions and region presets for a Texture Set or supplied available meshes/udims. Read-only.",
+     dict(TARGET, available=OBJ, limit=LIMIT, offset=INT, detail=DETAIL), [], True)
+tool("resolve_region", "Resolve a declarative region (include/exclude mesh patterns, UDIMs, union/intersection/invert) without modifying the project. Empty result is reported explicitly.",
+     dict(TARGET, region=REGION, include_meshes=STRINGS, exclude_meshes=STRINGS, udims={"type":"array","items":INT}, selection_mode=choices("intersection union"), invert=BOOL, operation=choices("UNION INTERSECTION SUBTRACT INVERT REPLACE"), regions=OBJLIST, available=OBJ), [], True)
+tool("apply_region_mask", "Apply a resolved region as a Geometry Mask to an existing layer. Preview unless execute=true. Stops before mutation on empty selection; meshes and UDIMs cannot be combined in one Painter geometry mask.",
+     dict(TARGET, uid=TEXT, region=REGION, include_meshes=STRINGS, exclude_meshes=STRINGS, udims={"type":"array","items":INT}, selection_mode=choices("intersection union"), invert=BOOL, operation=choices("UNION INTERSECTION SUBTRACT INVERT REPLACE"), regions=OBJLIST, execute=BOOL), "uid region")
+tool("manage_regions", "Save, list, delete, export or import named declarative regions. Import/export use explicit absolute JSON paths; existing files need overwrite=true.",
+     dict(TARGET, action=choices("list save delete export import"), region=REGION, region_name=TEXT, name=TEXT, include_meshes=STRINGS, exclude_meshes=STRINGS, udims={"type":"array","items":INT}, selection_mode=choices("intersection union"), invert=BOOL, operation=choices("UNION INTERSECTION SUBTRACT INVERT REPLACE"), regions=OBJLIST, path=TEXT, overwrite=BOOL, query=TEXT, limit=LIMIT, offset=INT), "action")
+tool("inspect_material_dependencies", "Return layer/component dependency graph, missing dependencies, cycles and recommended build order for a material template or inline layers. Read-only.",
+     dict(template=TEXT, template_id=TEXT, material=TEXT, layers=OBJLIST, name=TEXT), [], True)
+tool("update_material_components", "Preview or apply parameter updates to an existing material group with strategies SKIP_MODIFIED, UPDATE_UNCHANGED, CREATE_VARIANT, EXPLICIT_OVERWRITE. User-edited layers are protected by default; conflicts include uid, layer path, expected/current/proposed values.",
+     dict(TARGET, uid=TEXT, name=TEXT, template=TEXT, parameters=OBJ, components=STRINGS, disable_components=STRINGS, strategy=choices("SKIP_MODIFIED UPDATE_UNCHANGED CREATE_VARIANT EXPLICIT_OVERWRITE"), variant_name=TEXT, update_projection=BOOL, rotation=FLOAT, execute=BOOL), [])
+tool("compare_material_state", "Compare a live material group against the last build recorded in this Painter session and proposed parameters. Read-only; reports conflicts and user modifications.",
+     dict(TARGET, uid=TEXT, name=TEXT, template=TEXT, parameters=OBJ, components=STRINGS, disable_components=STRINGS), [], True)
+tool("create_decal", "Plan or create a decal Fill Layer from a local image (PNG/TIFF/TGA/JPEG/EXR/SVG) with projection, transform, roughness/metalness/height, wear/fade and optional region. Preview by default; imports to session unless project_import=true and execute=true.",
+     dict(TARGET, decal=OBJ, name=TEXT, image=TEXT, projection=choices("Planar UV Triplanar Spherical Cylindrical"), position=VECT3, rotation=VECT3, scale=VECT3, opacity=NUMBER, roughness=NUMBER, metalness=NUMBER, height=FLOAT, wear=NUMBER, fade=NUMBER, seed=INT, region=REGION, parent_uid=TEXT, group_name=TEXT, project_import=BOOL, execute=BOOL), [])
+tool("inspect_decal", "Inspect a decal layer: channels, mask, projection, geometry mask, parameters and registered spec. Read-only.",
+     dict(TARGET, uid=TEXT, name=TEXT), [], True)
+tool("update_decal", "Preview or update a session-created decal: opacity, roughness, metalness, height, visibility, name/projection. Preview by default.",
+     dict(TARGET, uid=TEXT, name=TEXT, opacity=NUMBER, roughness=NUMBER, metalness=NUMBER, height=FLOAT, visible=BOOL, projection=choices("Planar UV Triplanar Spherical Cylindrical"), execute=BOOL), [])
+tool("generate_stencil", "Generate technical stencil/marking PNG with RGBA and grayscale mask using local bitmap font + shapes (Latin, digits, Cyrillic), alignment, outline, stencil bridges, deterministic wear/fade/erosion. Preview by default; execute=true writes to absolute output_dir.",
+     dict(name=TEXT, text=TEXT, font_size=dict(INT,description="5x7 pixel cell scale, automatically reduced to fit the canvas"), letter_spacing=INT, line_spacing=INT, align=choices("left center right"), color=VECTOR, background={"oneOf":[TEXT, VECTOR]}, outline=INT, outline_color=VECTOR, shapes=OBJLIST, stencil_bridges=BOOL, damage=NUMBER, fade=NUMBER, erosion=NUMBER, seed=INT, width=INT, height=INT, margin_x=INT, margin_y=INT, output_dir=TEXT, directory=TEXT, overwrite=BOOL, execute=BOOL), [])
+tool("generate_procedural_texture", "Generate or preview a deterministic tiling procedural texture (20 algorithms) in pure Python. Preview low-res in memory; execute=true writes 8/16-bit PNG (grayscale or optional RGB) with overwrite protection.",
+     dict(generator=TEXT, name=TEXT, resolution=INT, width=INT, height=INT, bit_depth=INT, color={"type":"array"}, frequency=FLOAT, octaves=INT, lacunarity=FLOAT, gain=FLOAT, contrast=NUMBER, balance=NUMBER, direction=NUMBER, distortion=NUMBER, density=NUMBER, threshold=NUMBER, invert=BOOL, seed=INT, directory=TEXT, file_name=TEXT, report_path=TEXT, overwrite=BOOL, execute=BOOL), "generator")
+tool("list_texture_generators", "List the 20 built-in procedural texture generators, defaults, resolutions and descriptions. Read-only.",
+     dict(query=TEXT, detail=DETAIL, limit=LIMIT, offset=INT), [], True)
+tool("process_height_normal", "Process linear data maps: height_to_normal (Sobel/central, OpenGL/DirectX, strength, tileable), convert_normal (flip G), normalize_height, merge_heights. Preview by default; execute=true writes absolute output path/directory; no sRGB conversion.",
+     dict(action=choices("height_to_normal convert_normal normalize_height merge_heights"), operation=TEXT, input=TEXT, inputs=STRINGS, weights={"type":"array","items":FLOAT}, mode=choices("add max min screen overlay"), strength=FLOAT, normal_strength=FLOAT, method=choices("sobel central"), convention=choices("OpenGL DirectX"), target=choices("OpenGL DirectX"), tileable=BOOL, normalize=BOOL, low_pct=FLOAT, high_pct=FLOAT, max_dim=INT, allow_resize=BOOL, bit_depth=INT, output_path=TEXT, directory=TEXT, file_name=TEXT, overwrite=BOOL, execute=BOOL), [])
+tool("generate_damage", "Plan or apply one of 25 procedural damage types (scratches, chips, impacts, rust, weld marks, mud, etc.) with intensity/size/density/scale/seed/direction, optional region/mask/anchor. Height/Normal surface only; geometry is not modified.",
+     dict(TARGET, uid=TEXT, damage_type=TEXT, type=TEXT, kind=TEXT, parameters=OBJ, region=OBJ, mask=TEXT, anchor=TEXT, execute=BOOL), [])
+tool("inspect_sbsar", "Inspect SBSAR/resource metadata and live source parameters with exact types; ranges/enums are never invented. Read-only.",
+     dict(TARGET,resource=TEXT, shelf=TEXT, uid=TEXT, effect_uid=TEXT, channel=TEXT, detail=DETAIL), [], True)
+tool("set_sbsar_parameters", "Preview or set dynamically discovered SBSAR source parameters (unknown names rejected). Restores previous values if set_parameters fails. Preview by default.",
+     dict(TARGET, uid=TEXT, effect_uid=TEXT, channel=TEXT, parameters=OBJ, execute=BOOL), "uid parameters")
+tool("manage_sbsar_presets", "Save/list/delete/compare/export/import named SBSAR parameter presets in memory or explicit absolute JSON files.",
+     dict(action=choices("list save delete compare export import"), name=TEXT, resource=TEXT, shelf=TEXT, parameters=OBJ, a=TEXT, b=TEXT, path=TEXT, overwrite=BOOL), "action")
+tool("build_resource_catalog", "Search/filter resource shelves or supplied resource metadata by name/type/shelf with pagination and TTL cache. Not an Assets-panel screenshot. Read-only.",
+     dict(query=TEXT, resource_type=TEXT, shelf=TEXT, offset=INT, limit=LIMIT, resources=OBJLIST, detail=DETAIL), [], True)
+tool("capture_view_series", "Capture custom or standard views (front/back/left/right/top/bottom/diagonals) or a turntable (1-36) with labels and contact sheet. Returns plan by default; execute=true captures real viewport images and restores camera/state.",
+     dict(TARGET, count=INT, start_deg=FLOAT, step_deg=FLOAT, elevation_deg=FLOAT, pivot=VECT3, zoom=FLOAT, include_top=BOOL, views=OBJLIST, standard_views=STRINGS, wait_ms=INT, max_size=INT, sheet_width=INT, execute=BOOL), [])
+tool("manage_camera_presets", "Save/list/delete/export/import/apply named camera+lighting presets. Apply previews unless execute=true.",
+     dict(action=choices("list save delete apply export import"), name=TEXT, preset=OBJ, position=VECT3, rotation=VECT3, fov=FLOAT, zoom=FLOAT, pivot=VECT3, environment=TEXT, exposure=FLOAT, rotation_env=FLOAT, path=TEXT, overwrite=BOOL, execute=BOOL), "action")
+tool("evaluate_viewpoints", "Score supplied view images (or capture standard views with execute=true) by contrast, sharpness, clipping, optional mask foreground fill; returns candidate scores and criteria. Scores are heuristic, not artistic quality. Read-only unless capture+execute.",
+     dict(images=OBJLIST, mask_path=TEXT, max_dim=INT, exclude_background=BOOL, capture=BOOL, execute=BOOL, standard_views=STRINGS, wait_ms=INT, sheet_width=INT, pivot=VECT3, zoom=FLOAT), [])
+tool("compare_reference", "Compare a viewport/reference image pair with MAE, MSE, PSNR, SSIM, palette similarity, local metrics, optional mask and diff/heatmap/report output. Mismatched views are flagged.",
+     dict(reference=TEXT, image=TEXT, a=TEXT, b=TEXT, mask_path=TEXT, max_dim=INT, threshold=INT, ignore_alpha=BOOL, exclude_background=BOOL, color_space=TEXT, detail=DETAIL, allow_resize=BOOL, force_pixel_compare=BOOL, diff_path=TEXT, heatmap_path=TEXT, report_path=TEXT, overwrite=BOOL), [])
+tool("analyze_texture_maps", "Histogram, dominant colors, local contrast/sharpness, uniformity and border seam discontinuity of a texture image. Read-only.",
+     dict(path=TEXT, input=TEXT, max_dim=INT, detail=DETAIL), [], True)
+tool("review_material_variants", "Compare material variant images (or capture mutually exclusive live variants with execute=true) with optional reference metrics and candidate selection. Preview by default for live uids.",
+     dict(images=OBJLIST, reference=TEXT, uids=STRINGS, select=BOOL, execute=BOOL, wait_ms=INT, max_dim=INT, force_pixel_compare=BOOL), [])
+tool("pack_texture_channels", "Pack source maps into RGB/RGBA/GRAY with ORM/RMA/MaskMap or custom channel profiles, invert/constant/default, explicit resize strategy and true 8/16-bit output. Preview by default; execute=true writes PNG + optional manifest, never overwriting by default.",
+     dict(profile=TEXT, preset=TEXT, name=TEXT, channels=OBJ, maps=OBJ, mode=choices("RGB RGBA GRAY"), bit_depth=INT, resize=choices("nearest bilinear box"), default=FLOAT, width=INT, height=INT, explicit_resize=BOOL, directory=TEXT, file_name=TEXT, manifest_path=TEXT, overwrite=BOOL, execute=BOOL), [])
+tool("export_texture_sets", "Plan or export one/many/all Texture Sets through a matching native Painter export preset, with resolution/format/bit depth, UDIM flag, overwrite protection, manifest and optional post-pack. Preview by default; execute=true writes files.",
+     dict(TARGET, texture_sets=STRINGS, profile=TEXT, directory=TEXT, resolution=INT, format=choices("PNG TGA TIFF EXR"), bit_depth=INT, normal_convention=choices("OpenGL DirectX"), packing=TEXT, channels=STRINGS, template=TEXT, udim=BOOL, pack_sources=OBJ, overwrite=BOOL, manifest_path=TEXT, execute=BOOL), "profile directory")
+tool("export_isolated_layer", "Export an isolated group as a native smart-material package. Individual layer isolation is UNSUPPORTED (explicit structured limitation). Preview by default; execute=true writes.",
+     dict(TARGET, uid=TEXT, directory=TEXT, name=TEXT, overwrite=BOOL, execute=BOOL), "uid directory")
+tool("validate_texture_package", "Validate export manifest, file existence/nonzero size, PNG header dimensions/depth and extra files. Read-only.",
+     dict(manifest=OBJ, manifest_path=TEXT, directory=TEXT, detail=DETAIL), [], True)
+tool("start_operation", "Queue a long CPU-bound operation (procedural_texture, stencil, analyze_image, pack_channels, validate_package, export_plan) in a background worker; returns operation_id immediately. Queued tasks never touch Painter API.",
+     dict(type=choices("procedural_texture stencil analyze_image pack_channels validate_package export_plan"), parameters=OBJ), "type")
+tool("get_operation_status", "Poll operation state, progress, current step, warnings/errors and result (detail=summary|normal|full). Read-only.",
+     dict(operation_id=TEXT, detail=DETAIL), "operation_id", True)
+tool("cancel_operation", "Request cooperative cancellation of an operation owned by the same client.", dict(operation_id=TEXT), "operation_id")
+tool("list_operations", "List operation queue/history with pagination, optional cleanup of finished records, available types and states. Read-only.",
+     dict(detail=DETAIL, include_finished=BOOL, offset=INT, limit=LIMIT, cleanup_completed=BOOL, keep=INT), [], True)
+tool("inspect_cache", "Inspect LRU/TTL cache entries, bytes, hit/miss/eviction counters. Read-only.", dict(detail=DETAIL), [], True)
+tool("refresh_cache", "Invalidate cache entries (all or by prefix); data rebuilds lazily.", dict(prefix=TEXT), [])
 
 TOOLS.update(EXTENDED)

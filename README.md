@@ -2,19 +2,21 @@
 
 Local MCP bridge for Substance 3D Painter — the Painter branch of the [mcp-socket](https://github.com/abyrvalg379/mcp-socket) family. A TCP listener runs inside Painter and speaks the same wire protocol as the Blender bridge (blender-mcp 1.6.x compatible), so any MCP client can drive Painter through typed tools.
 
-**Author:** Maksim Kovalev · **Version:** 0.7.0 · **License:** GPL-3.0
+**Author:** Maksim Kovalev · **Version:** 0.8.0 · **License:** GPL-3.0
 
 *Документация на русском: [README.ru.md](README.ru.md)*
 
-## What's new in 0.7.0
+## What's new in 0.8.0
 
-- **90 MCP tools**: all 60 tools from 0.6.0 are preserved with their names and arguments, plus 30 procedural texturing, material, visual-review, validation and export tools.
-- **Procedural masks**: presets and JSON effect chains (generator, fill, levels, compare, blur, histogram scan, slope blur, filter, anchor point), dependency/cycle validation, mask inspection, reconstruction copy and blending (Multiply, Add, Subtract, Max, Min, Overlay, Screen, Normal).
-- **Material builder**: 10 editable multi-layer PBR materials, global parameters (age, wear, dirt, dust, rust, humidity, oil, roughness, metalness, colours, scale, seed, intensity, quality), deterministic plans, component control, protected updates, variants and portable JSON.
-- **Recipes and export profiles**: 51 JSON recipes across METALS, PAINT, WEAR, CORROSION, DIRT, ENVIRONMENT and MANUFACTURING; 7 export profiles (Blender Principled, Maya Arnold, Unreal, Unity URP/HDRP, Generic MR/SG).
-- **Visual review and image analysis**: turntable (1–36 views), channel captures, macro shots, contact sheets, local PNG/QImage analysis, diff maps, PBR validation, heuristic cost/resource analysis, preflight and structured transaction reports.
-- Tested with Painter 12.1 and one texture set. export_texture_profile runs a native preset for one selected or active set. Custom names, channel selection, UDIM and packing overrides are planning options only. Check actual files in the manifest.
-- update_material adjusts existing fill values and opacity. Create a variant for changes to structure, seed or projection. Copy masks to unmasked targets only. Reconstruction omits paint strokes.
+- **125 MCP tools** (all 90 tools from 0.7.0 preserved): geometry regions, material dependency graph and protected component updates, decals, stencil generator, 20 procedural texture generators, Height/Normal processing, 25 damage presets, SBSAR intelligence, resource catalog, viewpoint scoring, channel packing, batch export, operation queue and cache tools.
+- **Libraries**: 25 materials, 88 recipes, 39 procedural mask presets, 20 generators and 14 export profiles.
+- **Painter panel**: tabbed Bridge / Materials / Review / Operations / Checkpoints UI with lazy loading and no module-level Qt imports.
+
+## Scope and verification
+
+Tested on Painter 12.1 in English with one texture set. The seven new profiles use inline map definitions with channel selection and naming templates. The seven earlier profiles use native shelf presets. Individual UDIM filtering is unavailable. Use pack_texture_channels for ORM, RMA or MaskMap. Local decoding is limited to 8 bits per component. Use start_operation with type=procedural_texture for large outputs.
+
+Regions select meshes or tiles. Prefer PNG with alpha for decals. Decal updates require a decal created in the current session. Stencils use a built-in bitmap font. WWII US Olive Drab Steel, Painted Aircraft Duralumin and Aged Zinc Coating include live mask anchors. Other graph dependencies describe layer relationships. update_material_components changes fills and can update generated detail UV and seed with update_projection=true. Isolated group export produces a .spsm package. Isolated layer bitmap export is unavailable.
 
 
 ## How it works
@@ -32,7 +34,7 @@ Painter's Python API and Qt are main-thread-only, so every command is queued and
 
 The port auto-walks 9890→9900 for a second Painter; a `%TEMP%` instance registry with a 10 s heartbeat tracks live pids.
 
-## Tools (90)
+## Tools (125)
 
 | Tool | Purpose |
 |------|---------|
@@ -52,9 +54,9 @@ The port auto-walks 9890→9900 for a second Painter; a `%TEMP%` instance regist
 | `get_api_help` | Signature and help from the installed Painter API |
 | `diagnose_substance` | Versions, Python, encoding, port, project and write lock |
 
-## Workflows in 0.7.0
+## Workflows in 0.8.0
 
-Start with `bridge_capabilities` and `query_layers`. Check UIDs, resources and channels. Preview `apply_recipe` with `{"recipe":"edge_wear","seed":42,"intensity":0.45}`. Add `"execute":true` to create the group. The 51 recipes in recipes.json combine Smart Masks and Grunge. For resources without a random seed, seed controls a UV offset. Restrict localized effects such as weld discoloration manually.
+Start with `bridge_capabilities` and `query_layers`. Check UIDs, resources and channels. Preview `apply_recipe` with `{"recipe":"edge_wear","seed":42,"intensity":0.45}`. Add `"execute":true` to create the group. The 88 recipes in recipes.json combine Smart Masks and Grunge. For resources without a random seed, seed controls a UV offset. Restrict localized effects such as weld discoloration manually.
 
 Preview batch_edit, resource_io and transfer_layer before passing execute=true. Batches run up to 50 actions. Check completed steps after an error. In-memory checkpoints restore matching node settings only. Structure, sources and strokes are outside their scope. Hiding an MCP Edits group preserves its contents.
 
@@ -69,7 +71,7 @@ Labels require a visible Layers row. View modes and effect ordering depend on th
 - `batch_edit`, `checkpoint`, `edit_session`, `apply_recipe`
 - `set_camera`, `set_lighting`, `set_view_mode`, `capture_views`, `compare_variants`
 
-## Layers and blending in 0.7.0
+## Layers and blending in 0.8.0
 
 Use `get_scene_info` to discover `blending_modes` in the installed Painter version. Valid modes depend on node and channel. Use the string IDs in `get_hierarchy` and verify the resulting values with `get_layer_info`.
 
@@ -104,7 +106,7 @@ The default target is the active stack. Specify `texture_set` and optionally `st
 
 Layer edits use Painter history groups. Obtain permission before export or baking. Session replay skips these seven commands. Read-only mode permits comparison, previews and status checks. Bakes started from painting mode return to it automatically. These commands do not save SPP files.
 
-## Using v0.7.0
+## Using v0.8.0
 
 - `get_screenshot(mode="viewport")` captures the visible Viewer3D without side panels. Tested with an overlapping window on Windows and Painter 12.1. View overlays remain. Keep Painter unminimized.
 - `get_layer_info(name="AO Dirt - Umber", parameters=["dirt_level"])` filters generator parameters. Use the string `uid` from `get_hierarchy` for duplicate names. Map and layer queries accept `texture_set`.
@@ -134,7 +136,7 @@ Any OS or by hand: `python install_substance_mcp.py` (Python 3.8+, Painter close
 
 ### Connect from any MCP client
 
-Version 0.7.0 uses UTF-8 for stdio regardless of the Windows code page. The installer also adds `-X utf8` for Codex. Other stdio clients can use Painter’s Python and the script path alone. Adapt the following JSON to your client’s configuration format.
+Version 0.8.0 uses UTF-8 for stdio regardless of the Windows code page. The installer also adds `-X utf8` for Codex. Other stdio clients can use Painter’s Python and the script path alone. Adapt the following JSON to your client’s configuration format.
 
 ```json
 {

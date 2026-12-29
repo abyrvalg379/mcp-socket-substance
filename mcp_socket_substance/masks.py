@@ -73,10 +73,46 @@ def _step(step_id: str, kind: str, **kwargs) -> dict:
     return row
 
 
+def _subst(value, p):
+    if isinstance(value, str) and value.startswith("$"):
+        return p.get(value[1:], 0.5)
+    if isinstance(value, list):
+        return [_subst(v, p) for v in value]
+    if isinstance(value, dict):
+        return {k: _subst(v, p) for k, v in value.items()}
+    return value
+
+
+def list_presets():
+    names = set(PRESET_ALIASES)
+    try:
+        data = c.load_json_file("mask_presets.json")
+        names.update((data.get("presets") or {}).keys())
+    except Exception:
+        pass
+    return sorted(names)
+
+
 def preset_chain(preset: str, params: Optional[dict] = None) -> List[dict]:
-    key = PRESET_ALIASES.get(str(preset).lower())
+    raw = str(preset).lower()
+    key = PRESET_ALIASES.get(raw)
     if key is None:
-        raise ValueError("Unknown mask preset: %s. Allowed: %s" % (preset, ", ".join(sorted(PRESET_ALIASES))))
+        try:
+            ext = c.load_json_file("mask_presets.json").get("presets") or {}
+        except Exception:
+            ext = {}
+        if raw in ext:
+            p = default_params(params)
+            steps = _subst(ext[raw].get("steps") or [], p)
+            for step in steps:
+                params=step.get("parameters",{})
+                if step["type"]=="generator" and "intensity" in params:
+                    step["opacity"]=step.get("opacity",1)*params.pop("intensity")
+                if step.get("resource","").startswith("grunge_"):
+                    step.update(type="fill",scale=params.pop("scale",p["scale"]),seed=p["seed"])
+                    if "intensity" in params: step["opacity"]=step.get("opacity",1)*params.pop("intensity")
+            return validate_chain(steps)
+        raise ValueError("Unknown mask preset: %s. Allowed: %s" % (preset, ", ".join(list_presets())))
     p = default_params(params)
     invert = bool(p["invert"])
     levels = {"output_min": 1.0 if invert else 0.0, "output_max": 0.0 if invert else 1.0,

@@ -65,6 +65,18 @@ def reload_plugin() -> None:
                  "mcp_socket_substance.transactions",
                  "mcp_socket_substance.capabilities",
                  "mcp_socket_substance.advanced",
+                 "mcp_socket_substance.cache", "mcp_socket_substance.regions",
+                 "mcp_socket_substance.material_graph", "mcp_socket_substance.decals",
+                 "mcp_socket_substance.stencil", "mcp_socket_substance.noise",
+                 "mcp_socket_substance.procedural", "mcp_socket_substance.texture_processing",
+                 "mcp_socket_substance.normal_processing", "mcp_socket_substance.image_metrics",
+                 "mcp_socket_substance.channel_packing", "mcp_socket_substance.damage",
+                 "mcp_socket_substance.sbsar", "mcp_socket_substance.resource_catalog",
+                 "mcp_socket_substance.review", "mcp_socket_substance.export_batch",
+                 "mcp_socket_substance.operations", "mcp_socket_substance.operation_queue",
+                 "mcp_socket_substance.diagnostics", "mcp_socket_substance.ui_models",
+                 "mcp_socket_substance.ui_panels", "mcp_socket_substance.png_utils",
+                 "mcp_socket_substance.v080",
                  "mcp_socket_substance.studio", "mcp_socket_substance.server"):
         try:
             importlib.reload(importlib.import_module(name))

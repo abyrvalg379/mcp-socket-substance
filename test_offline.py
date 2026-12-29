@@ -74,6 +74,16 @@ EXPECTED_TOOLS = [
     "validate_pbr", "analyze_project_cost", "inspect_resource_usage", "list_export_profiles",
     "plan_texture_export", "export_texture_profile", "export_layer_mask", "validate_export",
     "operation_preflight",
+    "inspect_geometry_regions", "resolve_region", "apply_region_mask", "manage_regions",
+    "inspect_material_dependencies", "update_material_components", "compare_material_state",
+    "create_decal", "inspect_decal", "update_decal", "generate_stencil",
+    "generate_procedural_texture", "list_texture_generators", "process_height_normal",
+    "generate_damage", "inspect_sbsar", "set_sbsar_parameters", "manage_sbsar_presets",
+    "build_resource_catalog", "capture_view_series", "manage_camera_presets", "evaluate_viewpoints",
+    "compare_reference", "analyze_texture_maps", "review_material_variants", "pack_texture_channels",
+    "export_texture_sets", "export_isolated_layer", "validate_texture_package",
+    "start_operation", "get_operation_status", "cancel_operation", "list_operations",
+    "inspect_cache", "refresh_cache",
 ]
 
 # ── stub of the substance_painter API (just what the bridge queries) ──────

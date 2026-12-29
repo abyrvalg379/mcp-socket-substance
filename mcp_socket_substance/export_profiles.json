@@ -1,6 +1,6 @@
 {
   "$schema": "mcp-socket-substance/export_profiles/1.0",
-  "version": "1.0",
+  "version": "1.1",
   "profiles": {
     "blender_principled": {
       "name": "Blender Principled BSDF",
@@ -530,6 +530,522 @@
         "PBR Specular Glossiness (converted from Metallic Roughness)"
       ],
       "notes": "Requires SpecularColor channel. Glossiness is 1 - Roughness; native pack depends on preset availability."
+    },
+    "houdini_karma_materialx": {
+      "name": "houdini_karma_materialx",
+      "engine": "Houdini Karma / MaterialX",
+      "normal_convention": "OpenGL",
+      "formats": [
+        "PNG",
+        "TGA",
+        "TIFF",
+        "EXR"
+      ],
+      "bit_depths": {
+        "PNG": [
+          8,
+          16
+        ],
+        "TGA": [
+          8
+        ],
+        "TIFF": [
+          8,
+          16
+        ],
+        "EXR": [
+          16,
+          32
+        ]
+      },
+      "maps": {
+        "base_color": {
+          "source": "BaseColor",
+          "suffix": "BaseColor",
+          "srgb": true
+        },
+        "metallic": {
+          "source": "BaseMetalness",
+          "suffix": "Metallic",
+          "srgb": false
+        },
+        "roughness": {
+          "source": "SpecularRoughness",
+          "suffix": "Roughness",
+          "srgb": false
+        },
+        "normal": {
+          "source": "Normal",
+          "suffix": "Normal",
+          "srgb": false,
+          "normal": "OpenGL"
+        },
+        "height": {
+          "source": "Height",
+          "suffix": "Height",
+          "srgb": false
+        },
+        "ao": {
+          "source": "AmbientOcclusion",
+          "suffix": "AO",
+          "srgb": false
+        }
+      },
+      "packing": {
+        "orm": [
+          "AmbientOcclusion",
+          "SpecularRoughness",
+          "BaseMetalness"
+        ]
+      },
+      "native_preset_candidates": [
+        "Houdini Karma",
+        "MaterialX",
+        "Houdini"
+      ],
+      "notes": "MaterialX standard surface maps; linear data maps, sRGB only Base Color."
+    },
+    "openpbr": {
+      "name": "openpbr",
+      "engine": "OpenPBR",
+      "normal_convention": "OpenGL",
+      "formats": [
+        "PNG",
+        "TGA",
+        "TIFF",
+        "EXR"
+      ],
+      "bit_depths": {
+        "PNG": [
+          8,
+          16
+        ],
+        "TGA": [
+          8
+        ],
+        "TIFF": [
+          8,
+          16
+        ],
+        "EXR": [
+          16,
+          32
+        ]
+      },
+      "maps": {
+        "base_color": {
+          "source": "BaseColor",
+          "suffix": "BaseColor",
+          "srgb": true
+        },
+        "metallic": {
+          "source": "BaseMetalness",
+          "suffix": "Metallic",
+          "srgb": false
+        },
+        "roughness": {
+          "source": "SpecularRoughness",
+          "suffix": "Roughness",
+          "srgb": false
+        },
+        "normal": {
+          "source": "Normal",
+          "suffix": "Normal",
+          "srgb": false,
+          "normal": "OpenGL"
+        },
+        "height": {
+          "source": "Height",
+          "suffix": "Height",
+          "srgb": false
+        },
+        "ao": {
+          "source": "AmbientOcclusion",
+          "suffix": "AO",
+          "srgb": false
+        },
+        "emission": {
+          "source": "Emissive",
+          "suffix": "Emissive",
+          "srgb": true
+        }
+      },
+      "packing": {
+        "orm": [
+          "AmbientOcclusion",
+          "SpecularRoughness",
+          "BaseMetalness"
+        ]
+      },
+      "native_preset_candidates": [
+        "OpenPBR",
+        "PBR Metallic Roughness"
+      ],
+      "notes": "OpenPBR surface channels; use linear data maps."
+    },
+    "usd_preview_surface": {
+      "name": "usd_preview_surface",
+      "engine": "USD Preview Surface",
+      "normal_convention": "OpenGL",
+      "formats": [
+        "PNG",
+        "TGA",
+        "TIFF",
+        "EXR"
+      ],
+      "bit_depths": {
+        "PNG": [
+          8,
+          16
+        ],
+        "TGA": [
+          8
+        ],
+        "TIFF": [
+          8,
+          16
+        ],
+        "EXR": [
+          16,
+          32
+        ]
+      },
+      "maps": {
+        "base_color": {
+          "source": "BaseColor",
+          "suffix": "BaseColor",
+          "srgb": true
+        },
+        "metallic": {
+          "source": "BaseMetalness",
+          "suffix": "Metallic",
+          "srgb": false
+        },
+        "roughness": {
+          "source": "SpecularRoughness",
+          "suffix": "Roughness",
+          "srgb": false
+        },
+        "normal": {
+          "source": "Normal",
+          "suffix": "Normal",
+          "srgb": false,
+          "normal": "OpenGL"
+        },
+        "height": {
+          "source": "Height",
+          "suffix": "Height",
+          "srgb": false
+        },
+        "ao": {
+          "source": "AmbientOcclusion",
+          "suffix": "AO",
+          "srgb": false
+        }
+      },
+      "packing": {
+        "orm": [
+          "AmbientOcclusion",
+          "SpecularRoughness",
+          "BaseMetalness"
+        ]
+      },
+      "native_preset_candidates": [
+        "USD",
+        "USD Preview Surface",
+        "Pixar"
+      ],
+      "notes": "USD Preview Surface metallic/roughness workflow."
+    },
+    "redshift_standard_material": {
+      "name": "redshift_standard_material",
+      "engine": "Redshift Standard Material",
+      "normal_convention": "OpenGL",
+      "formats": [
+        "PNG",
+        "TGA",
+        "TIFF",
+        "EXR"
+      ],
+      "bit_depths": {
+        "PNG": [
+          8,
+          16
+        ],
+        "TGA": [
+          8
+        ],
+        "TIFF": [
+          8,
+          16
+        ],
+        "EXR": [
+          16,
+          32
+        ]
+      },
+      "maps": {
+        "base_color": {
+          "source": "BaseColor",
+          "suffix": "BaseColor",
+          "srgb": true
+        },
+        "metallic": {
+          "source": "BaseMetalness",
+          "suffix": "Metallic",
+          "srgb": false
+        },
+        "roughness": {
+          "source": "SpecularRoughness",
+          "suffix": "Roughness",
+          "srgb": false
+        },
+        "normal": {
+          "source": "Normal",
+          "suffix": "Normal",
+          "srgb": false,
+          "normal": "OpenGL"
+        },
+        "height": {
+          "source": "Height",
+          "suffix": "Height",
+          "srgb": false
+        },
+        "ao": {
+          "source": "AmbientOcclusion",
+          "suffix": "AO",
+          "srgb": false
+        }
+      },
+      "packing": {
+        "rma": [
+          "SpecularRoughness",
+          "BaseMetalness",
+          "AmbientOcclusion"
+        ]
+      },
+      "native_preset_candidates": [
+        "Redshift (rsMaterial)",
+        "Redshift",
+        "Redshift Standard Material"
+      ],
+      "notes": "Redshift Standard Material metalness workflow; RMA optional."
+    },
+    "vray_metallic_roughness": {
+      "name": "vray_metallic_roughness",
+      "engine": "V-Ray Metallic Roughness",
+      "normal_convention": "OpenGL",
+      "formats": [
+        "PNG",
+        "TGA",
+        "TIFF",
+        "EXR"
+      ],
+      "bit_depths": {
+        "PNG": [
+          8,
+          16
+        ],
+        "TGA": [
+          8
+        ],
+        "TIFF": [
+          8,
+          16
+        ],
+        "EXR": [
+          16,
+          32
+        ]
+      },
+      "maps": {
+        "base_color": {
+          "source": "BaseColor",
+          "suffix": "BaseColor",
+          "srgb": true
+        },
+        "metallic": {
+          "source": "BaseMetalness",
+          "suffix": "Metallic",
+          "srgb": false
+        },
+        "roughness": {
+          "source": "SpecularRoughness",
+          "suffix": "Roughness",
+          "srgb": false
+        },
+        "normal": {
+          "source": "Normal",
+          "suffix": "Normal",
+          "srgb": false,
+          "normal": "OpenGL"
+        },
+        "height": {
+          "source": "Height",
+          "suffix": "Height",
+          "srgb": false
+        },
+        "ao": {
+          "source": "AmbientOcclusion",
+          "suffix": "AO",
+          "srgb": false
+        }
+      },
+      "packing": {
+        "orm": [
+          "AmbientOcclusion",
+          "SpecularRoughness",
+          "BaseMetalness"
+        ]
+      },
+      "native_preset_candidates": [
+        "Vray Next (Metallic Roughness)",
+        "V-Ray",
+        "Vray",
+        "V-Ray Metallic Roughness"
+      ],
+      "notes": "V-Ray VRayMtl metalness workflow (GGX); linear roughness map."
+    },
+    "gltf_2": {
+      "name": "gltf_2",
+      "engine": "glTF 2.0",
+      "normal_convention": "OpenGL",
+      "formats": [
+        "PNG",
+        "TGA",
+        "TIFF"
+      ],
+      "bit_depths": {
+        "PNG": [
+          8,
+          16
+        ],
+        "TGA": [
+          8
+        ],
+        "TIFF": [
+          8,
+          16
+        ]
+      },
+      "maps": {
+        "base_color": {
+          "source": "BaseColor",
+          "suffix": "BaseColor",
+          "srgb": true
+        },
+        "orm": {
+          "packed": [
+            "AmbientOcclusion",
+            "SpecularRoughness",
+            "BaseMetalness"
+          ],
+          "suffix": "ORM",
+          "srgb": false
+        },
+        "normal": {
+          "source": "Normal",
+          "suffix": "Normal",
+          "srgb": false,
+          "normal": "OpenGL"
+        },
+        "emissive": {
+          "source": "Emissive",
+          "suffix": "Emissive",
+          "srgb": true
+        },
+        "opacity": {
+          "source": "Opacity",
+          "suffix": "Opacity",
+          "srgb": false
+        }
+      },
+      "packing": {
+        "orm": [
+          "AmbientOcclusion",
+          "SpecularRoughness",
+          "BaseMetalness"
+        ]
+      },
+      "native_preset_candidates": [
+        "glTF",
+        "glTF 2.0",
+        "glTF PBR"
+      ],
+      "notes": "glTF 2.0 metallic-roughness; R=AO, G=Roughness, B=Metallic; OpenGL normal."
+    },
+    "materialx_standard_surface": {
+      "name": "materialx_standard_surface",
+      "engine": "MaterialX Standard Surface",
+      "normal_convention": "OpenGL",
+      "formats": [
+        "PNG",
+        "TGA",
+        "TIFF",
+        "EXR"
+      ],
+      "bit_depths": {
+        "PNG": [
+          8,
+          16
+        ],
+        "TGA": [
+          8
+        ],
+        "TIFF": [
+          8,
+          16
+        ],
+        "EXR": [
+          16,
+          32
+        ]
+      },
+      "maps": {
+        "base_color": {
+          "source": "BaseColor",
+          "suffix": "BaseColor",
+          "srgb": true
+        },
+        "metallic": {
+          "source": "BaseMetalness",
+          "suffix": "Metallic",
+          "srgb": false
+        },
+        "roughness": {
+          "source": "SpecularRoughness",
+          "suffix": "Roughness",
+          "srgb": false
+        },
+        "normal": {
+          "source": "Normal",
+          "suffix": "Normal",
+          "srgb": false,
+          "normal": "OpenGL"
+        },
+        "height": {
+          "source": "Height",
+          "suffix": "Height",
+          "srgb": false
+        },
+        "ao": {
+          "source": "AmbientOcclusion",
+          "suffix": "AO",
+          "srgb": false
+        }
+      },
+      "packing": {
+        "orm": [
+          "AmbientOcclusion",
+          "SpecularRoughness",
+          "BaseMetalness"
+        ]
+      },
+      "native_preset_candidates": [
+        "MaterialX",
+        "MaterialX Standard Surface"
+      ],
+      "notes": "MaterialX Standard Surface; OpenGL normal; data maps linear."
     }
   }
 }

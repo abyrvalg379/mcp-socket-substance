@@ -294,7 +294,7 @@ def _call_tool(name: str, arguments: dict, port: int) -> tuple:
                  "error": str(exc), "hint": "Start Painter and enable the Python plugin."}}
     if name == "diagnose_substance" and reply.get("status") == "success":
         reply["result"].update(stdio_python=sys.executable, encoding=sys.stdout.encoding,
-                               tools=len(TOOLS), client_version="0.7.0")
+                               tools=len(TOOLS), client_version="0.8.0")
     if reply.get("status") == "success":
         result = reply.get("result", "")
         text = result if isinstance(result, str) else json.dumps(
@@ -340,7 +340,7 @@ def _handle(msg: dict, port: int) -> None:
                 "resources": {"listChanged": False, "subscribe": False},
                 "prompts": {"listChanged": False},
             },
-            "serverInfo": {"name": "mcp-socket-substance", "version": "0.7.0"},
+            "serverInfo": {"name": "mcp-socket-substance", "version": "0.8.0"},
         })
     elif method == "notifications/initialized":
         pass

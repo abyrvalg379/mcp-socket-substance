@@ -16,6 +16,11 @@ import time
 
 def show_window(server_module, current=None):
     """Build (or rebuild) the bridge window. Returns the new widget."""
+    from . import ui_panels
+    return ui_panels.show_window(server_module, current)
+
+
+def _legacy_window(server_module, current=None):
     _QtCore, QtGui, QtWidgets = server_module._qt()
     TAG = server_module._TAG
 

@@ -145,6 +145,11 @@ def _native_preset(exp, profile: dict) -> Optional[str]:
 
 
 def export_profile(server, p: dict) -> dict:
+    from . import export_batch
+    if p.get("profile") in export_batch.INLINE and p.get("execute") is True:
+        from . import authoring
+        stack=authoring._stack(p)
+        return export_batch.export_texture_sets(server,dict(p,texture_set=stack.material().name(),stack=stack.name()))
     plan = plan_export(p)
     if p.get("execute") is not True:
         return plan
@@ -286,7 +291,7 @@ def validate_export(p: dict) -> dict:
     entries = manifest.get("files") or manifest.get("actual_files") or []
     if not entries:
         errors.append("Manifest has no files")
-    if manifest.get("schema",manifest.get("format")) != "mcp-socket-substance/export-manifest":
+    if manifest.get("schema",manifest.get("format")) not in ("mcp-socket-substance/export-manifest","mcp-socket-substance/pack-manifest"):
         warnings.append("Unknown manifest format")
     if directory and not directory.is_absolute():
         errors.append("Manifest directory is not absolute")

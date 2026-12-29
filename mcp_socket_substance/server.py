@@ -69,7 +69,7 @@ from collections import deque
 from typing import Any, Dict, Optional
 
 _TAG = "[MCP_Socket_Substance]"
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 _DEFAULT_HOST = "127.0.0.1"
 _DEFAULT_PORT = 9890          # Blender 9876, Maya 7777, Houdini/Nuke 9897
@@ -1118,6 +1118,8 @@ from . import studio
 
 def _author(action, params):
     _, fields, required = _AUTHORING[action]
+    if action in ("start_operation","cancel_operation"):
+        fields=dict(fields,client_id={})
     if set(params) - fields.keys() or not set(required).issubset(params):
         raise ValueError("Check input fields for " + action)
     if action=="set_layer_parameters" and "color_label" in params:
@@ -1146,6 +1148,10 @@ _PREVIEW_EXECUTE = {
     "build_procedural_mask", "copy_mask_stack", "combine_masks", "build_effect_chain",
     "build_material", "update_material", "create_material_variants", "import_material_json",
     "export_texture_profile", "export_layer_mask",
+    "apply_region_mask", "update_material_components", "create_decal", "update_decal",
+    "generate_stencil", "generate_procedural_texture", "process_height_normal", "generate_damage",
+    "set_sbsar_parameters", "capture_view_series", "evaluate_viewpoints", "review_material_variants",
+    "pack_texture_channels", "export_texture_sets", "export_isolated_layer",
 }
 _READONLY_ALLOWED = set()
 
@@ -1154,6 +1160,8 @@ def _writing(command):
     action = command.get("type")
     params = command.get("params") or {}
     if action in ("analyze_image","compare_images","generate_visual_report") and (params.get("report_path") or params.get("diff_path")):
+        return True
+    if action=="list_operations" and params.get("cleanup_completed"):
         return True
     if action in _PREVIEW_EXECUTE:
         return params.get("execute") is True
@@ -1325,6 +1333,9 @@ def _execute_command(command: dict, replay: bool = False,
     _refresh_scene_cache()
     started = time.monotonic()
     try:
+        if cmd_type in ("start_operation","cancel_operation"):
+            params=dict(params,client_id=command.get("client_id") or "legacy")
+            params.pop("admin",None)
         result = handler(params) if isinstance(params, dict) else handler()
     except Exception as exc:  # noqa: BLE001 — protocol error, not a crash
         response = _error_response(exc)
@@ -1391,7 +1402,11 @@ class _ClientConnection:
             delivered = False
             try:
                 self.sock.settimeout(_SEND_TIMEOUT)
-                self.sock.sendall(json.dumps(response).encode("utf-8"))
+                try:
+                    data=json.dumps(response,allow_nan=False).encode("utf-8")
+                except (TypeError,ValueError) as exc:
+                    data=json.dumps({"status":"error","message":"Result cannot be serialized: "+str(exc)}).encode("utf-8")
+                self.sock.sendall(data)
                 delivered = True
             except OSError as exc:
                 print("%s reply not delivered: %s" % (_TAG, exc))
@@ -1755,6 +1770,8 @@ def start(port: int = _DEFAULT_PORT) -> bool:
 
 def stop() -> None:
     global _server, _thread
+    from .operations import QUEUE
+    QUEUE.stop_all()
     if _server:
         _server.stop()
         _server = None

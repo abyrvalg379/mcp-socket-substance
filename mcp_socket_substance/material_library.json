@@ -1,6 +1,6 @@
 {
   "$schema": "mcp-socket-substance/materials/1.0",
-  "version": "1.0",
+  "version": "1.1",
   "materials": {
     "wwii_painted_armor_steel": {
       "id": "wwii_painted_armor_steel",
@@ -3628,6 +3628,6036 @@
           "intensity_key": "dust",
           "min_quality": 0.0
         }
+      ]
+    },
+    "wwii_german_painted_armor": {
+      "id": "wwii_german_painted_armor",
+      "name": "WWII German Painted Armor",
+      "description": "Artistic approximation of late-war dark yellow/green armour with primer, chips and mud.",
+      "schema_version": "1.1",
+      "category": "wwii_german_painted_armor",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "Position",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.68
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.58
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.5
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.42
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.3
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.35
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.25
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.43,
+            0.37,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.4,
+            0.22,
+            0.15
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.42,
+            0.44,
+            0.45
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 1943
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "paint_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Paint damage amount",
+          "default": 0.55
+        },
+        "primer_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Primer damage amount",
+          "default": 0.35
+        },
+        "exposed_metal": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Exposed metal amount",
+          "default": 0.45
+        },
+        "rust_age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust age (darker old rust)",
+          "default": 0.45
+        },
+        "mud": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Mud deposits",
+          "default": 0.35
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.3
+        },
+        "height_strength": {
+          "type": "number",
+          "min": 0.0,
+          "max": 3.0,
+          "description": "Height layer strength",
+          "default": 1.0
+        },
+        "normal_strength": {
+          "type": "number",
+          "min": 0.0,
+          "max": 3.0,
+          "description": "Normal detail strength hint",
+          "default": 1.0
+        },
+        "rust_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Rust RGB",
+          "default": [
+            0.5,
+            0.24,
+            0.1
+          ]
+        }
+      },
+      "defaults": {
+        "age": 0.68,
+        "wear": 0.58,
+        "dirt": 0.5,
+        "dust": 0.42,
+        "rust": 0.3,
+        "humidity": 0.35,
+        "oil": 0.25,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.43,
+          0.37,
+          0.22
+        ],
+        "primer_color": [
+          0.4,
+          0.22,
+          0.15
+        ],
+        "metal_color": [
+          0.42,
+          0.44,
+          0.45
+        ],
+        "scale": 3.0,
+        "seed": 1943,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "paint_damage": 0.55,
+        "primer_damage": 0.35,
+        "exposed_metal": 0.45,
+        "rust_age": 0.45,
+        "mud": 0.35,
+        "contact_polish": 0.3,
+        "height_strength": 1.0,
+        "normal_strength": 1.0,
+        "rust_color": [
+          0.5,
+          0.24,
+          0.1
+        ]
+      },
+      "components": [
+        "dirt",
+        "dust",
+        "fresh_chips",
+        "mud",
+        "oxidized_chips",
+        "paint",
+        "paint_variation",
+        "primer",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Steel Substrate",
+          "component": "substrate",
+          "color": [
+            0.42,
+            0.44,
+            0.45
+          ],
+          "roughness": 0.42,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Red Oxide Primer",
+          "component": "primer",
+          "color": [
+            0.4,
+            0.22,
+            0.15
+          ],
+          "roughness": 0.65,
+          "metalness": 0.0,
+          "height": 0.02,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Base Paint",
+          "component": "paint",
+          "color": [
+            0.43,
+            0.37,
+            0.22
+          ],
+          "roughness": 0.72,
+          "metalness": 0.0,
+          "height": 0.04,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Paint Variation",
+          "component": "paint_variation",
+          "color": [
+            0.5,
+            0.44,
+            0.27
+          ],
+          "roughness": 0.78,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 0.8,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Surface Worn",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Old Chips",
+          "component": "oxidized_chips",
+          "color": [
+            0.44,
+            0.24,
+            0.13
+          ],
+          "roughness": 0.88,
+          "metalness": 0.05,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Paint Old Dirty",
+            "invert": false,
+            "generator": "mg_curvature/mg_curvature"
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "paint_damage",
+          "min_quality": 0.2
+        },
+        {
+          "name": "Fresh Chips",
+          "component": "fresh_chips",
+          "color": [
+            0.61,
+            0.62,
+            0.61
+          ],
+          "roughness": 0.36,
+          "metalness": 0.93,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Paint Damaged",
+            "invert": false,
+            "generator": "mg_metal_edge_wear/mg_metal_edge_wear"
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "exposed_metal",
+          "min_quality": 0.15
+        },
+        {
+          "name": "Dirt",
+          "component": "dirt",
+          "color": [
+            0.23,
+            0.18,
+            0.12
+          ],
+          "roughness": 0.88,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false,
+            "generator": "mg_ambient_occlusion/mg_ambient_occlusion"
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dried Mud",
+          "component": "mud",
+          "color": [
+            0.38,
+            0.3,
+            0.2
+          ],
+          "roughness": 0.94,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Ground",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_splats/grunge_dirt_splats",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "mud",
+          "min_quality": 0.35
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.69,
+            0.65,
+            0.55
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false,
+            "generator": "mg_world_space_normals/mg_world_space_normals"
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "wwii_soviet_painted_armor": {
+      "id": "wwii_soviet_painted_armor",
+      "name": "WWII Soviet Painted Armor",
+      "description": "Artistic approximation of 4BO-style green armour with worn edges, primer and accumulated dirt.",
+      "schema_version": "1.1",
+      "category": "wwii_soviet_painted_armor",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "Position",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.72
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.62
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.6
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.48
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.28
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.4
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.25
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.21,
+            0.29,
+            0.17
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.45,
+            0.27,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.4,
+            0.42,
+            0.43
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 1945
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "paint_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Paint damage amount",
+          "default": 0.6
+        },
+        "primer_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Primer damage amount",
+          "default": 0.42
+        },
+        "exposed_metal": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Exposed metal amount",
+          "default": 0.5
+        },
+        "rust_age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust age (darker old rust)",
+          "default": 0.4
+        },
+        "mud": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Mud deposits",
+          "default": 0.42
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.3
+        },
+        "rust_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Rust RGB",
+          "default": [
+            0.48,
+            0.22,
+            0.1
+          ]
+        }
+      },
+      "defaults": {
+        "age": 0.72,
+        "wear": 0.62,
+        "dirt": 0.6,
+        "dust": 0.48,
+        "rust": 0.28,
+        "humidity": 0.4,
+        "oil": 0.25,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.21,
+          0.29,
+          0.17
+        ],
+        "primer_color": [
+          0.45,
+          0.27,
+          0.18
+        ],
+        "metal_color": [
+          0.4,
+          0.42,
+          0.43
+        ],
+        "scale": 3.0,
+        "seed": 1945,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "paint_damage": 0.6,
+        "primer_damage": 0.42,
+        "exposed_metal": 0.5,
+        "rust_age": 0.4,
+        "mud": 0.42,
+        "contact_polish": 0.3,
+        "rust_color": [
+          0.48,
+          0.22,
+          0.1
+        ]
+      },
+      "components": [
+        "deep_scratches",
+        "dirt",
+        "dust",
+        "fresh_chips",
+        "mud",
+        "oxidized_chips",
+        "paint",
+        "paint_variation",
+        "primer",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Steel",
+          "component": "substrate",
+          "color": [
+            0.4,
+            0.42,
+            0.43
+          ],
+          "roughness": 0.44,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Primer",
+          "component": "primer",
+          "color": [
+            0.45,
+            0.27,
+            0.18
+          ],
+          "roughness": 0.66,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Base Paint",
+          "component": "paint",
+          "color": [
+            0.21,
+            0.29,
+            0.17
+          ],
+          "roughness": 0.74,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Paint Variation",
+          "component": "paint_variation",
+          "color": [
+            0.28,
+            0.36,
+            0.22
+          ],
+          "roughness": 0.8,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Stained",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Old Chips",
+          "component": "oxidized_chips",
+          "color": [
+            0.42,
+            0.25,
+            0.13
+          ],
+          "roughness": 0.9,
+          "metalness": 0.04,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Paint Old",
+            "invert": false
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "primer_damage",
+          "min_quality": 0.25
+        },
+        {
+          "name": "Fresh Chips",
+          "component": "fresh_chips",
+          "color": [
+            0.62,
+            0.63,
+            0.62
+          ],
+          "roughness": 0.38,
+          "metalness": 0.92,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Paint Damaged",
+            "invert": false,
+            "generator": "mg_metal_edge_wear/mg_metal_edge_wear"
+          },
+          "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "exposed_metal",
+          "min_quality": 0.15
+        },
+        {
+          "name": "Deep Scratches",
+          "component": "deep_scratches",
+          "color": [
+            0.66,
+            0.67,
+            0.68
+          ],
+          "roughness": 0.3,
+          "metalness": 0.95,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Stains Scratches",
+            "invert": false,
+            "filter": {
+              "resource": "blur_directional/blur_directional",
+              "parameters": {}
+            }
+          },
+          "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "wear",
+          "min_quality": 0.4
+        },
+        {
+          "name": "Accumulated Dirt",
+          "component": "dirt",
+          "color": [
+            0.22,
+            0.17,
+            0.11
+          ],
+          "roughness": 0.88,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false,
+            "generator": "mg_ambient_occlusion/mg_ambient_occlusion"
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Mud",
+          "component": "mud",
+          "color": [
+            0.34,
+            0.26,
+            0.17
+          ],
+          "roughness": 0.95,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Ground",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_splats/grunge_dirt_splats",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "mud",
+          "min_quality": 0.35
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.68,
+            0.64,
+            0.55
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "wwii_us_olive_drab_steel": {
+      "id": "wwii_us_olive_drab_steel",
+      "name": "WWII US Olive Drab Steel",
+      "description": "Artistic olive-drab painted steel approximation with weathering and chipping.",
+      "schema_version": "1.1",
+      "category": "wwii_us_olive_drab_steel",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.6
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.55
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.48
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.42
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.35
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.3
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.3
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.26,
+            0.27,
+            0.17
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.48,
+            0.3,
+            0.2
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.44,
+            0.45,
+            0.46
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 1944
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "paint_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Paint damage amount",
+          "default": 0.5
+        },
+        "primer_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Primer damage amount",
+          "default": 0.3
+        },
+        "exposed_metal": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Exposed metal amount",
+          "default": 0.42
+        },
+        "rust_age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust age (darker old rust)",
+          "default": 0.3
+        },
+        "mud": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Mud deposits",
+          "default": 0.25
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.32
+        },
+        "rust_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Rust RGB",
+          "default": [
+            0.5,
+            0.23,
+            0.1
+          ]
+        }
+      },
+      "defaults": {
+        "age": 0.6,
+        "wear": 0.55,
+        "dirt": 0.48,
+        "dust": 0.42,
+        "rust": 0.35,
+        "humidity": 0.3,
+        "oil": 0.3,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.26,
+          0.27,
+          0.17
+        ],
+        "primer_color": [
+          0.48,
+          0.3,
+          0.2
+        ],
+        "metal_color": [
+          0.44,
+          0.45,
+          0.46
+        ],
+        "scale": 3.0,
+        "seed": 1944,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "paint_damage": 0.5,
+        "primer_damage": 0.3,
+        "exposed_metal": 0.42,
+        "rust_age": 0.3,
+        "mud": 0.25,
+        "contact_polish": 0.32,
+        "rust_color": [
+          0.5,
+          0.23,
+          0.1
+        ]
+      },
+      "components": [
+        "chips",
+        "dirt",
+        "dust",
+        "exposed_metal",
+        "paint",
+        "paint_variation",
+        "primer",
+        "rust",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Steel",
+          "component": "substrate",
+          "color": [
+            0.44,
+            0.45,
+            0.46
+          ],
+          "roughness": 0.42,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Primer",
+          "component": "primer",
+          "color": [
+            0.48,
+            0.3,
+            0.2
+          ],
+          "roughness": 0.64,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Olive Drab",
+          "component": "paint",
+          "color": [
+            0.26,
+            0.27,
+            0.17
+          ],
+          "roughness": 0.7,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Fade",
+          "component": "paint_variation",
+          "color": [
+            0.34,
+            0.35,
+            0.24
+          ],
+          "roughness": 0.78,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Surface Worn",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Wear",
+          "component": "chips",
+          "color": [
+            0.58,
+            0.58,
+            0.56
+          ],
+          "roughness": 0.42,
+          "metalness": 0.85,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Paint Damaged",
+            "invert": false,
+            "generator": "mg_curvature/mg_curvature"
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "paint_damage",
+          "min_quality": 0.2
+        },
+        {
+          "name": "Exposed Metal",
+          "component": "exposed_metal",
+          "color": [
+            0.62,
+            0.63,
+            0.64
+          ],
+          "roughness": 0.3,
+          "metalness": 0.96,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edges Strong",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "exposed_metal",
+          "min_quality": 0.0,
+          "mask_parent": "chips"
+        },
+        {
+          "name": "Rust",
+          "component": "rust",
+          "color": [
+            0.48,
+            0.23,
+            0.1
+          ],
+          "roughness": 0.9,
+          "metalness": 0.03,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Cavity Rust",
+            "invert": false
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust",
+          "min_quality": 0.35,
+          "mask_parent": "exposed_metal"
+        },
+        {
+          "name": "Dirt",
+          "component": "dirt",
+          "color": [
+            0.24,
+            0.19,
+            0.13
+          ],
+          "roughness": 0.88,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.7,
+            0.66,
+            0.57
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "weathered_aircraft_aluminum": {
+      "id": "weathered_aircraft_aluminum",
+      "name": "Weathered Aircraft Aluminum",
+      "description": "Bare duralumin panels with panel wear, rivet streaks, light oxidation and handling grime.",
+      "schema_version": "1.1",
+      "category": "weathered_aircraft_aluminum",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.55
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.5
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.35
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.35
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.25
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.42
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.3
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.32,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.44,
+            0.25,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.74,
+            0.75,
+            0.77
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 1102
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.4
+        }
+      },
+      "defaults": {
+        "age": 0.55,
+        "wear": 0.5,
+        "dirt": 0.35,
+        "dust": 0.35,
+        "rust": 0.25,
+        "humidity": 0.42,
+        "oil": 0.3,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.3,
+          0.32,
+          0.22
+        ],
+        "primer_color": [
+          0.44,
+          0.25,
+          0.18
+        ],
+        "metal_color": [
+          0.74,
+          0.75,
+          0.77
+        ],
+        "scale": 3.0,
+        "seed": 1102,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "contact_polish": 0.4
+      },
+      "components": [
+        "abrasion",
+        "dust",
+        "finish",
+        "humidity",
+        "oil",
+        "oxidation",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Aluminum",
+          "component": "substrate",
+          "color": [
+            0.74,
+            0.75,
+            0.77
+          ],
+          "roughness": 0.3,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Panel Variation",
+          "component": "finish",
+          "color": [
+            0.66,
+            0.67,
+            0.69
+          ],
+          "roughness": 0.4,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Overlay",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Surface Worn",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Panel Wear",
+          "component": "abrasion",
+          "color": [
+            0.58,
+            0.59,
+            0.61
+          ],
+          "roughness": 0.52,
+          "metalness": 0.85,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edges Blur",
+            "invert": false
+          },
+          "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "wear",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Rivet Streaks",
+          "component": "humidity",
+          "color": [
+            0.38,
+            0.36,
+            0.32
+          ],
+          "roughness": 0.44,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Water Drips",
+            "invert": false,
+            "filter": {
+              "resource": "blur_directional/blur_directional",
+              "parameters": {}
+            }
+          },
+          "grunge": "grunge_leak_small/grunge_leak_small",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "humidity",
+          "min_quality": 0.3
+        },
+        {
+          "name": "Oxidation",
+          "component": "oxidation",
+          "color": [
+            0.82,
+            0.83,
+            0.82
+          ],
+          "roughness": 0.82,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust",
+          "min_quality": 0.35
+        },
+        {
+          "name": "Handling Grime",
+          "component": "oil",
+          "color": [
+            0.36,
+            0.34,
+            0.3
+          ],
+          "roughness": 0.25,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Soft Damage",
+            "invert": false
+          },
+          "grunge": "grunge_leaks/grunge_leaks",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "oil",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.72,
+            0.69,
+            0.62
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "painted_aircraft_duralumin": {
+      "id": "painted_aircraft_duralumin",
+      "name": "Painted Aircraft Duralumin",
+      "description": "Painted aircraft skin with high-wear panel edges, chipped paint, primer and exhaust/dust staining.",
+      "schema_version": "1.1",
+      "category": "painted_aircraft_duralumin",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.55
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.55
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.45
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.35
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.15
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.3
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.3
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.34,
+            0.28
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.58,
+            0.56,
+            0.4
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.7,
+            0.72,
+            0.74
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 1103
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "paint_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Paint damage amount",
+          "default": 0.5
+        },
+        "primer_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Primer damage amount",
+          "default": 0.35
+        },
+        "exposed_metal": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Exposed metal amount",
+          "default": 0.45
+        },
+        "mud": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Mud deposits",
+          "default": 0.2
+        }
+      },
+      "defaults": {
+        "age": 0.55,
+        "wear": 0.55,
+        "dirt": 0.45,
+        "dust": 0.35,
+        "rust": 0.15,
+        "humidity": 0.3,
+        "oil": 0.3,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.3,
+          0.34,
+          0.28
+        ],
+        "primer_color": [
+          0.58,
+          0.56,
+          0.4
+        ],
+        "metal_color": [
+          0.7,
+          0.72,
+          0.74
+        ],
+        "scale": 3.0,
+        "seed": 1103,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "paint_damage": 0.5,
+        "primer_damage": 0.35,
+        "exposed_metal": 0.45,
+        "mud": 0.2
+      },
+      "components": [
+        "chips",
+        "dirt",
+        "dust",
+        "exposed_metal",
+        "paint",
+        "paint_variation",
+        "primer",
+        "soot",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Duralumin",
+          "component": "substrate",
+          "color": [
+            0.7,
+            0.72,
+            0.74
+          ],
+          "roughness": 0.32,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Zinc Primer",
+          "component": "primer",
+          "color": [
+            0.58,
+            0.56,
+            0.4
+          ],
+          "roughness": 0.6,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Painted Skin",
+          "component": "paint",
+          "color": [
+            0.3,
+            0.34,
+            0.28
+          ],
+          "roughness": 0.52,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Fading",
+          "component": "paint_variation",
+          "color": [
+            0.42,
+            0.45,
+            0.37
+          ],
+          "roughness": 0.68,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Stained",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Paint Chips",
+          "component": "chips",
+          "color": [
+            0.64,
+            0.65,
+            0.66
+          ],
+          "roughness": 0.34,
+          "metalness": 0.95,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Paint Damaged",
+            "invert": false,
+            "generator": "mg_metal_edge_wear/mg_metal_edge_wear"
+          },
+          "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "paint_damage",
+          "min_quality": 0.15
+        },
+        {
+          "name": "Exposed Metal",
+          "component": "exposed_metal",
+          "color": [
+            0.72,
+            0.73,
+            0.75
+          ],
+          "roughness": 0.25,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edges Strong",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "exposed_metal",
+          "min_quality": 0.0,
+          "mask_parent": "chips"
+        },
+        {
+          "name": "Panel Grime",
+          "component": "dirt",
+          "color": [
+            0.22,
+            0.2,
+            0.16
+          ],
+          "roughness": 0.86,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false,
+            "generator": "mg_ambient_occlusion/mg_ambient_occlusion"
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Exhaust Soot",
+          "component": "soot",
+          "color": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "roughness": 0.92,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Spots",
+            "invert": false,
+            "generator": "mg_world_space_normals/mg_world_space_normals"
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "mud",
+          "min_quality": 0.35
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.69,
+            0.65,
+            0.57
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "heavy_industrial_machinery": {
+      "id": "heavy_industrial_machinery",
+      "name": "Heavy Industrial Machinery",
+      "description": "Factory machinery enamel with oil, grease, chipping, dust and handling wear.",
+      "schema_version": "1.1",
+      "category": "heavy_industrial_machinery",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.55
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.55
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.55
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.45
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.3
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.25
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.65
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.16,
+            0.33,
+            0.4
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.5,
+            0.48,
+            0.44
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.44,
+            0.45,
+            0.46
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 2201
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "paint_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Paint damage amount",
+          "default": 0.5
+        },
+        "primer_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Primer damage amount",
+          "default": 0.3
+        },
+        "exposed_metal": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Exposed metal amount",
+          "default": 0.4
+        },
+        "mud": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Mud deposits",
+          "default": 0.15
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.45
+        }
+      },
+      "defaults": {
+        "age": 0.55,
+        "wear": 0.55,
+        "dirt": 0.55,
+        "dust": 0.45,
+        "rust": 0.3,
+        "humidity": 0.25,
+        "oil": 0.65,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.16,
+          0.33,
+          0.4
+        ],
+        "primer_color": [
+          0.5,
+          0.48,
+          0.44
+        ],
+        "metal_color": [
+          0.44,
+          0.45,
+          0.46
+        ],
+        "scale": 3.0,
+        "seed": 2201,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "paint_damage": 0.5,
+        "primer_damage": 0.3,
+        "exposed_metal": 0.4,
+        "mud": 0.15,
+        "contact_polish": 0.45
+      },
+      "components": [
+        "chips",
+        "deep_scratches",
+        "dirt",
+        "dust",
+        "oil",
+        "paint",
+        "paint_variation",
+        "primer",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Steel",
+          "component": "substrate",
+          "color": [
+            0.44,
+            0.45,
+            0.46
+          ],
+          "roughness": 0.42,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Primer",
+          "component": "primer",
+          "color": [
+            0.5,
+            0.48,
+            0.44
+          ],
+          "roughness": 0.62,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Machine Enamel",
+          "component": "paint",
+          "color": [
+            0.16,
+            0.33,
+            0.4
+          ],
+          "roughness": 0.3,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Chalky Variation",
+          "component": "paint_variation",
+          "color": [
+            0.26,
+            0.42,
+            0.47
+          ],
+          "roughness": 0.66,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Stained",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Chips",
+          "component": "chips",
+          "color": [
+            0.6,
+            0.61,
+            0.6
+          ],
+          "roughness": 0.36,
+          "metalness": 0.92,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Paint Damaged",
+            "invert": false,
+            "generator": "mg_curvature/mg_curvature"
+          },
+          "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "paint_damage",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Deep Scratches",
+          "component": "deep_scratches",
+          "color": [
+            0.64,
+            0.65,
+            0.66
+          ],
+          "roughness": 0.3,
+          "metalness": 0.94,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Stains Scratches",
+            "invert": false
+          },
+          "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "wear",
+          "min_quality": 0.35
+        },
+        {
+          "name": "Oil Deposits",
+          "component": "oil",
+          "color": [
+            0.12,
+            0.11,
+            0.1
+          ],
+          "roughness": 0.12,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Leak Dry",
+            "invert": false
+          },
+          "grunge": "grunge_leaks/grunge_leaks",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "oil",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Grease",
+          "component": "dirt",
+          "color": [
+            0.16,
+            0.13,
+            0.1
+          ],
+          "roughness": 0.22,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Heavy",
+            "invert": false
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Workshop Dust",
+          "component": "dust",
+          "color": [
+            0.68,
+            0.64,
+            0.56
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "rusted_structural_steel": {
+      "id": "rusted_structural_steel",
+      "name": "Rusted Structural Steel",
+      "description": "Heavy structural steel with mill scale, deep rust, pitting and rain streaks.",
+      "schema_version": "1.1",
+      "category": "rusted_structural_steel",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "Position",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.7
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.4
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.5
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.4
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.75
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.55
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.15
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.32,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.44,
+            0.25,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.42,
+            0.43,
+            0.45
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 3301
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "rust_age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust age (darker old rust)",
+          "default": 0.6
+        }
+      },
+      "defaults": {
+        "age": 0.7,
+        "wear": 0.4,
+        "dirt": 0.5,
+        "dust": 0.4,
+        "rust": 0.75,
+        "humidity": 0.55,
+        "oil": 0.15,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.3,
+          0.32,
+          0.22
+        ],
+        "primer_color": [
+          0.44,
+          0.25,
+          0.18
+        ],
+        "metal_color": [
+          0.42,
+          0.43,
+          0.45
+        ],
+        "scale": 3.0,
+        "seed": 3301,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "rust_age": 0.6
+      },
+      "components": [
+        "dirt",
+        "dust",
+        "finish",
+        "humidity",
+        "oxidation",
+        "rust",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Steel",
+          "component": "substrate",
+          "color": [
+            0.42,
+            0.43,
+            0.45
+          ],
+          "roughness": 0.46,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Mill Scale",
+          "component": "finish",
+          "color": [
+            0.3,
+            0.31,
+            0.33
+          ],
+          "roughness": 0.56,
+          "metalness": 0.85,
+          "height": 0.0,
+          "blend": "Overlay",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Surface Worn",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Surface Rust",
+          "component": "oxidation",
+          "color": [
+            0.56,
+            0.3,
+            0.14
+          ],
+          "roughness": 0.88,
+          "metalness": 0.05,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Surface Rust",
+            "invert": false
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Deep Rust",
+          "component": "rust",
+          "color": [
+            0.36,
+            0.16,
+            0.07
+          ],
+          "roughness": 0.94,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edge Rust",
+            "invert": false,
+            "generator": "mg_dirt/mg_dirt"
+          },
+          "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust_age",
+          "min_quality": 0.2
+        },
+        {
+          "name": "Rain Streaks",
+          "component": "humidity",
+          "color": [
+            0.4,
+            0.37,
+            0.32
+          ],
+          "roughness": 0.4,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Rust Drips",
+            "invert": false,
+            "filter": {
+              "resource": "blur_directional/blur_directional",
+              "parameters": {}
+            }
+          },
+          "grunge": "grunge_leaks/grunge_leaks",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "humidity",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Cavity Dirt",
+          "component": "dirt",
+          "color": [
+            0.23,
+            0.19,
+            0.14
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.66,
+            0.62,
+            0.54
+          ],
+          "roughness": 0.92,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "oiled_mechanical_steel": {
+      "id": "oiled_mechanical_steel",
+      "name": "Oiled Mechanical Steel",
+      "description": "Machined mechanical steel with dark oil film, contact polish, light grime and minimal rust.",
+      "schema_version": "1.1",
+      "category": "oiled_mechanical_steel",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.4
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.5
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.35
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.3
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.08
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.25
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.75
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.32
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.32,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.44,
+            0.25,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.54,
+            0.55,
+            0.57
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 3302
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.65
+        }
+      },
+      "defaults": {
+        "age": 0.4,
+        "wear": 0.5,
+        "dirt": 0.35,
+        "dust": 0.3,
+        "rust": 0.08,
+        "humidity": 0.25,
+        "oil": 0.75,
+        "roughness": 0.32,
+        "metalness": 1.0,
+        "paint_color": [
+          0.3,
+          0.32,
+          0.22
+        ],
+        "primer_color": [
+          0.44,
+          0.25,
+          0.18
+        ],
+        "metal_color": [
+          0.54,
+          0.55,
+          0.57
+        ],
+        "scale": 3.0,
+        "seed": 3302,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "contact_polish": 0.65
+      },
+      "components": [
+        "brushing",
+        "dirt",
+        "dust",
+        "humidity",
+        "oil",
+        "polish",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Machined Steel",
+          "component": "substrate",
+          "color": [
+            0.54,
+            0.55,
+            0.57
+          ],
+          "roughness": 0.32,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Machining Grain",
+          "component": "brushing",
+          "color": [
+            0.6,
+            0.61,
+            0.63
+          ],
+          "roughness": 0.4,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Overlay",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Subtle Scratches",
+            "invert": false,
+            "filter": {
+              "resource": "blur_directional/blur_directional",
+              "parameters": {}
+            }
+          },
+          "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "wear",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Contact Polish",
+          "component": "polish",
+          "color": [
+            0.76,
+            0.77,
+            0.78
+          ],
+          "roughness": 0.18,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edges Blur",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "contact_polish",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Oil Film",
+          "component": "oil",
+          "color": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "roughness": 0.08,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Leak Dry",
+            "invert": false
+          },
+          "grunge": "grunge_leaks/grunge_leaks",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "oil",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Grease",
+          "component": "dirt",
+          "color": [
+            0.16,
+            0.13,
+            0.1
+          ],
+          "roughness": 0.22,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Heavy",
+            "invert": false
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.3
+        },
+        {
+          "name": "Finger Marks",
+          "component": "humidity",
+          "color": [
+            0.3,
+            0.28,
+            0.25
+          ],
+          "roughness": 0.24,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Soft Damage",
+            "invert": false
+          },
+          "grunge": "grunge_leaks/grunge_leaks",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "humidity",
+          "min_quality": 0.35
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.67,
+            0.64,
+            0.57
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "machined_steel": {
+      "id": "machined_steel",
+      "name": "Machined Steel",
+      "description": "Clean machined steel with circular/linear tool marks, light edge polish and dust.",
+      "schema_version": "1.1",
+      "category": "machined_steel",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.3
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.45
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.2
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.25
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.03
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.1
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.3
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.24
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.32,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.44,
+            0.25,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.62,
+            0.63,
+            0.65
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 3303
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.6
+        }
+      },
+      "defaults": {
+        "age": 0.3,
+        "wear": 0.45,
+        "dirt": 0.2,
+        "dust": 0.25,
+        "rust": 0.03,
+        "humidity": 0.1,
+        "oil": 0.3,
+        "roughness": 0.24,
+        "metalness": 1.0,
+        "paint_color": [
+          0.3,
+          0.32,
+          0.22
+        ],
+        "primer_color": [
+          0.44,
+          0.25,
+          0.18
+        ],
+        "metal_color": [
+          0.62,
+          0.63,
+          0.65
+        ],
+        "scale": 3.0,
+        "seed": 3303,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "contact_polish": 0.6
+      },
+      "components": [
+        "brushing",
+        "dust",
+        "oil",
+        "polish",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Steel",
+          "component": "substrate",
+          "color": [
+            0.62,
+            0.63,
+            0.65
+          ],
+          "roughness": 0.24,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Machining Marks",
+          "component": "brushing",
+          "color": [
+            0.7,
+            0.71,
+            0.73
+          ],
+          "roughness": 0.3,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Overlay",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Subtle Scratches",
+            "invert": false,
+            "filter": {
+              "resource": "blur_directional/blur_directional",
+              "parameters": {}
+            }
+          },
+          "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "wear",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Edge Polish",
+          "component": "polish",
+          "color": [
+            0.8,
+            0.81,
+            0.82
+          ],
+          "roughness": 0.14,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edges Blur",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "contact_polish",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Light Oil",
+          "component": "oil",
+          "color": [
+            0.2,
+            0.19,
+            0.18
+          ],
+          "roughness": 0.18,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 0.6,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Leak Dry",
+            "invert": false
+          },
+          "grunge": "grunge_leaks/grunge_leaks",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "oil",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.69,
+            0.66,
+            0.6
+          ],
+          "roughness": 0.88,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "rolled_armor_plate": {
+      "id": "rolled_armor_plate",
+      "name": "Rolled Armor Plate",
+      "description": "Rolled armour plate with mill scale, subtle lamination grain, edge wear and rust in recesses.",
+      "schema_version": "1.1",
+      "category": "rolled_armor_plate",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.62
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.5
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.45
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.35
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.45
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.35
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.2
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.32,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.44,
+            0.25,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.37,
+            0.38,
+            0.4
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 3304
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.35
+        }
+      },
+      "defaults": {
+        "age": 0.62,
+        "wear": 0.5,
+        "dirt": 0.45,
+        "dust": 0.35,
+        "rust": 0.45,
+        "humidity": 0.35,
+        "oil": 0.2,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.3,
+          0.32,
+          0.22
+        ],
+        "primer_color": [
+          0.44,
+          0.25,
+          0.18
+        ],
+        "metal_color": [
+          0.37,
+          0.38,
+          0.4
+        ],
+        "scale": 3.0,
+        "seed": 3304,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "contact_polish": 0.35
+      },
+      "components": [
+        "brushing",
+        "dirt",
+        "dust",
+        "edge_wear",
+        "finish",
+        "rust",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Armor Steel",
+          "component": "substrate",
+          "color": [
+            0.37,
+            0.38,
+            0.4
+          ],
+          "roughness": 0.48,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Mill Scale",
+          "component": "finish",
+          "color": [
+            0.27,
+            0.28,
+            0.3
+          ],
+          "roughness": 0.58,
+          "metalness": 0.85,
+          "height": 0.0,
+          "blend": "Overlay",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Surface Worn",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Rolling Grain",
+          "component": "brushing",
+          "color": [
+            0.46,
+            0.47,
+            0.49
+          ],
+          "roughness": 0.42,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Overlay",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Subtle Scratches",
+            "invert": false,
+            "filter": {
+              "resource": "blur_directional/blur_directional",
+              "parameters": {}
+            }
+          },
+          "grunge": "grunge_scratches_fine/grunge_scratches_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "wear",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Edge Wear",
+          "component": "edge_wear",
+          "color": [
+            0.63,
+            0.64,
+            0.65
+          ],
+          "roughness": 0.3,
+          "metalness": 0.96,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edges Strong",
+            "invert": false,
+            "generator": "mg_metal_edge_wear/mg_metal_edge_wear"
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "exposed_metal",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Recess Rust",
+          "component": "rust",
+          "color": [
+            0.44,
+            0.2,
+            0.09
+          ],
+          "roughness": 0.92,
+          "metalness": 0.02,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Cavity Rust",
+            "invert": false
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust",
+          "min_quality": 0.3
+        },
+        {
+          "name": "Dirt",
+          "component": "dirt",
+          "color": [
+            0.23,
+            0.19,
+            0.14
+          ],
+          "roughness": 0.88,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.68,
+            0.64,
+            0.56
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "cast_armor_steel": {
+      "id": "cast_armor_steel",
+      "name": "Cast Armor Steel",
+      "description": "Cast armour surface with coarse skin, rounded edge wear, pits and oil/dirt in recesses.",
+      "schema_version": "1.1",
+      "category": "cast_armor_steel",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "Height",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.65
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.5
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.55
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.35
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.45
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.3
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.4
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.72
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 0.86
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.32,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.44,
+            0.25,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.24,
+            0.25,
+            0.26
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 3305
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.35
+        },
+        "height_strength": {
+          "type": "number",
+          "min": 0.0,
+          "max": 3.0,
+          "description": "Height layer strength",
+          "default": 1.2
+        }
+      },
+      "defaults": {
+        "age": 0.65,
+        "wear": 0.5,
+        "dirt": 0.55,
+        "dust": 0.35,
+        "rust": 0.45,
+        "humidity": 0.3,
+        "oil": 0.4,
+        "roughness": 0.72,
+        "metalness": 0.86,
+        "paint_color": [
+          0.3,
+          0.32,
+          0.22
+        ],
+        "primer_color": [
+          0.44,
+          0.25,
+          0.18
+        ],
+        "metal_color": [
+          0.24,
+          0.25,
+          0.26
+        ],
+        "scale": 3.0,
+        "seed": 3305,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "contact_polish": 0.35,
+        "height_strength": 1.2
+      },
+      "components": [
+        "casting",
+        "dust",
+        "oil",
+        "polish",
+        "rust",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Cast Steel",
+          "component": "substrate",
+          "color": [
+            0.24,
+            0.25,
+            0.26
+          ],
+          "roughness": 0.72,
+          "metalness": 0.86,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Cast Skin",
+          "component": "casting",
+          "color": [
+            0.31,
+            0.32,
+            0.33
+          ],
+          "roughness": 0.78,
+          "metalness": 0.72,
+          "height": 0.35,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false,
+            "filter": {
+              "resource": "blur_slope/blur_slope",
+              "parameters": {}
+            }
+          },
+          "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "wear",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Edge Polish",
+          "component": "polish",
+          "color": [
+            0.52,
+            0.53,
+            0.54
+          ],
+          "roughness": 0.28,
+          "metalness": 0.95,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edges Blur",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "contact_polish",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Pore Rust",
+          "component": "rust",
+          "color": [
+            0.44,
+            0.21,
+            0.09
+          ],
+          "roughness": 0.94,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Cavity Rust",
+            "invert": false
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust",
+          "min_quality": 0.25
+        },
+        {
+          "name": "Oil Darkening",
+          "component": "oil",
+          "color": [
+            0.12,
+            0.11,
+            0.1
+          ],
+          "roughness": 0.26,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Heavy",
+            "invert": false
+          },
+          "grunge": "grunge_leaks/grunge_leaks",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "oil",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.58,
+            0.54,
+            0.47
+          ],
+          "roughness": 0.93,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "heat_treated_exhaust_metal": {
+      "id": "heat_treated_exhaust_metal",
+      "name": "Heat-Treated Exhaust Metal",
+      "description": "Heat-oxidized exhaust metal with blue/straw tint, soot, rust and dry carbon.",
+      "schema_version": "1.1",
+      "category": "heat_treated_exhaust_metal",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.7
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.4
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.45
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.35
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.55
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.2
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.2
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.32,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.44,
+            0.25,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.42,
+            0.42,
+            0.44
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 3306
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "rust_age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust age (darker old rust)",
+          "default": 0.55
+        },
+        "mud": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Mud deposits",
+          "default": 0.35
+        }
+      },
+      "defaults": {
+        "age": 0.7,
+        "wear": 0.4,
+        "dirt": 0.45,
+        "dust": 0.35,
+        "rust": 0.55,
+        "humidity": 0.2,
+        "oil": 0.2,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.3,
+          0.32,
+          0.22
+        ],
+        "primer_color": [
+          0.44,
+          0.25,
+          0.18
+        ],
+        "metal_color": [
+          0.42,
+          0.42,
+          0.44
+        ],
+        "scale": 3.0,
+        "seed": 3306,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "rust_age": 0.55,
+        "mud": 0.35
+      },
+      "components": [
+        "dust",
+        "oxide",
+        "rust",
+        "soot",
+        "substrate",
+        "tarnish"
+      ],
+      "layers": [
+        {
+          "name": "Steel",
+          "component": "substrate",
+          "color": [
+            0.42,
+            0.42,
+            0.44
+          ],
+          "roughness": 0.5,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Heat Tint",
+          "component": "oxide",
+          "color": [
+            0.24,
+            0.26,
+            0.42
+          ],
+          "roughness": 0.55,
+          "metalness": 0.75,
+          "height": 0.0,
+          "blend": "Overlay",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Surface Worn",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Straw Oxide",
+          "component": "tarnish",
+          "color": [
+            0.52,
+            0.38,
+            0.22
+          ],
+          "roughness": 0.68,
+          "metalness": 0.45,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false,
+            "generator": "mg_ambient_occlusion/mg_ambient_occlusion"
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Exhaust Soot",
+          "component": "soot",
+          "color": [
+            0.06,
+            0.06,
+            0.065
+          ],
+          "roughness": 0.94,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Leak Dry",
+            "invert": false,
+            "generator": "mg_world_space_normals/mg_world_space_normals"
+          },
+          "grunge": "grunge_leaks/grunge_leaks",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "mud",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Rust Scale",
+          "component": "rust",
+          "color": [
+            0.38,
+            0.17,
+            0.08
+          ],
+          "roughness": 0.92,
+          "metalness": 0.03,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edge Rust",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust_age",
+          "min_quality": 0.3
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.64,
+            0.6,
+            0.53
+          ],
+          "roughness": 0.92,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "weathered_copper": {
+      "id": "weathered_copper",
+      "name": "Weathered Copper",
+      "description": "Warm copper with brown tarnish, verdigris in recesses, polish on edges and dust.",
+      "schema_version": "1.1",
+      "category": "weathered_copper",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.62
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.45
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.45
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.3
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.4
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.35
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.35
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.32
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.32,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.44,
+            0.25,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.72,
+            0.4,
+            0.26
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 3307
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "rust_age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust age (darker old rust)",
+          "default": 0.4
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.4
+        },
+        "rust_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Rust RGB",
+          "default": [
+            0.22,
+            0.52,
+            0.43
+          ]
+        }
+      },
+      "defaults": {
+        "age": 0.62,
+        "wear": 0.45,
+        "dirt": 0.45,
+        "dust": 0.3,
+        "rust": 0.4,
+        "humidity": 0.35,
+        "oil": 0.35,
+        "roughness": 0.32,
+        "metalness": 1.0,
+        "paint_color": [
+          0.3,
+          0.32,
+          0.22
+        ],
+        "primer_color": [
+          0.44,
+          0.25,
+          0.18
+        ],
+        "metal_color": [
+          0.72,
+          0.4,
+          0.26
+        ],
+        "scale": 3.0,
+        "seed": 3307,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "rust_age": 0.4,
+        "contact_polish": 0.4,
+        "rust_color": [
+          0.22,
+          0.52,
+          0.43
+        ]
+      },
+      "components": [
+        "dirt",
+        "dust",
+        "oxidation",
+        "polish",
+        "substrate",
+        "tarnish"
+      ],
+      "layers": [
+        {
+          "name": "Copper",
+          "component": "substrate",
+          "color": [
+            0.72,
+            0.4,
+            0.26
+          ],
+          "roughness": 0.32,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Tarnish",
+          "component": "tarnish",
+          "color": [
+            0.38,
+            0.24,
+            0.14
+          ],
+          "roughness": 0.62,
+          "metalness": 0.72,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Cavity Rust",
+            "invert": false,
+            "generator": "mg_ambient_occlusion/mg_ambient_occlusion"
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Verdigris",
+          "component": "oxidation",
+          "color": [
+            0.22,
+            0.52,
+            0.43
+          ],
+          "roughness": 0.88,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Oxydation",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust",
+          "min_quality": 0.3
+        },
+        {
+          "name": "Polished Edges",
+          "component": "polish",
+          "color": [
+            0.86,
+            0.55,
+            0.35
+          ],
+          "roughness": 0.16,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Edges Blur",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "contact_polish",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Cavity Dirt",
+          "component": "dirt",
+          "color": [
+            0.2,
+            0.16,
+            0.1
+          ],
+          "roughness": 0.88,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.68,
+            0.65,
+            0.58
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "aged_zinc_coating": {
+      "id": "aged_zinc_coating",
+      "name": "Aged Zinc Coating",
+      "description": "Spangled galvanized zinc with white oxidation, base steel showing through wear and dirt in recesses.",
+      "schema_version": "1.1",
+      "category": "aged_zinc_coating",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.65
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.45
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.45
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.35
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.45
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.35
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.2
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.46
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 0.92
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.3,
+            0.32,
+            0.22
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.44,
+            0.25,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.64,
+            0.66,
+            0.68
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 3308
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "paint_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Paint damage amount",
+          "default": 0.45
+        },
+        "rust_age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust age (darker old rust)",
+          "default": 0.35
+        }
+      },
+      "defaults": {
+        "age": 0.65,
+        "wear": 0.45,
+        "dirt": 0.45,
+        "dust": 0.35,
+        "rust": 0.45,
+        "humidity": 0.35,
+        "oil": 0.2,
+        "roughness": 0.46,
+        "metalness": 0.92,
+        "paint_color": [
+          0.3,
+          0.32,
+          0.22
+        ],
+        "primer_color": [
+          0.44,
+          0.25,
+          0.18
+        ],
+        "metal_color": [
+          0.64,
+          0.66,
+          0.68
+        ],
+        "scale": 3.0,
+        "seed": 3308,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "paint_damage": 0.45,
+        "rust_age": 0.35
+      },
+      "components": [
+        "chips",
+        "dirt",
+        "dust",
+        "finish",
+        "oxidation",
+        "rust",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Steel",
+          "component": "substrate",
+          "color": [
+            0.42,
+            0.43,
+            0.45
+          ],
+          "roughness": 0.48,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Zinc Spangle",
+          "component": "finish",
+          "color": [
+            0.64,
+            0.66,
+            0.68
+          ],
+          "roughness": 0.46,
+          "metalness": 0.92,
+          "height": 0.0,
+          "blend": "Overlay",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Surface Worn",
+            "invert": false,
+            "filter": {
+              "resource": "histogram_scan/histogram_scan",
+              "parameters": {}
+            }
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "White Oxidation",
+          "component": "oxidation",
+          "color": [
+            0.82,
+            0.83,
+            0.81
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false,
+            "generator": "mg_ambient_occlusion/mg_ambient_occlusion"
+          },
+          "grunge": "grunge_dirt_dried/grunge_dirt_dried",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Coating Wear",
+          "component": "chips",
+          "color": [
+            0.5,
+            0.51,
+            0.52
+          ],
+          "roughness": 0.42,
+          "metalness": 0.9,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Paint Damaged",
+            "invert": false,
+            "generator": "mg_curvature/mg_curvature"
+          },
+          "grunge": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "paint_damage",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Steel Rust",
+          "component": "rust",
+          "color": [
+            0.5,
+            0.24,
+            0.1
+          ],
+          "roughness": 0.9,
+          "metalness": 0.04,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Cavity Rust",
+            "invert": false
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust_age",
+          "min_quality": 0.35,
+          "mask_parent": "chips"
+        },
+        {
+          "name": "Dirt",
+          "component": "dirt",
+          "color": [
+            0.24,
+            0.2,
+            0.15
+          ],
+          "roughness": 0.88,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false
+          },
+          "grunge": "grunge_dirt/grunge_dirt",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dirt",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.69,
+            0.66,
+            0.59
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
+      ]
+    },
+    "painted_marine_steel": {
+      "id": "painted_marine_steel",
+      "name": "Painted Marine Steel",
+      "description": "Marine paint with salt streaks, rust blooms, waterline dirt, chipped edges and wetness.",
+      "schema_version": "1.1",
+      "category": "painted_marine_steel",
+      "channels": [
+        "BaseColor",
+        "Roughness",
+        "BaseMetalness",
+        "Height"
+      ],
+      "mesh_maps": [
+        "AmbientOcclusion",
+        "Curvature",
+        "Position",
+        "WorldSpaceNormal",
+        "Thickness"
+      ],
+      "parameters": {
+        "age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Overall aging",
+          "default": 0.65
+        },
+        "wear": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Wear intensity",
+          "default": 0.55
+        },
+        "dirt": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dirt accumulation",
+          "default": 0.55
+        },
+        "dust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Dust coverage",
+          "default": 0.3
+        },
+        "rust": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust/oxidation amount",
+          "default": 0.6
+        },
+        "humidity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Moisture/streaks",
+          "default": 0.65
+        },
+        "oil": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Oil/grease amount",
+          "default": 0.45
+        },
+        "roughness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base roughness",
+          "default": 0.5
+        },
+        "metalness": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Base metalness",
+          "default": 1.0
+        },
+        "paint_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Paint RGB",
+          "default": [
+            0.25,
+            0.27,
+            0.29
+          ]
+        },
+        "primer_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Primer RGB",
+          "default": [
+            0.46,
+            0.28,
+            0.18
+          ]
+        },
+        "metal_color": {
+          "type": "array",
+          "min": 0.0,
+          "max": 1.0,
+          "length": 3,
+          "description": "Substrate RGB",
+          "default": [
+            0.4,
+            0.42,
+            0.44
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "min": 0.01,
+          "max": 1000.0,
+          "description": "Projection scale",
+          "default": 3.0
+        },
+        "seed": {
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "description": "Deterministic seed",
+          "default": 3309
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Global mask opacity",
+          "default": 0.75
+        },
+        "quality": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Detail quality threshold",
+          "default": 0.8
+        },
+        "paint_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Paint damage amount",
+          "default": 0.55
+        },
+        "primer_damage": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Primer damage amount",
+          "default": 0.35
+        },
+        "exposed_metal": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Exposed metal amount",
+          "default": 0.4
+        },
+        "rust_age": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Rust age (darker old rust)",
+          "default": 0.45
+        },
+        "mud": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Mud deposits",
+          "default": 0.4
+        },
+        "contact_polish": {
+          "type": "number",
+          "min": 0.0,
+          "max": 1.0,
+          "description": "Contact polish",
+          "default": 0.25
+        }
+      },
+      "defaults": {
+        "age": 0.65,
+        "wear": 0.55,
+        "dirt": 0.55,
+        "dust": 0.3,
+        "rust": 0.6,
+        "humidity": 0.65,
+        "oil": 0.45,
+        "roughness": 0.5,
+        "metalness": 1.0,
+        "paint_color": [
+          0.25,
+          0.27,
+          0.29
+        ],
+        "primer_color": [
+          0.46,
+          0.28,
+          0.18
+        ],
+        "metal_color": [
+          0.4,
+          0.42,
+          0.44
+        ],
+        "scale": 3.0,
+        "seed": 3309,
+        "intensity": 0.75,
+        "quality": 0.8,
+        "paint_damage": 0.55,
+        "primer_damage": 0.35,
+        "exposed_metal": 0.4,
+        "rust_age": 0.45,
+        "mud": 0.4,
+        "contact_polish": 0.25
+      },
+      "components": [
+        "chips",
+        "dirt",
+        "dust",
+        "humidity",
+        "oil",
+        "paint",
+        "paint_variation",
+        "primer",
+        "rust",
+        "substrate"
+      ],
+      "layers": [
+        {
+          "name": "Steel",
+          "component": "substrate",
+          "color": [
+            0.4,
+            0.42,
+            0.44
+          ],
+          "roughness": 0.44,
+          "metalness": 1.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Primer",
+          "component": "primer",
+          "color": [
+            0.46,
+            0.28,
+            0.18
+          ],
+          "roughness": 0.62,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Marine Paint",
+          "component": "paint",
+          "color": [
+            0.25,
+            0.27,
+            0.29
+          ],
+          "roughness": 0.48,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": "none",
+          "grunge": null,
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": null,
+          "min_quality": 0.0
+        },
+        {
+          "name": "Fade",
+          "component": "paint_variation",
+          "color": [
+            0.34,
+            0.36,
+            0.37
+          ],
+          "roughness": 0.62,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Stained",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "age",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Rust Blooms",
+          "component": "rust",
+          "color": [
+            0.5,
+            0.24,
+            0.1
+          ],
+          "roughness": 0.9,
+          "metalness": 0.03,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Surface Rust",
+            "invert": false,
+            "generator": "mg_dirt/mg_dirt"
+          },
+          "grunge": "grunge_rust_fine/grunge_rust_fine",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "rust",
+          "min_quality": 0.2
+        },
+        {
+          "name": "Paint Chips",
+          "component": "chips",
+          "color": [
+            0.58,
+            0.59,
+            0.59
+          ],
+          "roughness": 0.4,
+          "metalness": 0.85,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Paint Damaged",
+            "invert": false,
+            "generator": "mg_metal_edge_wear/mg_metal_edge_wear"
+          },
+          "grunge": "grunge_dirt_heavy/grunge_dirt_heavy",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "paint_damage",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Salt Streaks",
+          "component": "humidity",
+          "color": [
+            0.78,
+            0.79,
+            0.77
+          ],
+          "roughness": 0.82,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Screen",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Rust Drips",
+            "invert": false,
+            "filter": {
+              "resource": "blur_directional/blur_directional",
+              "parameters": {}
+            }
+          },
+          "grunge": "grunge_leak_small/grunge_leak_small",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "humidity",
+          "min_quality": 0.3
+        },
+        {
+          "name": "Waterline Dirt",
+          "component": "dirt",
+          "color": [
+            0.16,
+            0.2,
+            0.17
+          ],
+          "roughness": 0.75,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dirt Cavities",
+            "invert": false,
+            "generator": "mg_position/mg_position"
+          },
+          "grunge": "grunge_dirt_splats/grunge_dirt_splats",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "mud",
+          "min_quality": 0.35
+        },
+        {
+          "name": "Wetness",
+          "component": "oil",
+          "color": [
+            0.14,
+            0.15,
+            0.16
+          ],
+          "roughness": 0.12,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Multiply",
+          "opacity": 0.6,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Water Drips",
+            "invert": false
+          },
+          "grunge": "grunge_leaks/grunge_leaks",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "oil",
+          "min_quality": 0.0
+        },
+        {
+          "name": "Dust",
+          "component": "dust",
+          "color": [
+            0.68,
+            0.65,
+            0.58
+          ],
+          "roughness": 0.9,
+          "metalness": 0.0,
+          "height": 0.0,
+          "blend": "Normal",
+          "opacity": 1.0,
+          "mask": {
+            "mode": "smart_mask",
+            "resource": "Dust Surface",
+            "invert": false
+          },
+          "grunge": "grunge_dirt_large/grunge_dirt_large",
+          "detail_opacity": 0.55,
+          "scale_factor": 1.0,
+          "intensity_key": "dust",
+          "min_quality": 0.0
+        }
+      ],
+      "constraints": [
+        "Resource availability is verified by preflight_live before build."
       ]
     }
   }

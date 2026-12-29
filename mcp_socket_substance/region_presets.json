@@ -1,0 +1,48 @@
+{
+  "schema": "mcp-socket-substance/region-presets/1.0",
+  "version": "1.0",
+  "regions": [
+    {
+      "name": "All Meshes",
+      "description": "Every mesh in the Texture Set",
+      "include_meshes": [
+        "*"
+      ],
+      "selection_mode": "intersection"
+    },
+    {
+      "name": "Fasteners",
+      "description": "Bolts, nuts and washers",
+      "include_meshes": [
+        "bolt_*",
+        "nut_*",
+        "washer_*"
+      ],
+      "exclude_meshes": [
+        "bolt_hidden_*"
+      ],
+      "selection_mode": "intersection"
+    },
+    {
+      "name": "Hull",
+      "description": "Hull-related mesh names",
+      "include_meshes": [
+        "hull*",
+        "armor*"
+      ],
+      "selection_mode": "intersection"
+    },
+    {
+      "name": "Exterior",
+      "description": "Exterior meshes excluding hidden helper parts",
+      "include_meshes": [
+        "*"
+      ],
+      "exclude_meshes": [
+        "*hidden*",
+        "helper_*"
+      ],
+      "selection_mode": "intersection"
+    }
+  ]
+}

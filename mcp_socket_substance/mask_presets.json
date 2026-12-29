@@ -1,0 +1,1115 @@
+{
+  "schema": "mcp-socket-substance/mask-presets/1.0",
+  "version": "1.0",
+  "presets": {
+    "gravity_dust": {
+      "name": "gravity_dust",
+      "description": "Declarative procedural mask preset: gravity dust",
+      "required_maps": [
+        "WorldSpaceNormal"
+      ],
+      "steps": [
+        {
+          "id": "up",
+          "type": "fill",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "mesh_map": "WorldSpaceNormal"
+        },
+        {
+          "id": "inv",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 1.0,
+            "output_max": 0.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "grunge",
+          "type": "fill",
+          "opacity": "$opacity",
+          "blend": "Multiply",
+          "resource": "grunge_dirt_large/grunge_dirt_large"
+        }
+      ]
+    },
+    "upward_surfaces": {
+      "name": "upward_surfaces",
+      "description": "Declarative procedural mask preset: upward surfaces",
+      "required_maps": [
+        "WorldSpaceNormal"
+      ],
+      "steps": [
+        {
+          "id": "norm",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_world_space_normals/mg_world_space_normals",
+          "parameters": {
+            "contrast": "$contrast"
+          }
+        },
+        {
+          "id": "n",
+          "type": "fill",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "mesh_map": "WorldSpaceNormal"
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "downward_surfaces": {
+      "name": "downward_surfaces",
+      "description": "Declarative procedural mask preset: downward surfaces",
+      "required_maps": [
+        "WorldSpaceNormal"
+      ],
+      "steps": [
+        {
+          "id": "norm",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_world_space_normals/mg_world_space_normals",
+          "parameters": {
+            "contrast": "$contrast"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 1.0,
+            "output_max": 0.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "exposed_convex_edges": {
+      "name": "exposed_convex_edges",
+      "description": "Declarative procedural mask preset: exposed convex edges",
+      "required_maps": [
+        "Curvature"
+      ],
+      "steps": [
+        {
+          "id": "curv",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_curvature/mg_curvature",
+          "parameters": {
+            "intensity": "$intensity",
+            "contrast": "$contrast",
+            "edge_width": "$edge_width",
+            "edge_softness": "$edge_softness"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "concave_edges": {
+      "name": "concave_edges",
+      "description": "Declarative procedural mask preset: concave edges",
+      "required_maps": [
+        "Curvature"
+      ],
+      "steps": [
+        {
+          "id": "curv",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_curvature/mg_curvature",
+          "parameters": {
+            "intensity": "$intensity",
+            "contrast": "$contrast"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 1.0,
+            "output_max": 0.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "deep_cavities": {
+      "name": "deep_cavities",
+      "description": "Declarative procedural mask preset: deep cavities",
+      "required_maps": [
+        "Curvature"
+      ],
+      "steps": [
+        {
+          "id": "ao",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_ambient_occlusion/mg_ambient_occlusion",
+          "parameters": {
+            "intensity": "$intensity",
+            "contrast": "$contrast"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 1.0,
+            "output_max": 0.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "grunge",
+          "type": "fill",
+          "opacity": "$opacity",
+          "blend": "Multiply",
+          "resource": "grunge_dirt/grunge_dirt"
+        }
+      ]
+    },
+    "shallow_cavities": {
+      "name": "shallow_cavities",
+      "description": "Declarative procedural mask preset: shallow cavities",
+      "required_maps": [
+        "Curvature"
+      ],
+      "steps": [
+        {
+          "id": "ao",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_ambient_occlusion/mg_ambient_occlusion",
+          "parameters": {
+            "intensity": "$intensity",
+            "contrast": "$contrast"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 1.0,
+            "output_max": 0.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "grunge",
+          "type": "fill",
+          "opacity": "$opacity",
+          "blend": "Multiply",
+          "resource": "grunge_dirt/grunge_dirt"
+        }
+      ]
+    },
+    "lower_body_dirt": {
+      "name": "lower_body_dirt",
+      "description": "Declarative procedural mask preset: lower body dirt",
+      "required_maps": [
+        "Position"
+      ],
+      "steps": [
+        {
+          "id": "pos",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_position/mg_position",
+          "parameters": {
+            "height_range": "$height_range",
+            "balance": "$balance"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "ground_contact": {
+      "name": "ground_contact",
+      "description": "Declarative procedural mask preset: ground contact",
+      "required_maps": [
+        "Position"
+      ],
+      "steps": [
+        {
+          "id": "pos",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_position/mg_position",
+          "parameters": {
+            "height_range": "$height_range",
+            "balance": "$balance"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "ao",
+          "type": "fill",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "mesh_map": "AO"
+        }
+      ]
+    },
+    "waterline": {
+      "name": "waterline",
+      "description": "Declarative procedural mask preset: waterline",
+      "required_maps": [
+        "Position"
+      ],
+      "steps": [
+        {
+          "id": "pos",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_position/mg_position",
+          "parameters": {
+            "height_range": "$height_range",
+            "balance": "$balance"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "vertical_leaks": {
+      "name": "vertical_leaks",
+      "description": "Declarative procedural mask preset: vertical leaks",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "norm",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_world_space_normals/mg_world_space_normals",
+          "parameters": {
+            "direction": "$direction",
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "blur_dir",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": "$intensity",
+            "direction": "$direction"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "directional_abrasion": {
+      "name": "directional_abrasion",
+      "description": "Declarative procedural mask preset: directional abrasion",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_scratches_fine/grunge_scratches_fine",
+          "parameters": {
+            "intensity": "$intensity",
+            "direction": "$direction"
+          }
+        },
+        {
+          "id": "blur_dir",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur_directional/blur_directional",
+          "parameters": {
+            "intensity": "$intensity",
+            "direction": "$direction"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "high_frequency_wear": {
+      "name": "high_frequency_wear",
+      "description": "Declarative procedural mask preset: high frequency wear",
+      "required_maps": [
+        "Curvature"
+      ],
+      "steps": [
+        {
+          "id": "curv",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_curvature/mg_curvature",
+          "parameters": {
+            "intensity": "$intensity",
+            "contrast": "$contrast"
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "low_frequency_variation": {
+      "name": "low_frequency_variation",
+      "description": "Declarative procedural mask preset: low frequency variation",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_dirt_large/grunge_dirt_large",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "fastener_surround": {
+      "name": "fastener_surround",
+      "description": "Declarative procedural mask preset: fastener surround",
+      "required_maps": [
+        "Curvature"
+      ],
+      "steps": [
+        {
+          "id": "curv",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_curvature/mg_curvature",
+          "parameters": {
+            "intensity": "$intensity",
+            "contrast": "$contrast"
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "paint_breakthrough": {
+      "name": "paint_breakthrough",
+      "description": "Declarative procedural mask preset: paint breakthrough",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "paint",
+          "type": "smart_mask",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "Paint Damaged"
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_dirt_heavy/grunge_dirt_heavy",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "primer_exposure": {
+      "name": "primer_exposure",
+      "description": "Declarative procedural mask preset: primer exposure",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "primer",
+          "type": "smart_mask",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "Paint Old Dirty"
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "bare_metal": {
+      "name": "bare_metal",
+      "description": "Declarative procedural mask preset: bare metal",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "edge",
+          "type": "smart_mask",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "Edges Strong"
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_dirt_scratched/grunge_dirt_scratched",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "rust_allowed_area": {
+      "name": "rust_allowed_area",
+      "description": "Declarative procedural mask preset: rust allowed area",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "ao",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_ambient_occlusion/mg_ambient_occlusion",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 1.0,
+            "output_max": 0.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_rust_fine/grunge_rust_fine",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "oil_collection": {
+      "name": "oil_collection",
+      "description": "Declarative procedural mask preset: oil collection",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "ao",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_ambient_occlusion/mg_ambient_occlusion",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 1.0,
+            "output_max": 0.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_leaks/grunge_leaks",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "protected_surfaces": {
+      "name": "protected_surfaces",
+      "description": "Declarative procedural mask preset: protected surfaces",
+      "required_maps": [
+        "WorldSpaceNormal"
+      ],
+      "steps": [
+        {
+          "id": "norm",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_world_space_normals/mg_world_space_normals",
+          "parameters": {
+            "contrast": "$contrast"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 1.0,
+            "output_max": 0.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "local_contact": {
+      "name": "local_contact",
+      "description": "Declarative procedural mask preset: local contact",
+      "required_maps": [
+        "Curvature"
+      ],
+      "steps": [
+        {
+          "id": "curv",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_curvature/mg_curvature",
+          "parameters": {
+            "intensity": "$intensity",
+            "contrast": "$contrast"
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "chipped_decal": {
+      "name": "chipped_decal",
+      "description": "Declarative procedural mask preset: chipped decal",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "chips",
+          "type": "smart_mask",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "Paint Damaged"
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "surface_porosity": {
+      "name": "surface_porosity",
+      "description": "Declarative procedural mask preset: surface porosity",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_dirt_heavy/grunge_dirt_heavy",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        }
+      ]
+    },
+    "wetness": {
+      "name": "wetness",
+      "description": "Declarative procedural mask preset: wetness",
+      "required_maps": [
+        "Position"
+      ],
+      "steps": [
+        {
+          "id": "pos",
+          "type": "generator",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "mg_position/mg_position",
+          "parameters": {
+            "height_range": "$height_range",
+            "balance": "$balance"
+          }
+        },
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_leaks/grunge_leaks",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    },
+    "roughness_variation": {
+      "name": "roughness_variation",
+      "description": "Declarative procedural mask preset: roughness variation",
+      "required_maps": [
+        "AO"
+      ],
+      "steps": [
+        {
+          "id": "grunge",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "grunge_dirt_large/grunge_dirt_large",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "blur",
+          "type": "filter",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "resource": "blur/blur",
+          "parameters": {
+            "intensity": "$intensity"
+          }
+        },
+        {
+          "id": "lvl",
+          "type": "levels",
+          "opacity": "$opacity",
+          "blend": "Normal",
+          "parameters": {
+            "output_min": 0.0,
+            "output_max": 1.0,
+            "gamma": 1.0,
+            "input_min": 0.0,
+            "input_max": 1.0
+          }
+        }
+      ]
+    }
+  }
+}
